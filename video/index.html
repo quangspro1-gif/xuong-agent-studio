@@ -272,8 +272,144 @@ html[data-theme="dark"] .member-card.is-active { background: rgba(22, 163, 74, 0
 html[data-theme="dark"] .quick-btn:hover { background: rgba(244, 63, 94, 0.14); }
 .quick-play { flex: none; font-size: 11.5px; font-weight: 700; color: var(--primary); white-space: nowrap; }
 
-textarea, input[type="text"] { width: 100%; min-height: max(38px, var(--target-size)); padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); font: inherit; font-size: 13.5px; }
-textarea:focus, input[type="text"]:focus { border-color: var(--primary); outline: none; background: var(--surface); box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15); }
+textarea, input[type="text"], input[type="url"] { width: 100%; min-height: max(38px, var(--target-size)); padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); font: inherit; font-size: 13.5px; }
+textarea:focus, input[type="text"]:focus, input[type="url"]:focus { border-color: var(--primary); outline: none; background: var(--surface); box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15); }
+input[aria-invalid="true"] { border-color: var(--danger); background: #FEF2F2; }
+html[data-theme="dark"] input[aria-invalid="true"] { background: rgba(220, 38, 38, 0.14); border-color: #F87171; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.aside-media-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 10px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border);
+  font-size: 12.5px; color: var(--ink-soft);
+}
+.aside-media-bar.has-items { background: #FFF1F2; border-color: #FECDD3; color: #9F1239; }
+html[data-theme="dark"] .aside-media-bar.has-items { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.35); color: #FDA4AF; }
+.aside-media-summary { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; min-width: 0; }
+.aside-media-jump {
+  display: inline-flex; align-items: center; gap: 4px; min-height: max(30px, var(--target-size));
+  padding: 0 10px; border-radius: 8px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--primary); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.aside-media-jump:hover { border-color: var(--primary); background: #FFF1F2; }
+html[data-theme="dark"] .aside-media-jump:hover { background: rgba(244, 63, 94, 0.2); }
+
+.media-card { display: flex; flex-direction: column; gap: 12px; }
+.media-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.media-head-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.media-head h3 { margin: 0; font-family: var(--font-display); font-size: 15px; }
+.media-head-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.media-count-pill {
+  display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3;
+}
+html[data-theme="dark"] .media-count-pill { background: rgba(244, 63, 94, 0.16); color: #FDA4AF; border-color: rgba(244, 63, 94, 0.35); }
+.drive-ext-btn { color: #166534; border-color: #BBF7D0; background: #F0FDF4; }
+.drive-ext-btn:hover { background: #DCFCE7; }
+html[data-theme="dark"] .drive-ext-btn { color: #86EFAC; border-color: rgba(34, 197, 94, 0.35); background: rgba(22, 163, 74, 0.14); }
+html[data-theme="dark"] .drive-ext-btn:hover { background: rgba(22, 163, 74, 0.24); }
+
+.media-role-fieldset { margin: 0; padding: 0; border: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.media-role-legend { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-right: 4px; float: left; line-height: max(34px, var(--target-size)); }
+.media-role-options { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.role-radio {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  min-height: max(34px, var(--target-size)); padding: 4px 12px; border-radius: 9px;
+  border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink-soft);
+  font-size: 12.5px; font-weight: 600; cursor: pointer; user-select: none;
+}
+.role-radio input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.role-radio:has(input:checked) { border-color: var(--primary); background: #FFF1F2; color: #BE123C; }
+html[data-theme="dark"] .role-radio:has(input:checked) { background: rgba(244, 63, 94, 0.18); color: #FDA4AF; }
+.role-radio:has(input:focus-visible) { outline: 2.5px solid var(--primary); outline-offset: 2px; }
+
+.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.dropzone {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  gap: 8px; padding: 16px 14px; border-radius: 12px; min-width: 0;
+  border: 1.5px dashed var(--border-strong); background: var(--surface-soft);
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+}
+.dropzone:hover, .dropzone:focus-within { border-color: var(--primary); }
+.dropzone.is-dragover { border-style: solid; border-color: var(--primary); background: #FFF1F2; }
+html[data-theme="dark"] .dropzone.is-dragover { background: rgba(244, 63, 94, 0.16); }
+.dropzone-icon {
+  width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--border); color: var(--primary);
+}
+.dropzone-title { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.dropzone-sub { margin: 0; font-size: 12px; color: var(--ink-mute); line-height: 1.45; }
+.dropzone-pick { margin-top: 2px; cursor: pointer; }
+
+.drive-form {
+  display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface-soft); min-width: 0;
+}
+.drive-form-title { margin: 0; display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.field-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field-label { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.field-hint { margin: 0; font-size: 11.5px; color: var(--ink-mute); line-height: 1.4; }
+.field-error { margin: 0; font-size: 12px; font-weight: 600; color: var(--danger); }
+html[data-theme="dark"] .field-error { color: #FCA5A5; }
+.drive-form-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.drive-form-actions .btn-main { flex: 1 1 140px; }
+
+.media-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.media-empty {
+  padding: 12px 14px; border-radius: 10px; border: 1px dashed var(--border-strong);
+  background: var(--surface-soft); color: var(--ink-mute); font-size: 12.5px; line-height: 1.5;
+}
+.media-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-soft);
+}
+.media-item-main { display: flex; align-items: center; gap: 10px; flex: 1 1 220px; min-width: 0; }
+.media-thumb {
+  flex: none; width: 42px; height: 42px; border-radius: 9px; overflow: hidden;
+  display: grid; place-items: center; font-size: 12px; font-weight: 800;
+  background: var(--surface); border: 1px solid var(--border); color: var(--primary);
+}
+.media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-thumb.is-drive { color: #15803D; background: #F0FDF4; border-color: #BBF7D0; }
+html[data-theme="dark"] .media-thumb.is-drive { color: #86EFAC; background: rgba(22, 163, 74, 0.16); border-color: rgba(34, 197, 94, 0.35); }
+.media-meta-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.media-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.media-name { font-size: 13px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.media-tag {
+  display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; white-space: nowrap; border: 1px solid transparent;
+}
+.media-tag.is-ref { background: #FFF1F2; color: #BE123C; border-color: #FECDD3; }
+.media-tag.is-src { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+.media-tag.is-drive { background: #F0FDF4; color: #15803D; border-color: #BBF7D0; }
+html[data-theme="dark"] .media-tag.is-ref { background: rgba(244, 63, 94, 0.16); color: #FDA4AF; border-color: rgba(244, 63, 94, 0.35); }
+html[data-theme="dark"] .media-tag.is-src { background: rgba(59, 130, 246, 0.16); color: #93C5FD; border-color: rgba(59, 130, 246, 0.35); }
+html[data-theme="dark"] .media-tag.is-drive { background: rgba(22, 163, 74, 0.16); color: #86EFAC; border-color: rgba(34, 197, 94, 0.35); }
+.media-sub { font-size: 12px; color: var(--ink-mute); overflow-wrap: anywhere; }
+.media-item-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.media-act-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: max(32px, var(--target-size)); padding: 0 9px; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-soft);
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.media-act-btn:hover { border-color: var(--primary); color: var(--primary); }
+.media-act-btn.is-danger:hover { border-color: var(--danger); color: var(--danger); background: #FEF2F2; }
+html[data-theme="dark"] .media-act-btn.is-danger:hover { background: rgba(220, 38, 38, 0.18); color: #FCA5A5; }
+
+dialog.media-dialog { width: min(760px, calc(100% - 2rem)); }
+.media-preview-stage {
+  border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0F172A;
+  display: grid; place-items: center; min-height: 220px; max-height: 62vh;
+}
+.media-preview-stage video, .media-preview-stage img { width: 100%; max-height: 60vh; object-fit: contain; display: block; }
+.media-preview-stage audio { width: min(460px, 92%); margin: 28px 0; }
+.media-preview-stage iframe { width: 100%; height: min(56vh, 440px); border: 0; display: block; background: #111827; }
+.media-preview-meta { font-size: 12.5px; color: var(--ink-soft); margin: 0; }
 
 .result-notice { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; width: 100%; min-height: max(42px, var(--target-size)); padding: 10px 12px; border-radius: 10px; background: #F0FDF4; border: 1px solid #86EFAC; color: #166534; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
 .result-notice > span { min-width: 0; }
@@ -307,7 +443,7 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
 .dialog-box { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .dialog-box h3 { margin: 0; font-family: var(--font-display); font-size: 17px; }
 .dialog-box p { margin: 0; font-size: 13px; color: var(--ink-soft); }
-.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 
 .toast-region { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
 .studio-toast {
@@ -334,6 +470,7 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
 }
 @media (pointer: coarse) { :root { --target-size: 44px; } }
 @media (max-width: 1080px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 820px) { .media-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 680px) {
   :root { --target-size: 44px; }
   .app { padding: 10px 10px 18px; }
@@ -346,6 +483,11 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
   .people-switch { width: 100%; justify-content: space-between; padding: 4px 6px; }
   .topbar-right { width: 100%; }
   .topbar-right .btn-main, .topbar-right .btn-soft { flex: 1 1 auto; }
+  .media-item-actions { width: 100%; }
+  .media-act-btn { flex: 1 1 auto; }
+  .media-role-legend { width: 100%; line-height: 1.4; }
+  .media-role-options { width: 100%; }
+  .role-radio { flex: 1 1 auto; justify-content: center; }
   .kbd-hint { display: none; }
 }
 @media (max-width: 420px) {
@@ -419,6 +561,84 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
           <p class="kbd-hint">Mẹo nhanh: bấm phím <kbd>1</kbd>–<kbd>8</kbd> để chọn phòng · nhấn đúp vào phòng trên bản đồ để chạy ngay · <kbd>Esc</kbd> để dừng</p>
         </section>
 
+        <section class="card media-card" id="mediaHubCard" aria-labelledby="mediaHubTitle">
+          <div class="media-head">
+            <div class="media-head-left">
+              <h3 id="mediaHubTitle">Video mẫu, File Source &amp; Google Drive</h3>
+              <span class="media-count-pill" id="mediaCountBadge">0 tư liệu</span>
+            </div>
+            <div class="media-head-actions">
+              <a class="btn-soft drive-ext-btn" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" title="Mở Google Drive của bạn để lấy link chia sẻ file hoặc thư mục">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8.5 3.5h7l6 10.5-3.5 6h-12l-3.5-6z"/>
+                  <path d="M15.5 3.5 8.5 15.5"/>
+                  <path d="M5 14h16.5"/>
+                </svg>
+                <span>Mở Google Drive ↗</span>
+              </a>
+              <button type="button" class="link-btn" id="clearMediaBtn" hidden>Xoá tất cả</button>
+            </div>
+          </div>
+
+          <fieldset class="media-role-fieldset">
+            <legend class="media-role-legend">Phân loại khi thêm:</legend>
+            <div class="media-role-options">
+              <label class="role-radio">
+                <input type="radio" name="mediaRole" value="reference" checked>
+                <span>🎬 Video mẫu (Reference)</span>
+              </label>
+              <label class="role-radio">
+                <input type="radio" name="mediaRole" value="source">
+                <span>📁 File Source (Footage / Audio / Ảnh)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="media-grid">
+            <div class="dropzone" id="mediaDropzone">
+              <input type="file" id="sourceFileInput" class="visually-hidden" multiple accept="video/*,audio/*,image/*,.srt,.vtt,.ass,.zip,.prproj,.fcpxml,.drp">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 16V4"/>
+                  <path d="m7 9 5-5 5 5"/>
+                  <path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"/>
+                </svg>
+              </div>
+              <p class="dropzone-title">Kéo thả Video mẫu hoặc File Source vào đây</p>
+              <p class="dropzone-sub">Hỗ trợ MP4, MOV, WebM, MP3, WAV, PNG, JPG, SRT, VTT, ZIP. Tự đọc độ phân giải, tỷ lệ khung hình &amp; thời lượng ngay trên trình duyệt.</p>
+              <label for="sourceFileInput" class="btn-soft dropzone-pick" id="pickSourceFileBtn">Chọn file từ máy…</label>
+            </div>
+
+            <form class="drive-form" id="driveLinkForm" novalidate aria-labelledby="driveFormHeading">
+              <p class="drive-form-title" id="driveFormHeading">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#16A34A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+                <span>Gắn link Google Drive</span>
+              </p>
+
+              <div class="field-group">
+                <label for="driveUrlInput" class="field-label">Đường dẫn Google Drive (file hoặc thư mục)</label>
+                <input type="url" id="driveUrlInput" name="driveUrl" autocorrect="off" autocapitalize="none" spellcheck="false" autocomplete="off" enterkeyhint="next" placeholder="https://drive.google.com/file/d/... hoặc /folders/..." aria-describedby="driveUrlHint driveUrlError" required>
+                <p class="field-hint" id="driveUrlHint">Dán link chia sẻ Google Drive / Google Docs. File video đơn trên Drive có thể xem thử ngay tại đây.</p>
+                <p class="field-error" id="driveUrlError" role="alert" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <label for="driveNoteInput" class="field-label">Ghi chú cho đội 8 phòng (không bắt buộc)</label>
+                <input type="text" id="driveNoteInput" name="driveNote" autocomplete="off" enterkeyhint="done" placeholder="VD: Video mẫu nhịp cắt nhanh, hoặc Thư mục footage 4K gốc…">
+              </div>
+
+              <div class="drive-form-actions">
+                <button type="submit" class="btn-main" id="addDriveLinkBtn">+ Gắn link Drive</button>
+              </div>
+            </form>
+          </div>
+
+          <ul class="media-list" id="mediaSourceList" aria-live="polite"></ul>
+        </section>
+
         <section class="card log-card">
           <div class="log-head">
             <h3>Hoạt động dựng phim gần đây</h3>
@@ -459,6 +679,11 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
           <div class="tab-body" id="pane-work" role="tabpanel" aria-labelledby="tab-work">
             <p class="helper-label">Chọn nhanh 1 việc mẫu (bấm là chạy ngay):</p>
             <div class="quick-tasks" id="quickTaskList"></div>
+
+            <div class="aside-media-bar" id="asideMediaBar">
+              <span class="aside-media-summary" id="asideMediaSummary">📎 Chưa gắn Video mẫu / File Source / Drive</span>
+              <button type="button" class="aside-media-jump" id="jumpToMediaBtn">Gửi file / Drive ↓</button>
+            </div>
 
             <label for="customDirectiveInput" class="helper-label">Hoặc gõ ý tưởng video của bạn:</label>
             <textarea id="customDirectiveInput" name="directive" rows="3" autocomplete="off" placeholder="Ví dụ: Dựng video dọc 30 giây giới thiệu quán cà phê sân thượng, nhạc sôi động, phụ đề động tiếng Việt…"></textarea>
@@ -518,6 +743,18 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
         <button type="submit" class="btn-main">Tạo dự án</button>
       </div>
     </form>
+  </dialog>
+
+  <dialog id="mediaPreviewDialog" class="simple-dialog media-dialog" aria-labelledby="mediaPreviewTitle">
+    <div class="dialog-box">
+      <h3 id="mediaPreviewTitle">Xem trước tư liệu</h3>
+      <p class="media-preview-meta" id="mediaPreviewMeta"></p>
+      <div class="media-preview-stage" id="mediaPreviewStage"></div>
+      <div class="dialog-actions">
+        <a class="btn-soft drive-ext-btn" id="mediaPreviewExtLink" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" hidden>Mở trên Google Drive ↗</a>
+        <button type="button" class="btn-main" id="closeMediaPreviewBtn">Đóng</button>
+      </div>
+    </div>
   </dialog>
 
   <div class="toast-region" role="region" aria-label="Thông báo">
@@ -1320,6 +1557,27 @@ window.VideoWorld = (() => {
   const newProjectNameInput = document.getElementById('newProjectNameInput');
   const cancelProjectBtn = document.getElementById('cancelProjectBtn');
 
+  const mediaHubCard = document.getElementById('mediaHubCard');
+  const mediaCountBadge = document.getElementById('mediaCountBadge');
+  const clearMediaBtn = document.getElementById('clearMediaBtn');
+  const mediaDropzone = document.getElementById('mediaDropzone');
+  const sourceFileInput = document.getElementById('sourceFileInput');
+  const driveLinkForm = document.getElementById('driveLinkForm');
+  const driveUrlInput = document.getElementById('driveUrlInput');
+  const driveUrlError = document.getElementById('driveUrlError');
+  const driveNoteInput = document.getElementById('driveNoteInput');
+  const mediaSourceList = document.getElementById('mediaSourceList');
+  const asideMediaBar = document.getElementById('asideMediaBar');
+  const asideMediaSummary = document.getElementById('asideMediaSummary');
+  const jumpToMediaBtn = document.getElementById('jumpToMediaBtn');
+
+  const mediaPreviewDialog = document.getElementById('mediaPreviewDialog');
+  const mediaPreviewTitle = document.getElementById('mediaPreviewTitle');
+  const mediaPreviewMeta = document.getElementById('mediaPreviewMeta');
+  const mediaPreviewStage = document.getElementById('mediaPreviewStage');
+  const mediaPreviewExtLink = document.getElementById('mediaPreviewExtLink');
+  const closeMediaPreviewBtn = document.getElementById('closeMediaPreviewBtn');
+
   const ZONE_LIST = Object.values(ZONES).sort((a, b) => a.index - b.index);
   const ZONE_BY_AGENT = {};
   for (const z of ZONE_LIST) ZONE_BY_AGENT[z.agentId] = z;
@@ -1581,6 +1839,556 @@ window.VideoWorld = (() => {
     },
   };
 
+  const PUBLIC_SOURCES_KEY = 'video-studio-public-sources-v1';
+  let projectSourcesMap = {};
+  const runtimeBlobUrls = new Map();
+
+  function getSelectedMediaRole() {
+    const checked = document.querySelector('input[name="mediaRole"]:checked');
+    return checked && checked.value === 'source' ? 'source' : 'reference';
+  }
+
+  function getProjectSources(projectSlug = worldState.project) {
+    if (!projectSourcesMap[projectSlug] || !Array.isArray(projectSourcesMap[projectSlug])) {
+      projectSourcesMap[projectSlug] = [];
+    }
+    return projectSourcesMap[projectSlug];
+  }
+
+  function savePublicSources() {
+    try {
+      const serializable = {};
+      for (const [slug, list] of Object.entries(projectSourcesMap)) {
+        if (!Array.isArray(list)) continue;
+        serializable[slug] = list.map((item) => ({
+          id: item.id,
+          kind: item.kind,
+          role: item.role,
+          name: item.name,
+          note: item.note || '',
+          mime: item.mime || '',
+          mediaType: item.mediaType || 'other',
+          sizeBytes: Number(item.sizeBytes || 0),
+          width: item.width || null,
+          height: item.height || null,
+          durationSec: typeof item.durationSec === 'number' && Number.isFinite(item.durationSec) ? item.durationSec : null,
+          url: item.url || '',
+          driveKind: item.driveKind || '',
+          driveId: item.driveId || '',
+          addedAt: item.addedAt || '',
+        }));
+      }
+      localStorage.setItem(PUBLIC_SOURCES_KEY, JSON.stringify(serializable));
+    } catch {}
+  }
+
+  function loadPublicSources() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PUBLIC_SOURCES_KEY) || 'null');
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+        projectSourcesMap = raw;
+      }
+    } catch {
+      projectSourcesMap = {};
+    }
+  }
+
+  function formatBytes(bytes) {
+    const n = Number(bytes || 0);
+    if (!n) return '';
+    if (n < 1024) return `${n} B`;
+    if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+    if (n < 1024 * 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+    return `${(n / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+  }
+
+  function formatDuration(sec) {
+    if (typeof sec !== 'number' || !Number.isFinite(sec) || sec <= 0) return '';
+    if (sec < 60) return `${sec < 10 ? sec.toFixed(1) : Math.round(sec)}s`;
+    const mins = Math.floor(sec / 60);
+    const rem = Math.round(sec % 60);
+    return `${mins}:${String(rem).padStart(2, '0')}`;
+  }
+
+  function formatAspectLabel(w, h) {
+    if (!w || !h) return '';
+    const r = w / h;
+    if (Math.abs(r - 9 / 16) < 0.08) return '9:16';
+    if (Math.abs(r - 16 / 9) < 0.08) return '16:9';
+    if (Math.abs(r - 1) < 0.08) return '1:1';
+    if (Math.abs(r - 4 / 5) < 0.08) return '4:5';
+    if (Math.abs(r - 4 / 3) < 0.08) return '4:3';
+    return r > 1 ? 'Ngang' : 'Dọc';
+  }
+
+  function classifyFileMediaType(file) {
+    const mime = (file.type || '').toLowerCase();
+    const ext = (file.name || '').split('.').pop().toLowerCase();
+    if (mime.startsWith('video/') || ['mp4', 'mov', 'webm', 'mkv', 'm4v', 'avi'].includes(ext)) return 'video';
+    if (mime.startsWith('audio/') || ['mp3', 'wav', 'm4a', 'aac', 'ogg', 'flac'].includes(ext)) return 'audio';
+    if (mime.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'avif', 'svg'].includes(ext)) return 'image';
+    if (['srt', 'vtt', 'ass', 'sbv'].includes(ext)) return 'subtitle';
+    return 'other';
+  }
+
+  function extractLocalMediaMeta(file, mediaType, objectUrl) {
+    return new Promise((resolve) => {
+      if (!objectUrl) return resolve({ width: null, height: null, durationSec: null });
+      let settled = false;
+      const done = (meta) => {
+        if (settled) return;
+        settled = true;
+        resolve(meta);
+      };
+      const timer = setTimeout(() => done({ width: null, height: null, durationSec: null }), 4000);
+
+      if (mediaType === 'video') {
+        const v = document.createElement('video');
+        v.preload = 'metadata';
+        v.muted = true;
+        v.onloadedmetadata = () => {
+          clearTimeout(timer);
+          done({
+            width: v.videoWidth || null,
+            height: v.videoHeight || null,
+            durationSec: Number.isFinite(v.duration) ? v.duration : null,
+          });
+          v.src = '';
+        };
+        v.onerror = () => { clearTimeout(timer); done({ width: null, height: null, durationSec: null }); };
+        v.src = objectUrl;
+      } else if (mediaType === 'audio') {
+        const a = document.createElement('audio');
+        a.preload = 'metadata';
+        a.onloadedmetadata = () => {
+          clearTimeout(timer);
+          done({ width: null, height: null, durationSec: Number.isFinite(a.duration) ? a.duration : null });
+          a.src = '';
+        };
+        a.onerror = () => { clearTimeout(timer); done({ width: null, height: null, durationSec: null }); };
+        a.src = objectUrl;
+      } else if (mediaType === 'image') {
+        const img = new Image();
+        img.onload = () => {
+          clearTimeout(timer);
+          done({ width: img.naturalWidth || null, height: img.naturalHeight || null, durationSec: null });
+        };
+        img.onerror = () => { clearTimeout(timer); done({ width: null, height: null, durationSec: null }); };
+        img.src = objectUrl;
+      } else {
+        clearTimeout(timer);
+        done({ width: null, height: null, durationSec: null });
+      }
+    });
+  }
+
+  function parseGoogleDriveUrl(rawInput) {
+    const trimmed = String(rawInput || '').trim();
+    if (!trimmed) {
+      return { ok: false, error: 'Hãy dán đường dẫn Google Drive của file hoặc thư mục vào ô này.' };
+    }
+    let parsed;
+    try {
+      parsed = new URL(trimmed);
+    } catch {
+      return { ok: false, error: 'Đường dẫn chưa đúng định dạng URL (cần bắt đầu bằng https://drive.google.com/...).' };
+    }
+    if (parsed.protocol !== 'https:') {
+      return { ok: false, error: 'Chỉ hỗ trợ liên kết bảo mật https:// từ Google Drive hoặc Google Docs.' };
+    }
+    const host = parsed.hostname.toLowerCase();
+    const allowedHosts = ['drive.google.com', 'docs.google.com', 'drive.usercontent.google.com'];
+    if (!allowedHosts.includes(host)) {
+      return { ok: false, error: 'Vui lòng dùng link từ drive.google.com hoặc docs.google.com.' };
+    }
+
+    const path = parsed.pathname;
+    const folderMatch = path.match(/\/folders\/([a-zA-Z0-9_-]{8,})/);
+    const fileMatch = path.match(/\/file\/d\/([a-zA-Z0-9_-]{8,})/);
+    const docMatch = path.match(/\/(document|spreadsheets|presentation)\/d\/([a-zA-Z0-9_-]{8,})/);
+    const idParam = parsed.searchParams.get('id');
+    const cleanParamId = idParam && /^[a-zA-Z0-9_-]{8,}$/.test(idParam) ? idParam : '';
+
+    let driveKind = 'folder';
+    let driveId = '';
+    if (folderMatch) {
+      driveKind = 'folder';
+      driveId = folderMatch[1];
+    } else if (fileMatch) {
+      driveKind = 'file';
+      driveId = fileMatch[1];
+    } else if (docMatch) {
+      driveKind = 'doc';
+      driveId = docMatch[2];
+    } else if (cleanParamId) {
+      driveKind = 'file';
+      driveId = cleanParamId;
+    } else if (host === 'docs.google.com') {
+      driveKind = 'doc';
+    }
+
+    const defaultName = driveKind === 'folder'
+      ? `Thư mục Google Drive${driveId ? ` (${driveId.slice(0, 8)}…)` : ''}`
+      : driveKind === 'doc'
+        ? `Tài liệu Google Docs${driveId ? ` (${driveId.slice(0, 8)}…)` : ''}`
+        : `File Google Drive${driveId ? ` (${driveId.slice(0, 8)}…)` : ''}`;
+
+    return { ok: true, url: parsed.href, driveKind, driveId, defaultName };
+  }
+
+  function formatItemMetaSummary(item) {
+    if (item.kind === 'drive') {
+      const kindLabel = item.driveKind === 'folder' ? 'Thư mục Drive' : item.driveKind === 'doc' ? 'Google Docs' : 'File Drive';
+      const idBit = item.driveId ? ` · ID: ${item.driveId.slice(0, 12)}${item.driveId.length > 12 ? '…' : ''}` : '';
+      return `${kindLabel}${idBit} · ${item.url}`;
+    }
+    const parts = [];
+    if (item.width && item.height) {
+      const ratio = formatAspectLabel(item.width, item.height);
+      parts.push(`${item.width}×${item.height}${ratio ? ` (${ratio})` : ''}`);
+    }
+    if (item.durationSec) parts.push(formatDuration(item.durationSec));
+    if (item.sizeBytes) parts.push(formatBytes(item.sizeBytes));
+    const hasBlob = runtimeBlobUrls.has(item.id);
+    if (!hasBlob) parts.push('Đã lưu thông tin · chọn lại file nếu muốn phát thử');
+    return parts.join(' · ') || 'File đính kèm từ máy';
+  }
+
+  function summarizeProjectSources(projectSlug = worldState.project) {
+    const items = getProjectSources(projectSlug);
+    const references = items.filter((x) => x.role === 'reference');
+    const sources = items.filter((x) => x.role === 'source');
+    const fileItems = items.filter((x) => x.kind === 'file');
+    const driveItems = items.filter((x) => x.kind === 'drive');
+
+    const detectedVideo =
+      references.find((x) => x.kind === 'file' && x.mediaType === 'video' && (x.width || x.durationSec)) ||
+      items.find((x) => x.kind === 'file' && x.mediaType === 'video' && (x.width || x.durationSec)) ||
+      items.find((x) => x.kind === 'file' && x.width && x.height) ||
+      null;
+
+    const formatPlainLine = (item, idx) => {
+      const roleTag = item.role === 'reference' ? 'Video mẫu' : 'File Source';
+      if (item.kind === 'drive') {
+        const k = item.driveKind === 'folder' ? 'Google Drive Folder' : item.driveKind === 'doc' ? 'Google Docs' : 'Google Drive File';
+        const label = item.note ? `${item.note} (${k})` : item.name;
+        return `  ${idx + 1}. [${roleTag} · ${k}] ${label} → ${item.url}`;
+      }
+      const specs = [
+        item.width && item.height ? `${item.width}×${item.height} ${formatAspectLabel(item.width, item.height)}`.trim() : '',
+        item.durationSec ? formatDuration(item.durationSec) : '',
+        item.sizeBytes ? formatBytes(item.sizeBytes) : '',
+      ].filter(Boolean).join(', ');
+      return `  ${idx + 1}. [${roleTag} · File máy] ${item.name}${specs ? ` (${specs})` : ''}`;
+    };
+
+    const formatMdLine = (item, idx) => {
+      const roleTag = item.role === 'reference' ? 'Video mẫu' : 'File Source';
+      if (item.kind === 'drive') {
+        const k = item.driveKind === 'folder' ? 'Drive Folder' : item.driveKind === 'doc' ? 'Google Docs' : 'Drive File';
+        const title = item.note || item.name;
+        return `${idx + 1}. **${roleTag} (${k}):** [${title}](${item.url})`;
+      }
+      const specs = [
+        item.width && item.height ? `${item.width}×${item.height} ${formatAspectLabel(item.width, item.height)}`.trim() : '',
+        item.durationSec ? formatDuration(item.durationSec) : '',
+        item.sizeBytes ? formatBytes(item.sizeBytes) : '',
+      ].filter(Boolean).join(' · ');
+      return `${idx + 1}. **${roleTag} (File máy):** \`${item.name}\`${specs ? ` — ${specs}` : ''}`;
+    };
+
+    return {
+      items,
+      references,
+      sources,
+      fileItems,
+      driveItems,
+      detectedVideo,
+      textBlock: items.length ? items.map(formatPlainLine).join('\n') : '',
+      markdownBlock: items.length ? items.map(formatMdLine).join('\n') : '',
+    };
+  }
+
+  function closeMediaPreview() {
+    if (mediaPreviewStage) mediaPreviewStage.innerHTML = '';
+    if (mediaPreviewDialog && mediaPreviewDialog.open) mediaPreviewDialog.close();
+  }
+
+  function openMediaPreview(item) {
+    if (!mediaPreviewDialog || !item) return;
+    hideToast();
+    mediaPreviewTitle.textContent = item.note || item.name;
+    mediaPreviewMeta.textContent = formatItemMetaSummary(item);
+    mediaPreviewStage.innerHTML = '';
+
+    if (item.kind === 'drive' && item.driveKind === 'file' && item.driveId) {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(item.driveId)}/preview`;
+      iframe.title = `Xem trước Google Drive: ${item.note || item.name}`;
+      iframe.setAttribute('allow', 'autoplay');
+      iframe.setAttribute('referrerpolicy', 'no-referrer');
+      mediaPreviewStage.append(iframe);
+      mediaPreviewExtLink.href = item.url;
+      mediaPreviewExtLink.hidden = false;
+    } else if (item.kind === 'file') {
+      const blobUrl = runtimeBlobUrls.get(item.id);
+      mediaPreviewExtLink.hidden = true;
+      if (!blobUrl) {
+        showToast('File này được lưu từ phiên trước — hãy chọn lại file từ máy để phát thử.', 'warn');
+        return;
+      }
+      if (item.mediaType === 'video') {
+        const video = document.createElement('video');
+        video.src = blobUrl;
+        video.controls = true;
+        video.playsInline = true;
+        mediaPreviewStage.append(video);
+      } else if (item.mediaType === 'audio') {
+        const audio = document.createElement('audio');
+        audio.src = blobUrl;
+        audio.controls = true;
+        mediaPreviewStage.append(audio);
+      } else if (item.mediaType === 'image') {
+        const img = document.createElement('img');
+        img.src = blobUrl;
+        img.alt = item.name;
+        mediaPreviewStage.append(img);
+      } else {
+        const p = document.createElement('p');
+        p.style.cssText = 'color:#E2E8F0;padding:24px;text-align:center;font-size:13px;';
+        p.textContent = `Đã đính kèm file source "${item.name}" (${formatBytes(item.sizeBytes) || 'không rõ dung lượng'}). File này sẵn sàng bàn giao cho 8 phòng.`;
+        mediaPreviewStage.append(p);
+      }
+    } else {
+      return;
+    }
+
+    mediaPreviewDialog.showModal();
+    closeMediaPreviewBtn.focus();
+  }
+
+  function renderMediaHub() {
+    const summary = summarizeProjectSources(worldState.project);
+    const total = summary.items.length;
+    const filesCount = summary.fileItems.length;
+    const driveCount = summary.driveItems.length;
+
+    if (mediaCountBadge) {
+      mediaCountBadge.textContent = total === 0
+        ? '0 tư liệu'
+        : `${total} tư liệu (${filesCount} file · ${driveCount} Drive)`;
+    }
+    if (clearMediaBtn) clearMediaBtn.hidden = total === 0;
+
+    if (asideMediaBar && asideMediaSummary) {
+      asideMediaBar.classList.toggle('has-items', total > 0);
+      if (total === 0) {
+        asideMediaSummary.textContent = '📎 Chưa gắn Video mẫu / File Source / Drive';
+      } else {
+        const refPart = summary.references.length ? `${summary.references.length} mẫu` : '';
+        const srcPart = summary.sources.length ? `${summary.sources.length} source` : '';
+        const drivePart = driveCount ? `${driveCount} Drive` : '';
+        const detail = [refPart, srcPart, drivePart].filter(Boolean).join(' · ');
+        asideMediaSummary.textContent = `📎 Đã gắn ${total} tư liệu (${detail})`;
+      }
+    }
+
+    if (!mediaSourceList) return;
+    mediaSourceList.innerHTML = '';
+
+    if (total === 0) {
+      const li = document.createElement('li');
+      li.className = 'media-empty';
+      li.textContent = 'Chưa có Video mẫu, File Source hoặc link Google Drive nào cho dự án này. Hãy kéo thả file từ máy hoặc dán link Google Drive ở trên — toàn bộ 8 phòng dựng phim và file Markdown xuất ra sẽ tự động bám theo tư liệu của bạn.';
+      mediaSourceList.append(li);
+      return;
+    }
+
+    summary.items.forEach((item) => {
+      const li = document.createElement('li');
+      li.className = 'media-item';
+
+      const main = document.createElement('div');
+      main.className = 'media-item-main';
+
+      const thumb = document.createElement('div');
+      thumb.className = `media-thumb${item.kind === 'drive' ? ' is-drive' : ''}`;
+      const blobUrl = item.kind === 'file' ? runtimeBlobUrls.get(item.id) : null;
+      if (item.kind === 'file' && item.mediaType === 'image' && blobUrl) {
+        const img = document.createElement('img');
+        img.src = blobUrl;
+        img.alt = '';
+        thumb.append(img);
+      } else if (item.kind === 'drive') {
+        thumb.textContent = item.driveKind === 'folder' ? 'DIR' : item.driveKind === 'doc' ? 'DOC' : 'DRV';
+      } else {
+        thumb.textContent = item.mediaType === 'video' ? 'VID' : item.mediaType === 'audio' ? 'AUD' : item.mediaType === 'subtitle' ? 'SRT' : 'SRC';
+      }
+
+      const metaCol = document.createElement('div');
+      metaCol.className = 'media-meta-col';
+
+      const titleRow = document.createElement('div');
+      titleRow.className = 'media-title-row';
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'media-name';
+      nameEl.textContent = item.note || item.name;
+
+      const roleTag = document.createElement('span');
+      roleTag.className = `media-tag ${item.role === 'reference' ? 'is-ref' : 'is-src'}`;
+      roleTag.textContent = item.role === 'reference' ? 'Video mẫu' : 'File Source';
+
+      titleRow.append(nameEl, roleTag);
+
+      if (item.kind === 'drive') {
+        const driveTag = document.createElement('span');
+        driveTag.className = 'media-tag is-drive';
+        driveTag.textContent = item.driveKind === 'folder' ? 'Drive Folder' : item.driveKind === 'doc' ? 'Google Docs' : 'Drive File';
+        titleRow.append(driveTag);
+      }
+
+      const subEl = document.createElement('span');
+      subEl.className = 'media-sub';
+      subEl.textContent = formatItemMetaSummary(item);
+
+      metaCol.append(titleRow, subEl);
+      main.append(thumb, metaCol);
+
+      const actions = document.createElement('div');
+      actions.className = 'media-item-actions';
+
+      const canPreviewLocal = item.kind === 'file' && Boolean(blobUrl) && ['video', 'audio', 'image'].includes(item.mediaType);
+      const canPreviewDrive = item.kind === 'drive' && item.driveKind === 'file' && Boolean(item.driveId);
+      if (canPreviewLocal || canPreviewDrive) {
+        const previewBtn = document.createElement('button');
+        previewBtn.type = 'button';
+        previewBtn.className = 'media-act-btn';
+        previewBtn.textContent = 'Xem thử';
+        previewBtn.addEventListener('click', () => openMediaPreview(item));
+        actions.append(previewBtn);
+      }
+
+      if (item.kind === 'drive' && item.url) {
+        const openLink = document.createElement('a');
+        openLink.className = 'media-act-btn';
+        openLink.href = item.url;
+        openLink.target = '_blank';
+        openLink.rel = 'noopener noreferrer';
+        openLink.textContent = 'Mở Drive ↗';
+        actions.append(openLink);
+      }
+
+      const toggleRoleBtn = document.createElement('button');
+      toggleRoleBtn.type = 'button';
+      toggleRoleBtn.className = 'media-act-btn';
+      toggleRoleBtn.textContent = item.role === 'reference' ? 'Đổi → Source' : 'Đổi → Mẫu';
+      toggleRoleBtn.addEventListener('click', () => {
+        item.role = item.role === 'reference' ? 'source' : 'reference';
+        savePublicSources();
+        renderMediaHub();
+        showToast(`Đã đổi "${item.note || item.name}" sang ${item.role === 'reference' ? 'Video mẫu' : 'File Source'}.`);
+      });
+      actions.append(toggleRoleBtn);
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'media-act-btn is-danger';
+      delBtn.setAttribute('aria-label', `Xoá ${item.note || item.name}`);
+      delBtn.textContent = 'Xoá';
+      delBtn.addEventListener('click', () => removeProjectSource(item.id));
+      actions.append(delBtn);
+
+      li.append(main, actions);
+      mediaSourceList.append(li);
+    });
+  }
+
+  async function addLocalFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    const role = getSelectedMediaRole();
+    const list = getProjectSources(worldState.project);
+
+    for (const file of files) {
+      const id = `src-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      const mediaType = classifyFileMediaType(file);
+      const objectUrl = URL.createObjectURL(file);
+      runtimeBlobUrls.set(id, objectUrl);
+      const meta = await extractLocalMediaMeta(file, mediaType, objectUrl);
+
+      list.unshift({
+        id,
+        kind: 'file',
+        role,
+        name: file.name || 'file-source',
+        note: '',
+        mime: file.type || '',
+        mediaType,
+        sizeBytes: file.size || 0,
+        width: meta.width,
+        height: meta.height,
+        durationSec: meta.durationSec,
+        url: '',
+        driveKind: '',
+        driveId: '',
+        addedAt: new Date().toISOString(),
+      });
+    }
+
+    savePublicSources();
+    renderMediaHub();
+    const label = role === 'reference' ? 'Video mẫu' : 'File Source';
+    addLog('studio', `Đã gắn ${files.length} ${label} từ máy vào dự án ${worldState.project}.`);
+    showToast(`Đã nhận ${files.length} ${label} cho đội 8 phòng!`, 'success');
+  }
+
+  function removeProjectSource(itemId) {
+    const list = getProjectSources(worldState.project);
+    const idx = list.findIndex((x) => x.id === itemId);
+    if (idx < 0) return;
+    const [removed] = list.splice(idx, 1);
+    const blobUrl = runtimeBlobUrls.get(itemId);
+    if (blobUrl) {
+      URL.revokeObjectURL(blobUrl);
+      runtimeBlobUrls.delete(itemId);
+    }
+    savePublicSources();
+    renderMediaHub();
+    addLog('studio', `Đã gỡ tư liệu "${removed.note || removed.name}".`);
+    showToast('Đã xoá tư liệu khỏi dự án.');
+  }
+
+  function clearProjectSources() {
+    const list = getProjectSources(worldState.project);
+    if (!list.length) return;
+    for (const item of list) {
+      const blobUrl = runtimeBlobUrls.get(item.id);
+      if (blobUrl) {
+        URL.revokeObjectURL(blobUrl);
+        runtimeBlobUrls.delete(item.id);
+      }
+    }
+    projectSourcesMap[worldState.project] = [];
+    savePublicSources();
+    renderMediaHub();
+    addLog('studio', `Đã xoá toàn bộ tư liệu đính kèm của dự án ${worldState.project}.`);
+    showToast('Đã xoá toàn bộ tư liệu đính kèm của dự án này.');
+  }
+
+  function setDriveUrlError(msg) {
+    if (!driveUrlError || !driveUrlInput) return;
+    if (msg) {
+      driveUrlError.textContent = msg;
+      driveUrlError.hidden = false;
+      driveUrlInput.setAttribute('aria-invalid', 'true');
+    } else {
+      driveUrlError.textContent = '';
+      driveUrlError.hidden = true;
+      driveUrlInput.removeAttribute('aria-invalid');
+    }
+  }
+
   function humanizeSlug(slug) {
     return String(slug || 'du-an-video')
       .replace(/[-_]+/g, ' ')
@@ -1590,10 +2398,25 @@ window.VideoWorld = (() => {
   function inferVideoContext(projectSlug, taskText) {
     const raw = `${projectSlug} ${taskText}`.toLowerCase();
     const displayName = humanizeSlug(projectSlug);
+    const srcSummary = summarizeProjectSources(projectSlug);
+    const det = srcSummary.detectedVideo;
+
     const durMatch = raw.match(/(\d{2,3})\s*(s|giay|giây)/);
-    const duration = durMatch ? Math.min(180, Math.max(10, Number(durMatch[1]))) : 30;
-    const isLandscape = /(16:9|ngang|youtube|tvc|landscape)/.test(raw) && !/(9:16|doc|dọc|tiktok|reels|shorts)/.test(raw);
-    const aspect = isLandscape ? '16:9 (1920×1080)' : '9:16 (1080×1920)';
+    let duration = durMatch ? Math.min(180, Math.max(10, Number(durMatch[1]))) : 30;
+    if (!durMatch && det && typeof det.durationSec === 'number' && det.durationSec >= 5) {
+      duration = Math.min(600, Math.max(5, Math.round(det.durationSec)));
+    }
+
+    const explicitLandscape = /(16:9|ngang|youtube|tvc|landscape)/.test(raw);
+    const explicitPortrait = /(9:16|doc|dọc|tiktok|reels|shorts)/.test(raw);
+    let isLandscape = explicitLandscape && !explicitPortrait;
+    let aspect = isLandscape ? '16:9 (1920×1080)' : '9:16 (1080×1920)';
+    if (!explicitLandscape && !explicitPortrait && det && det.width && det.height) {
+      isLandscape = det.width > det.height;
+      const ratioTag = formatAspectLabel(det.width, det.height) || (isLandscape ? '16:9' : '9:16');
+      aspect = `${ratioTag} (${det.width}×${det.height} từ file đính kèm)`;
+    }
+
     const fps = /(60fps|60 fps)/.test(raw) ? 60 : 30;
     const totalFrames = duration * fps;
     const wordBudget = Math.round(duration * 3.1);
@@ -1610,7 +2433,7 @@ window.VideoWorld = (() => {
       mood = 'Thanh lịch · Tinh tế · Điện ảnh';
       musicStyle = 'Ambient synth + nhịp trống mềm sâu (không lời)';
     }
-    return { displayName, duration, aspect, fps, totalFrames, wordBudget, mood, musicStyle, isLandscape };
+    return { displayName, duration, aspect, fps, totalFrames, wordBudget, mood, musicStyle, isLandscape, srcSummary };
   }
 
   function sanitizeProjectSlug(raw) {
@@ -1654,6 +2477,7 @@ window.VideoWorld = (() => {
   }
 
   async function loadInitialData() {
+    loadPublicSources();
     let loaded = null;
     try { loaded = JSON.parse(localStorage.getItem(PUBLIC_MEM_KEY) || 'null'); } catch {}
     const srcAgents = (loaded && loaded.agents) ? loaded.agents : PUBLIC_SEED_AGENTS;
@@ -1683,6 +2507,7 @@ window.VideoWorld = (() => {
     worldState.projects = list;
     recalculateOverallProgress();
     renderProjectSelect();
+    renderMediaHub();
     updateHud();
     renderRoomPills();
     renderInspector();
@@ -1738,12 +2563,14 @@ window.VideoWorld = (() => {
     const task = (overrideTask || customDirectiveInput.value || z.quickTasks[0]).trim();
     const rules = memory.agents[agentId]?.rules || [];
     const upstream = getUpstreamDigest(agentId);
+    const srcSummary = summarizeProjectSources(worldState.project);
     const activeSquad = (worldState.rooms[agentId]?.workers || [])
       .slice(0, worldState.workersPerRoom)
       .map((w) => `${w.name} (${w.specialty})`)
       .join(' + ');
 
-    return [
+    let stepNum = 2;
+    const blocks = [
       `# CHỈ ĐẠO CHUYÊN GIA VIDEO: @${agentId} (${z.code} — ${z.label})`,
       `- **Vai trò:** ${pb.role}`,
       `- **Dự án video:** \`projects/${worldState.project}\` · **Tổ thực thi:** ${activeSquad}`,
@@ -1751,20 +2578,32 @@ window.VideoWorld = (() => {
       '',
       `## 1. Nhiệm vụ cụ thể`,
       task,
-      upstream ? `\n## 2. Dữ liệu bàn giao kế thừa từ phòng trước\n${upstream}` : '',
-      `\n## ${upstream ? '3' : '2'}. Chuẩn sản xuất & hậu kỳ bắt buộc`,
-      ...pb.standards.map((s) => `- ${s}`),
-      `\n## ${upstream ? '4' : '3'}. Những lỗi nghiệp dư tuyệt đối cấm`,
-      ...pb.forbidden.map((f) => `- ${f}`),
-      rules.length ? `\n## ${upstream ? '5' : '4'}. Quy tắc riêng do chủ dự án dạy (ƯU TIÊN CAO NHẤT)\n${rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : '',
+    ];
+    if (srcSummary.markdownBlock) {
+      blocks.push(`\n## ${stepNum++}. Tư liệu đính kèm (Video mẫu, File Source & Google Drive)\n${srcSummary.markdownBlock}`);
+    }
+    if (upstream) {
+      blocks.push(`\n## ${stepNum++}. Dữ liệu bàn giao kế thừa từ phòng trước\n${upstream}`);
+    }
+    blocks.push(`\n## ${stepNum++}. Chuẩn sản xuất & hậu kỳ bắt buộc`, ...pb.standards.map((s) => `- ${s}`));
+    blocks.push(`\n## ${stepNum++}. Những lỗi nghiệp dư tuyệt đối cấm`, ...pb.forbidden.map((f) => `- ${f}`));
+    if (rules.length) {
+      blocks.push(`\n## ${stepNum++}. Quy tắc riêng do chủ dự án dạy (ƯU TIÊN CAO NHẤT)\n${rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}`);
+    }
+    blocks.push(
       `\n## Tiêu chí nghiệm thu (Definition of Done)`,
       `- ${pb.dod}`,
-      '- Trả kết quả có mốc thời gian, thông số kỹ thuật rõ ràng, áp dụng thẳng vào timeline dựng phim.',
-    ].filter(Boolean).join('\n');
+      '- Trả kết quả có mốc thời gian, thông số kỹ thuật rõ ràng, bám sát Video mẫu/File Source đính kèm và áp dụng thẳng vào timeline dựng phim.'
+    );
+    return blocks.filter(Boolean).join('\n');
   }
 
   async function exportAllToDisk() {
     const completed = ZONE_LIST.filter((z) => Boolean(memory.agents[z.agentId]?.lastOutput)).length;
+    const srcSummary = summarizeProjectSources(worldState.project);
+    const mediaSection = srcSummary.markdownBlock
+      ? `## Tư liệu đính kèm (Video mẫu, File Source & Google Drive)\n\n${srcSummary.markdownBlock}\n\n---\n\n`
+      : '';
     const sections = ZONE_LIST.map((z) => {
       const mem = memory.agents[z.agentId];
       const out = mem.lastOutput || '_Chưa chạy phòng này._';
@@ -1772,7 +2611,7 @@ window.VideoWorld = (() => {
       return `## ${z.code}: ${z.label}\n\n\`\`\`text\n${out}\n\`\`\`\n\n<details>\n<summary>Lệnh giao AI thật cho ${z.code}</summary>\n\n\`\`\`markdown\n${promptBlock}\n\`\`\`\n</details>\n`;
     }).join('\n---\n\n');
     const exportedAt = new Date().toLocaleString('vi-VN');
-    const md = `# KỊCH BẢN & HỒ SƠ DỰNG VIDEO — ${worldState.project}\n\n- **Tiến độ:** ${completed}/${ZONE_LIST.length} phòng đã hoàn thành (${Math.round(worldState.overallProgress)}%)\n- **Nhân sự mỗi phòng:** ${worldState.workersPerRoom} người song song\n- **Xuất lúc:** ${exportedAt}\n\n---\n\n${sections}`;
+    const md = `# KỊCH BẢN & HỒ SƠ DỰNG VIDEO — ${worldState.project}\n\n- **Tiến độ:** ${completed}/${ZONE_LIST.length} phòng đã hoàn thành (${Math.round(worldState.overallProgress)}%)\n- **Nhân sự mỗi phòng:** ${worldState.workersPerRoom} người song song\n- **Tư liệu đính kèm:** ${srcSummary.items.length} mục (${srcSummary.fileItems.length} file máy · ${srcSummary.driveItems.length} link Google Drive)\n- **Xuất lúc:** ${exportedAt}\n\n---\n\n${mediaSection}${sections}`;
     const fname = `VIDEO-PLAN-${worldState.project}.md`;
     triggerMarkdownDownload(fname, md);
     addLog('studio', `Đã tải xuống file ${fname}`);
@@ -1784,6 +2623,7 @@ window.VideoWorld = (() => {
     const zone = ZONE_BY_AGENT[agentId];
     const pb = VIDEO_AGENT_PLAYBOOKS[agentId];
     const v = inferVideoContext(worldState.project, taskText);
+    const srcSummary = v.srcSummary;
     const count = worldState.workersPerRoom;
     const squadLine = (worldState.rooms[agentId]?.workers || [])
       .slice(0, count)
@@ -1798,10 +2638,16 @@ window.VideoWorld = (() => {
     const t2 = Math.round(v.duration * 0.35);
     const t3 = Math.round(v.duration * 0.78);
     const doneRooms = ZONE_LIST.filter((z) => z.agentId !== agentId && Boolean(memory.agents[z.agentId]?.lastOutput)).length;
+    const refHint = srcSummary.references.length
+      ? ` (bám nhịp & phong cách từ ${srcSummary.references.length} Video mẫu đã gửi)`
+      : '';
+    const srcHint = srcSummary.sources.length || srcSummary.driveItems.length
+      ? ` · Đã đồng bộ ${srcSummary.fileItems.length} file source & ${srcSummary.driveItems.length} link Drive`
+      : '';
 
     const specByAgent = {
       'video-creative-director': [
-        `[1] THÔNG SỐ SẢN XUẤT & MOOD`,
+        `[1] THÔNG SỐ SẢN XUẤT & MOOD${refHint}`,
         `  • Dự án: ${v.displayName} | Mood 3 từ: ${v.mood}`,
         `  • Định dạng: ${v.aspect} · ${v.fps}fps · Thời lượng ${v.duration}s (${v.totalFrames} frames)`,
         `  • Hook 0–${t1}s (0–${t1 * v.fps}f): Mở thẳng bằng cú chuyển động cận cảnh + câu hỏi kích thích tò mò.`,
@@ -1810,7 +2656,7 @@ window.VideoWorld = (() => {
       ].join('\n'),
 
       'video-script-storyboard': [
-        `[1] KỊCH BẢN & SHOT LIST (Định mức ~${v.wordBudget} chữ · ~3.1 chữ/giây)`,
+        `[1] KỊCH BẢN & SHOT LIST (Định mức ~${v.wordBudget} chữ · ~3.1 chữ/giây)${refHint}`,
         `  • 00:00–00:0${t1} (f0–${t1 * v.fps}): [HOOK] Cảnh cận chuyển động mạnh — 1 câu ngắn gây tò mò (không chào dài dòng).`,
         `  • 00:0${t1}–00:${String(t2).padStart(2, '0')} (f${t1 * v.fps}–${t2 * v.fps}): [BỐI CẢNH] 2 cảnh 3s kể lý do / cảm giác mà hình ảnh không nói hết.`,
         `  • 00:${String(t2).padStart(2, '0')}–00:${String(t3).padStart(2, '0')} (f${t2 * v.fps}–${t3 * v.fps}): [CHI TIẾT ĐẮT] 3–4 cảnh B-Roll 2.5s; chừa 0.5s khoảng nghỉ sau câu đinh.`,
@@ -1819,13 +2665,13 @@ window.VideoWorld = (() => {
       ].join('\n'),
 
       'video-visual-producer': [
-        `[1] BẢNG QUAY DOP & CÚ MÁY SÁNG TẠO (Đổi cỡ cảnh mỗi 2–4s)`,
+        `[1] BẢNG QUAY DOP & CÚ MÁY SÁNG TẠO (Đổi cỡ cảnh mỗi 2–4s)${refHint}`,
         `  • Cảnh 1 (Hook): 24mm Push-in / Orbit 360° quanh chủ thể → tạo hút mắt ngay khung hình đầu.`,
         `  • Cảnh 2–3 (Dẫn): 50mm góc ngang tầm mắt + chuyển cảnh In-camera (Whip Pan hoặc Match Cut động tác tay).`,
         `  • Cảnh 4–5 (Cao trào): 85mm Macro cận kết cấu/biểu cảm + Dolly chậm nhấn chi tiết đắt.`,
         `[2] ÁNH SÁNG & KIỂM SOÁT SOURCE`,
         `  • Key Light ấm mềm 45° + Rim Light tách nền nổi khối + Negative Fill tạo chiều sâu.`,
-        `  • Đã kiểm metadata, fps khớp ${v.fps}fps và quyền sử dụng thương mại cho toàn bộ footage/stock.`,
+        `  • Đã kiểm metadata, fps khớp ${v.fps}fps và quyền sử dụng thương mại cho toàn bộ footage/stock${srcHint}.`,
       ].join('\n'),
 
       'video-audio-sound-designer': [
@@ -1839,7 +2685,7 @@ window.VideoWorld = (() => {
       ].join('\n'),
 
       'video-timeline-editor': [
-        `[1] SƠ ĐỒ TIMELINE 7 TRACK ĐẶT TÊN & KHÓA CHUẨN`,
+        `[1] SƠ ĐỒ TIMELINE 7 TRACK ĐẶT TÊN & KHÓA CHUẨN${srcHint}`,
         `  • Video: V1 Footage chính | V2 B-Roll / Cutaway | V3 Adjustment Grade | V4 Captions & Titles`,
         `  • Audio: A1 Voice (Dialogue Bus) | A2 Music (Music Bus) | A3 SFX (SFX Bus)`,
         `[2] NHỊP CẮT, LOCALITY & SPEED RAMP (${v.totalFrames} frames @ ${v.fps}fps)`,
@@ -1858,7 +2704,7 @@ window.VideoWorld = (() => {
       ].join('\n'),
 
       'video-color-vfx-artist': [
-        `[1] QUY TRÌNH CHỈNH MÀU 4 BƯỚC (Mood: ${v.mood})`,
+        `[1] QUY TRÌNH CHỈNH MÀU 4 BƯỚC (Mood: ${v.mood})${refHint}`,
         `  • Bước 1 Balance: Cân phơi sáng, điểm đen/trắng & độ tương phản trước khi chỉnh màu.`,
         `  • Bước 2 Match: Chọn 1 Hero Shot đại diện cảnh, khớp mọi shot khác về Hero Shot (ưu tiên giữ màu da tự nhiên).`,
         `  • Bước 3 Look: 1 Adjustment Layer toàn bài + LUT dưới 45% cường độ (cấm Teal & Orange phản xạ).`,
@@ -1877,6 +2723,10 @@ window.VideoWorld = (() => {
       ].join('\n'),
     };
 
+    const sourcesNote = srcSummary.textBlock
+      ? `\n\n[TƯ LIỆU ĐÍNH KÈM: VIDEO MẪU, FILE SOURCE & GOOGLE DRIVE]\n${srcSummary.textBlock}`
+      : '';
+
     const upstreamNote = prevHandoff
       ? `\n\n[KẾ THỪA TỪ PHÒNG TRƯỚC]\n• Đã đồng bộ ngữ cảnh: ${prevHandoff.split('\n')[0]}`
       : '';
@@ -1886,8 +2736,9 @@ window.VideoWorld = (() => {
       `Video: ${worldState.project} · Tổ ${count} người (${squadLine})\n` +
       `Skill áp dụng: ${pb.skills.join(' · ')}\n` +
       `Nhiệm vụ: ${taskText}\n\n` +
-      `${specByAgent[agentId] || '• Hoàn tất công việc theo chuẩn xưởng dựng video.'}\n\n` +
-      `[QUY TẮC BẠN ĐÃ DẠY — ĐÃ KIỂM CHỨNG]\n${rulesText}` +
+      `${specByAgent[agentId] || '• Hoàn tất công việc theo chuẩn xưởng dựng video.'}` +
+      sourcesNote +
+      `\n\n[QUY TẮC BẠN ĐÃ DẠY — ĐÃ KIỂM CHỨNG]\n${rulesText}` +
       upstreamNote +
       `\n\n[TIÊU CHÍ NGHIỆM THU]\n• ${pb.dod}`
     );
@@ -2374,7 +3225,7 @@ window.VideoWorld = (() => {
         w.status = 'idle'; w.bubble = ''; w.progress = 0; w.carrying = null;
       }
     }
-    addLog('studio', 'Đã làm mới toàn bộ 8 phòng dựng video (giữ nguyên các quy tắc đã dạy).');
+    addLog('studio', 'Đã làm mới toàn bộ 8 phòng dựng video (giữ nguyên các quy tắc đã dạy và tư liệu đính kèm).');
     updateHud(); renderRoomPills(); renderInspector(); requestRenderNow();
   }
 
@@ -2505,7 +3356,7 @@ window.VideoWorld = (() => {
     resetBtn.classList.remove('is-confirm');
     resetBtn.textContent = 'Làm mới';
     resetAll();
-    showToast('Đã làm mới toàn bộ 8 phòng dựng video (giữ nguyên quy tắc đã dạy).');
+    showToast('Đã làm mới 8 phòng dựng video (giữ nguyên quy tắc & tư liệu đính kèm).');
   });
 
   handoffTeaser.addEventListener('click', () => switchTab('handoff'));
@@ -2529,13 +3380,14 @@ window.VideoWorld = (() => {
   });
 
   modeToggleBtn.addEventListener('click', () => {
-    showToast('Bản web công khai tự động lưu dự án, cấp độ và quy tắc ngay trên trình duyệt của bạn.', 'success');
+    showToast('Bản web công khai tự động lưu dự án, tư liệu Drive và quy tắc ngay trên trình duyệt của bạn.', 'success');
   });
 
   projectSelect.addEventListener('change', () => {
     worldState.project = projectSelect.value;
     safeStorageSet(STORAGE_KEYS.project, worldState.project);
     syncUrlState();
+    renderMediaHub();
     addLog('studio', `Đã chuyển sang dự án video "${worldState.project}".`);
     showToast(`Đang dựng dự án ${worldState.project}`);
   });
@@ -2557,10 +3409,132 @@ window.VideoWorld = (() => {
     safeStorageSet(STORAGE_KEYS.project, slug);
     syncUrlState();
     renderProjectSelect();
+    renderMediaHub();
     projectDialog.close();
     addLog('studio', `Đã tạo dự án mới "${slug}".`);
     showToast(`Đã tạo dự án "${slug}" thành công!`, 'success');
   });
+
+  if (sourceFileInput) {
+    sourceFileInput.addEventListener('change', () => {
+      if (sourceFileInput.files && sourceFileInput.files.length) {
+        addLocalFiles(sourceFileInput.files);
+        sourceFileInput.value = '';
+      }
+    });
+  }
+
+  if (mediaDropzone) {
+    let dragDepth = 0;
+    mediaDropzone.addEventListener('dragenter', (e) => {
+      e.preventDefault();
+      dragDepth++;
+      mediaDropzone.classList.add('is-dragover');
+    });
+    mediaDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+      mediaDropzone.classList.add('is-dragover');
+    });
+    mediaDropzone.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) mediaDropzone.classList.remove('is-dragover');
+    });
+    mediaDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      mediaDropzone.classList.remove('is-dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        addLocalFiles(e.dataTransfer.files);
+      }
+    });
+    mediaDropzone.addEventListener('click', (e) => {
+      if (e.target.closest('label, input, button, a')) return;
+      if (sourceFileInput) sourceFileInput.click();
+    });
+  }
+
+  if (driveUrlInput) {
+    driveUrlInput.addEventListener('input', () => setDriveUrlError(''));
+  }
+
+  if (driveLinkForm) {
+    driveLinkForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const parsed = parseGoogleDriveUrl(driveUrlInput.value);
+      if (!parsed.ok) {
+        setDriveUrlError(parsed.error);
+        driveUrlInput.focus();
+        return;
+      }
+      setDriveUrlError('');
+      const role = getSelectedMediaRole();
+      const note = (driveNoteInput ? driveNoteInput.value : '').trim();
+      const list = getProjectSources(worldState.project);
+      list.unshift({
+        id: `drv-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        kind: 'drive',
+        role,
+        name: parsed.defaultName,
+        note,
+        mime: '',
+        mediaType: 'other',
+        sizeBytes: 0,
+        width: null,
+        height: null,
+        durationSec: null,
+        url: parsed.url,
+        driveKind: parsed.driveKind,
+        driveId: parsed.driveId,
+        addedAt: new Date().toISOString(),
+      });
+      savePublicSources();
+      renderMediaHub();
+      driveUrlInput.value = '';
+      if (driveNoteInput) driveNoteInput.value = '';
+      const label = role === 'reference' ? 'Video mẫu' : 'File Source';
+      addLog('studio', `Đã gắn link Google Drive (${label}): ${note || parsed.defaultName}.`);
+      showToast(`Đã gắn link Google Drive vào dự án ${worldState.project}!`, 'success');
+    });
+  }
+
+  let clearMediaConfirmTimer = null;
+  if (clearMediaBtn) {
+    clearMediaBtn.addEventListener('click', () => {
+      if (!clearMediaBtn.classList.contains('is-confirm')) {
+        clearMediaBtn.classList.add('is-confirm');
+        clearMediaBtn.textContent = 'Bấm lại để xoá';
+        clearTimeout(clearMediaConfirmTimer);
+        clearMediaConfirmTimer = setTimeout(() => {
+          clearMediaBtn.classList.remove('is-confirm');
+          clearMediaBtn.textContent = 'Xoá tất cả';
+        }, 4500);
+        return;
+      }
+      clearTimeout(clearMediaConfirmTimer);
+      clearMediaBtn.classList.remove('is-confirm');
+      clearMediaBtn.textContent = 'Xoá tất cả';
+      clearProjectSources();
+    });
+  }
+
+  if (jumpToMediaBtn && mediaHubCard) {
+    jumpToMediaBtn.addEventListener('click', () => {
+      mediaHubCard.scrollIntoView({ behavior: worldState.reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      if (driveUrlInput) {
+        setTimeout(() => driveUrlInput.focus({ preventScroll: true }), 260);
+      }
+    });
+  }
+
+  if (closeMediaPreviewBtn) {
+    closeMediaPreviewBtn.addEventListener('click', closeMediaPreview);
+  }
+  if (mediaPreviewDialog) {
+    mediaPreviewDialog.addEventListener('click', (e) => { if (e.target === mediaPreviewDialog) closeMediaPreview(); });
+    mediaPreviewDialog.addEventListener('close', () => { if (mediaPreviewStage) mediaPreviewStage.innerHTML = ''; });
+  }
 
   customDirectiveInput.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !worldState.busy) {
@@ -2570,7 +3544,7 @@ window.VideoWorld = (() => {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (projectDialog.open) return;
+    if (projectDialog.open || (mediaPreviewDialog && mediaPreviewDialog.open)) return;
     const tag = (e.target && e.target.tagName) || '';
     const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     if (e.key === 'Escape' && worldState.busy) {
@@ -2591,7 +3565,10 @@ window.VideoWorld = (() => {
     newRuleInput.value = '';
     teachRuleDirect(worldState.selectedAgentId, v);
   });
-  newRuleInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); teachRuleBtn.click(); } });
+  newRuleInput.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === 'Enter') { e.preventDefault(); teachRuleBtn.click(); }
+  });
 
   document.querySelectorAll('[data-log-filter]').forEach((b) => {
     b.addEventListener('click', () => {
@@ -2630,7 +3607,7 @@ window.VideoWorld = (() => {
   }
 
   function showToast(msg, tone = 'info') {
-    if (!studioToast || projectDialog.open) return;
+    if (!studioToast || projectDialog.open || (mediaPreviewDialog && mediaPreviewDialog.open)) return;
     lastTriggerBeforeToast = document.activeElement;
     if (studioToastText) studioToastText.textContent = msg;
     else studioToast.textContent = msg;
