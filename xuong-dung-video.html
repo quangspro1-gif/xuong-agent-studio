@@ -1453,11 +1453,165 @@ window.VideoWorld = (() => {
     };
   }
 
-  
   // --- PUBLIC STATIC STANDALONE STORAGE & DOWNLOAD ADAPTER ---
-  const PUBLIC_SEED_AGENTS = {"video-creative-director": {"rules": ["3 giây đầu phải có hook hình ảnh hoặc câu hỏi đánh thẳng vào sự tò mò của người xem"], "done": 0, "lastOutput": ""}, "video-script-storyboard": {"rules": ["Chia rõ từng cảnh theo giây (0-3s, 3-8s...) và viết lời thoại tự nhiên như người thật nói"], "done": 0, "lastOutput": ""}, "video-visual-producer": {"rules": ["Mỗi cảnh quay phải ghi rõ cỡ cảnh, tiêu cự ống kính và kiểu chuyển động máy sáng tạo (Whip Pan, Orbit, Match Cut, Dolly...)"], "done": 0, "lastOutput": ""}, "video-audio-sound-designer": {"rules": ["Giọng đọc luôn rõ nổi bật hơn nhạc nền (giảm nhạc xuống dưới lời thoại) và đạt chuẩn -14 LUFS"], "done": 0, "lastOutput": ""}, "video-timeline-editor": {"rules": ["Cắt gọn khoảng lặng thừa, dùng J-cut/L-cut mượt và đổi góc hình mỗi 2-4 giây cho video ngắn"], "done": 0, "lastOutput": ""}, "video-motion-caption-artist": {"rules": ["Phụ đề tiếng Việt phải đúng chính tả, chữ to rõ và đặt gọn trong vùng an toàn không bị nút bấm che"], "done": 0, "lastOutput": ""}, "video-color-vfx-artist": {"rules": ["Giữ màu da tự nhiên, khớp sáng giữa các cảnh và chỉ dùng chuyển cảnh mượt có chủ ý"], "done": 0, "lastOutput": ""}, "video-qa-export-specialist": {"rules": ["Soi kỹ lệch tiếng-hình, lỗi chính tả phụ đề và xuất đúng định dạng MP4 H.264 1080p/4K"], "done": 0, "lastOutput": ""}};
+  const PUBLIC_SEED_AGENTS = {
+    'video-creative-director': { rules: ['Chốt Mood 3 từ, khung hình (9:16 hoặc 16:9), tổng số frame (giây × fps) và Hook thị giác trong 3 giây đầu'], done: 0, lastOutput: '' },
+    'video-script-storyboard': { rules: ['Mỗi hơi thở 1 ý, lời thoại kể điều khung hình không nói (cấm "Ở đây ta thấy..."), chia Shot List 2–4 giây kèm khoảng nghỉ sau câu đinh'], done: 0, lastOutput: '' },
+    'video-visual-producer': { rules: ['Ghi rõ cỡ cảnh (Toàn/Trung/Cận), tiêu cự (24/50/85mm), ánh sáng Key/Rim và cú máy có chủ đích (Push-in, Orbit, Whip Pan, Match Cut)'], done: 0, lastOutput: '' },
+    'video-audio-sound-designer': { rules: ['Tách 3 Bus (Dialogue/Music/SFX), chuỗi giọng voice_eq→click_remover→de_esser→compressor, sidechain ducker release chậm và limiter -1 dBTP / -14 LUFS'], done: 0, lastOutput: '' },
+    'video-timeline-editor': { rules: ['Đặt tên & khoá từng track, dùng roll/slip giữ tính cục bộ, cắt khoảng lặng > 0.4s, J/L-cut mượt và chỉ speed ramp 1–2 điểm nhấn có ease'], done: 0, lastOutput: '' },
+    'video-motion-caption-artist': { rules: ['Phụ đề 4–6 chữ/dòng nằm gọn vùng an toàn 9:16 (trên 15%, dưới 22%, phải 15%), vào ease-out 3–12 frame và đứng yên hoàn toàn khi người xem đọc'], done: 0, lastOutput: '' },
+    'video-color-vfx-artist': { rules: ['Chỉnh màu theo thứ tự Balance→Match→1 Look trên Adjustment Layer→Shape; lấy da mặt Hero Shot làm chuẩn, cắt thẳng mặc định và kiểm tra màn điện thoại 50% sáng'], done: 0, lastOutput: '' },
+    'video-qa-export-specialist': { rules: ['Kiểm tra sync môi p/b/m, xem tốc độ 1× (có tiếng + tắt tiếng), nghe trên loa điện thoại và xuất MP4 H.264 1080p/4K AAC 320kbps -14 LUFS'], done: 0, lastOutput: '' },
+  };
   const PUBLIC_MEM_KEY = 'video-studio-public-memory-v1';
   const PUBLIC_PROJ_KEY = 'video-studio-public-projects-v1';
+
+  const VIDEO_AGENT_PLAYBOOKS = {
+    'video-creative-director': {
+      role: 'Đạo diễn Sáng tạo & Kiến trúc Nhịp Phim (Video Creative Director)',
+      skills: ['invideo', 'invideo-timeline', 'invideo-media'],
+      standards: [
+        'Đặt "Mood 3 từ" làm kim chỉ nam cho mọi quyết định về cảnh quay, âm thanh và màu sắc.',
+        'Xác định rõ tỉ lệ khung hình (9:16 1080×1920 hoặc 16:9 1920×1080), fps thực tế và tổng frame = giây × fps.',
+        'Phân vai dẫn chính từng phân đoạn: tại mỗi thời điểm chỉ có 1 lớp dẫn (Thoại, Nhạc hoặc SFX), các lớp khác nhường đường.',
+      ],
+      forbidden: [
+        'Cấm mở đầu chậm chạp bằng logo hoặc câu chào dài dòng làm rơi người xem trong 3 giây đầu.',
+        'Cấm nhồi giọng đọc + nhạc có lời + SFX dày cùng lúc khiến người xem bị rối.',
+      ],
+      dod: 'Brief rõ Mood 3 từ, khung hình/fps/frame budget, Hook 0–3s và bản đồ phân vai Âm–Hình từng đoạn.',
+    },
+    'video-script-storyboard': {
+      role: 'Biên kịch Văn nói & Phân cảnh Shot List (Script & Storyboard Writer)',
+      skills: ['invideo-media', 'invideo'],
+      standards: [
+        'Lời thoại nói điều hình ảnh KHÔNG nói được (tại sao, câu chuyện phía sau) — 1 ý trên 1 hơi thở.',
+        'Tính số chữ theo tốc độ nói tự nhiên (~3.2 chữ/giây); chừa khoảng nghỉ (gap) ngay sau câu đinh để đọng cảm xúc.',
+        'Chia Shot List rõ mốc giây & số frame, mỗi cảnh 2–4 giây để giữ mắt người xem.',
+      ],
+      forbidden: [
+        'Cấm viết kiểu thuyết minh thừa thãi ("Ở đây chúng ta thấy...", "Như các bạn đang xem...").',
+        'Cấm viết văn sách vở cứng nhắc hoặc nhồi quá 130 chữ vào video 30 giây.',
+      ],
+      dod: 'Kịch bản lời thoại tự nhiên đủ định mức chữ + bảng phân cảnh từng giây kèm ghi chú hành động hình ảnh.',
+    },
+    'video-visual-producer': {
+      role: 'Đạo diễn Hình ảnh & Quay phim Sáng tạo (DOP / Visual Producer)',
+      skills: ['invideo-media', 'invideo-timeline'],
+      standards: [
+        'Đổi cỡ cảnh (Toàn → Trung → Cận → Macro) mỗi 2–4 giây với chuyển động máy có chủ đích (Push-in, Orbit, Dolly, Whip Pan, Match Cut).',
+        'Ghi rõ tiêu cự ống kính (24mm/50mm/85mm), góc máy và sơ đồ ánh sáng (Key ấm + Rim tách khối).',
+        'Kiểm tra metadata, filmstrip và bản quyền thương mại cho toàn bộ source/stock trước khi đưa vào timeline.',
+      ],
+      forbidden: [
+        'Cấm dùng cú máy lắc vô nghĩa hoặc giữ 1 góc máy tĩnh quá 5 giây trong video ngắn.',
+        'Cấm đưa source chưa kiểm độ phân giải/bản quyền hoặc còn watermark vào bản dựng cuối.',
+      ],
+      dod: 'Bảng quay DOP chi tiết từng cảnh (cỡ cảnh, lens, chuyển động, ánh sáng, chuyển cảnh in-camera) và checklist source.',
+    },
+    'video-audio-sound-designer': {
+      role: 'Kỹ sư Âm thanh, Voice & Mixing Chuẩn Nền tảng (Audio & Sound Designer)',
+      skills: ['invideo-timeline', 'invideo-media'],
+      standards: [
+        'Tách 3 Audio Bus riêng: Dialogue, Music, SFX (+ 1 bus Reverb dùng chung qua Send, không gắn reverb lẻ từng clip).',
+        'Voice Chain theo đúng thứ tự: voice_eq → click_remover → de_esser → compressor nhẹ (giữ hơi thở tự nhiên & room tone).',
+        'Đặt sidechain ducker từ Dialogue lên Bus Music (release chậm để nhạc dâng êm giữa câu), rút nhạc trước câu đinh; Limiter master -1 dBTP, tổng đạt -14 LUFS.',
+      ],
+      forbidden: [
+        'Cấm dùng nhạc nền có lời chồng lên giọng đọc hoặc nhạc "corporate inspiring" sáo rỗng.',
+        'Cấm spam tiếng whoosh trên mọi vết cắt hay tạo khoảng câm tuyệt đối (dead air) thay vì giữ room tone.',
+      ],
+      dod: 'Sơ đồ 3 Bus, thông số Voice Chain, kịch bản điểm vào/ra nhạc (in/out), danh sách SFX chọn lọc và chuẩn -14 LUFS / -1 dBTP.',
+    },
+    'video-timeline-editor': {
+      role: 'Biên tập viên Dựng Phim Đa Track & Nhịp Cắt (Timeline Editor)',
+      skills: ['invideo-timeline'],
+      standards: [
+        'Đặt tên và khoá từng track theo 1 nhiệm vụ: V1 Footage, V2 B-Roll, V3 Adjustment Grade, V4 Titles/Captions, A1 Voice, A2 Music, A3 SFX.',
+        'Áp dụng Locality Test: ưu tiên roll/slip khi tinh chỉnh điểm cắt để không xô lệch phần sau; dùng J-Cut / L-Cut (0.25–0.5s) tạo nhịp mượt.',
+        'Speed Ramp chỉ dùng ở 1–2 khoảnh khắc cần làm rõ, luôn ease bezier (không linear) và lồng âm thanh/hit đi kèm vì retiming tắt tiếng gốc.',
+      ],
+      forbidden: [
+        'Cấm dùng thao tác ripple phá vỡ đồng bộ các track đã khóa nhịp.',
+        'Cấm lạm dụng speed ramp liên tục làm người xem mất cảm giác điểm nhấn.',
+      ],
+      dod: 'Sơ đồ 7 track chuẩn, bảng nhịp cắt (J/L-cut, cắt khoảng lặng > 0.4s) và mốc speed ramp kèm frame chính xác.',
+    },
+    'video-motion-caption-artist': {
+      role: 'Nghệ sĩ Phụ đề Động & Motion Graphics (Motion & Caption Artist)',
+      skills: ['invideo-timeline'],
+      standards: [
+        'Phụ đề tiếng Việt 4–6 chữ/dòng, font đậm rõ dấu, đặt gọn vùng an toàn 9:16 (trên 15%, dưới 22%, phải 15%).',
+        'Keyframe easing: ease-out khi vào (3–12 frames), ease-in nhanh hơn khi ra; overlap vài frame giữa các lớp cùng nhóm.',
+        'Luật Settle: mọi chuyển động phải hạ cánh và ĐỨNG YÊN khi chữ đang được đọc; luôn giữ zoom_x === zoom_y (không méo hình).',
+      ],
+      forbidden: [
+        'Cấm chữ trôi/rung liên tục trong lúc người xem đang đọc hoặc bị che bởi nút Tim/Comment/Caption của TikTok/Reels.',
+        'Cấm dùng easing linear cho đồ hoạ bật vào/ra (linear chỉ dùng cho chữ chạy ticker).',
+      ],
+      dod: 'Quy cách font/viền phụ đề, tọa độ vùng an toàn 9:16 và bảng thông số keyframe (easing, frame duration, settle).',
+    },
+    'video-color-vfx-artist': {
+      role: 'Chuyên gia Chỉnh màu Điện ảnh & Kỹ xảo VFX (Colorist & VFX Artist)',
+      skills: ['invideo-timeline'],
+      standards: [
+        'Quy trình 4 bước: Balance (cân sáng/trắng) → Match (khớp cảnh) → 1 Look thống nhất trên Adjustment Layer → Shape.',
+        'Chọn 1 Hero Shot đại diện cho mỗi bối cảnh; luôn lấy màu da khuôn mặt làm mỏ neo và chỉnh tương phản trước màu sắc.',
+        'Cắt thẳng (Hard Cut) là mặc định; chuyển cảnh đặc biệt chỉ dùng khi có ý nghĩa kể chuyện hoặc motif quay (whip/match cut).',
+      ],
+      forbidden: [
+        'Cấm phản xạ kéo Teal & Orange mặc định, cấm chồng nhiều LUT 100%, cấm chèn gói transition glitch/zoom lòe loẹt giữa 2 cảnh không liên quan.',
+        'Cấm kéo vùng tối quá bệt (crushed blacks) bị mất chi tiết khi xem trên điện thoại độ sáng 50%.',
+      ],
+      dod: 'Công thức grade 4 bước gắn Mood 3 từ, điểm chuẩn Hero Shot/màu da, nguyên tắc chuyển cảnh và kiểm tra màn điện thoại 50%.',
+    },
+    'video-qa-export-specialist': {
+      role: 'Chuyên gia Kiểm duyệt Thành phẩm & Xuất File Chuẩn (QA & Export Specialist)',
+      skills: ['invideo-timeline', 'invideo-media'],
+      standards: [
+        'Kiểm tra phát thực tốc độ 1× ở cả 2 chế độ: CÓ TIẾNG (trên loa điện thoại) và TẮT TIẾNG (phụ đề vẫn truyền đủ ý).',
+        'Soi kỹ lệch tiếng–hình (nhất là cận cảnh âm p, b, m), chính tả/dấu tiếng Việt, black frame ở vết nối và vùng tối ở độ sáng 50%.',
+        'Xuất chuẩn phân phối: MP4 H.264 High Profile, 1080×1920 hoặc 4K đúng fps timeline, Bitrate 12–18 Mbps, Audio AAC 48kHz 320kbps (-14 LUFS / -1 dBTP).',
+      ],
+      forbidden: [
+        'Cấm xuất bản khi còn lỗi chính tả phụ đề, lệch sync, clip bị nén bệt âm thanh hoặc vượt ngưỡng vùng an toàn.',
+      ],
+      dod: 'Bảng kiểm QC Pass/Fail toàn diện (Âm thanh, Hình ảnh, Phụ đề, Vùng an toàn) và thông số Render/Export chuẩn nền tảng.',
+    },
+  };
+
+  function humanizeSlug(slug) {
+    return String(slug || 'du-an-video')
+      .replace(/[-_]+/g, ' ')
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+
+  function inferVideoContext(projectSlug, taskText) {
+    const raw = `${projectSlug} ${taskText}`.toLowerCase();
+    const displayName = humanizeSlug(projectSlug);
+    const durMatch = raw.match(/(\d{2,3})\s*(s|giay|giây)/);
+    const duration = durMatch ? Math.min(180, Math.max(10, Number(durMatch[1]))) : 30;
+    const isLandscape = /(16:9|ngang|youtube|tvc|landscape)/.test(raw) && !/(9:16|doc|dọc|tiktok|reels|shorts)/.test(raw);
+    const aspect = isLandscape ? '16:9 (1920×1080)' : '9:16 (1080×1920)';
+    const fps = /(60fps|60 fps)/.test(raw) ? 60 : 30;
+    const totalFrames = duration * fps;
+    const wordBudget = Math.round(duration * 3.1);
+
+    let mood = 'Nhịp gọn · Sắc nét · Cuốn hút';
+    let musicStyle = 'Indie beat nhẹ / Percussion gọn (không lời dưới giọng đọc)';
+    if (/(cafe|ca phe|cà phê|coffee|tra|trà|quan|quán|am thuc|ẩm thực)/.test(raw)) {
+      mood = 'Ấm áp · Mộc mạc · Gợi vị';
+      musicStyle = 'Acoustic Lo-fi / Guitar mộc ấm áp (không lời, nhịp 96 BPM)';
+    } else if (/(review|app|tech|ai|cong nghe|công nghệ|huong dan|hướng dẫn)/.test(raw)) {
+      mood = 'Nhanh gọn · Hiện đại · Tin cậy';
+      musicStyle = 'Electronic minimal pulse nhẹ (không lời, giữ nền sạch)';
+    } else if (/(thoi trang|thời trang|my pham|mỹ phẩm|luxury|sang trong|sang trọng)/.test(raw)) {
+      mood = 'Thanh lịch · Tinh tế · Điện ảnh';
+      musicStyle = 'Ambient synth + nhịp trống mềm sâu (không lời)';
+    }
+    return { displayName, duration, aspect, fps, totalFrames, wordBudget, mood, musicStyle, isLandscape };
+  }
 
   function sanitizeProjectSlug(raw) {
     return String(raw || '')
@@ -1563,14 +1717,62 @@ window.VideoWorld = (() => {
     savePublicMemory();
   }
 
+  function getUpstreamDigest(agentId) {
+    const idx = CHAIN_ORDER.indexOf(agentId);
+    if (idx <= 0) return '';
+    const upstream = [];
+    for (let i = Math.max(0, idx - 2); i < idx; i++) {
+      const prevId = CHAIN_ORDER[i];
+      const out = memory.agents[prevId]?.lastOutput;
+      if (out) {
+        const firstLines = out.split('\n').filter(Boolean).slice(0, 4).join(' | ');
+        upstream.push(`- ${ZONE_BY_AGENT[prevId].code} (${ZONE_BY_AGENT[prevId].short}): ${firstLines.slice(0, 220)}`);
+      }
+    }
+    return upstream.join('\n');
+  }
+
+  function buildRealAiPrompt(agentId, overrideTask = '') {
+    const z = ZONE_BY_AGENT[agentId];
+    const pb = VIDEO_AGENT_PLAYBOOKS[agentId];
+    const task = (overrideTask || customDirectiveInput.value || z.quickTasks[0]).trim();
+    const rules = memory.agents[agentId]?.rules || [];
+    const upstream = getUpstreamDigest(agentId);
+    const activeSquad = (worldState.rooms[agentId]?.workers || [])
+      .slice(0, worldState.workersPerRoom)
+      .map((w) => `${w.name} (${w.specialty})`)
+      .join(' + ');
+
+    return [
+      `# CHỈ ĐẠO CHUYÊN GIA VIDEO: @${agentId} (${z.code} — ${z.label})`,
+      `- **Vai trò:** ${pb.role}`,
+      `- **Dự án video:** \`projects/${worldState.project}\` · **Tổ thực thi:** ${activeSquad}`,
+      `- **Bộ skill áp dụng:** ${pb.skills.join(', ')}`,
+      '',
+      `## 1. Nhiệm vụ cụ thể`,
+      task,
+      upstream ? `\n## 2. Dữ liệu bàn giao kế thừa từ phòng trước\n${upstream}` : '',
+      `\n## ${upstream ? '3' : '2'}. Chuẩn sản xuất & hậu kỳ bắt buộc`,
+      ...pb.standards.map((s) => `- ${s}`),
+      `\n## ${upstream ? '4' : '3'}. Những lỗi nghiệp dư tuyệt đối cấm`,
+      ...pb.forbidden.map((f) => `- ${f}`),
+      rules.length ? `\n## ${upstream ? '5' : '4'}. Quy tắc riêng do chủ dự án dạy (ƯU TIÊN CAO NHẤT)\n${rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : '',
+      `\n## Tiêu chí nghiệm thu (Definition of Done)`,
+      `- ${pb.dod}`,
+      '- Trả kết quả có mốc thời gian, thông số kỹ thuật rõ ràng, áp dụng thẳng vào timeline dựng phim.',
+    ].filter(Boolean).join('\n');
+  }
+
   async function exportAllToDisk() {
     const completed = ZONE_LIST.filter((z) => Boolean(memory.agents[z.agentId]?.lastOutput)).length;
     const sections = ZONE_LIST.map((z) => {
-      const out = memory.agents[z.agentId].lastOutput || '_Chưa có kết quả._';
-      return `## ${z.code}: ${z.label}\n\n${out}\n`;
+      const mem = memory.agents[z.agentId];
+      const out = mem.lastOutput || '_Chưa chạy phòng này._';
+      const promptBlock = buildRealAiPrompt(z.agentId, z.quickTasks[0]);
+      return `## ${z.code}: ${z.label}\n\n\`\`\`text\n${out}\n\`\`\`\n\n<details>\n<summary>Lệnh giao AI thật cho ${z.code}</summary>\n\n\`\`\`markdown\n${promptBlock}\n\`\`\`\n</details>\n`;
     }).join('\n---\n\n');
     const exportedAt = new Date().toLocaleString('vi-VN');
-    const md = `# KẾT QUẢ BÀN GIAO — ${worldState.project}\n\n- **Tiến độ:** ${completed}/${ZONE_LIST.length} phòng đã hoàn thành (${Math.round(worldState.overallProgress)}%)\n- **Xuất lúc:** ${exportedAt}\n\n---\n\n${sections}`;
+    const md = `# KỊCH BẢN & HỒ SƠ DỰNG VIDEO — ${worldState.project}\n\n- **Tiến độ:** ${completed}/${ZONE_LIST.length} phòng đã hoàn thành (${Math.round(worldState.overallProgress)}%)\n- **Nhân sự mỗi phòng:** ${worldState.workersPerRoom} người song song\n- **Xuất lúc:** ${exportedAt}\n\n---\n\n${sections}`;
     const fname = `VIDEO-PLAN-${worldState.project}.md`;
     triggerMarkdownDownload(fname, md);
     addLog('studio', `Đã tải xuống file ${fname}`);
@@ -1580,28 +1782,114 @@ window.VideoWorld = (() => {
 
   function generateDeliverable(agentId, taskText, prevHandoff) {
     const zone = ZONE_BY_AGENT[agentId];
+    const pb = VIDEO_AGENT_PLAYBOOKS[agentId];
+    const v = inferVideoContext(worldState.project, taskText);
     const count = worldState.workersPerRoom;
+    const squadLine = (worldState.rooms[agentId]?.workers || [])
+      .slice(0, count)
+      .map((w) => `${w.name}: ${w.specialty}`)
+      .join(' · ');
     const rules = memory.agents[agentId].rules;
-    const rulesText = rules.length ? rules.map((r, i) => `  ${i + 1}. ${r}`).join('\n') : '  (Áp dụng tiêu chuẩn xưởng dựng video)';
+    const rulesText = rules.length
+      ? rules.map((r, i) => `  ${i + 1}. [✓] ${r}`).join('\n')
+      : '  1. [✓] Áp dụng tiêu chuẩn sản xuất & hậu kỳ của xưởng';
 
-    const summary = {
-      'video-creative-director': 'Đã chốt định dạng dọc 9:16 (30 giây), Hook 3 giây đầu cận cảnh chuyển động mạnh + câu hỏi giữ chân người xem.',
-      'video-script-storyboard': 'Đã viết kịch bản 110 chữ tiếng Việt tự nhiên + bảng Shot List 8 cảnh (mỗi cảnh 2.5–4 giây rõ góc máy).',
-      'video-visual-producer': 'Đã thiết kế trọn bộ cú máy sáng tạo: Mở đầu bằng cú Push-in/Orbit 360° (24mm), chuyển cảnh Whip Pan + Match Cut tay cầm (50mm) và cận Macro sản phẩm (85mm) với ánh sáng Key ấm + Rim viền nổi khối.',
-      'video-audio-sound-designer': 'Đã chuẩn bị giọng đọc rõ ấm (Voice Isolation), nhạc nền hạ -18dB dưới lời thoại, 5 SFX whoosh/pop chuẩn -14 LUFS.',
-      'video-timeline-editor': 'Đã cắt sạch khoảng lặng thừa, ghép Timeline 4 track (V1, B-Roll, Voice, Music) với J-Cut mượt theo nhịp beat.',
-      'video-motion-caption-artist': 'Đã lên phụ đề động tiếng Việt từng từ (4-5 chữ/dòng), tiêu đề đầu video và căn chuẩn vùng an toàn TikTok/Reels.',
-      'video-color-vfx-artist': 'Đã khớp sáng giữa toàn bộ 8 cảnh, áp màu điện ảnh giữ da tự nhiên và làm mượt 2 chuyển cảnh chính.',
-      'video-qa-export-specialist': 'Đã kiểm tra lệch tiếng-hình, lỗi chính tả phụ đề và vùng an toàn — ĐẠT CHUẨN XUẤT MP4 H.264 1080p 60fps ✓.',
+    const t1 = Math.min(3, Math.round(v.duration * 0.12));
+    const t2 = Math.round(v.duration * 0.35);
+    const t3 = Math.round(v.duration * 0.78);
+    const doneRooms = ZONE_LIST.filter((z) => z.agentId !== agentId && Boolean(memory.agents[z.agentId]?.lastOutput)).length;
+
+    const specByAgent = {
+      'video-creative-director': [
+        `[1] THÔNG SỐ SẢN XUẤT & MOOD`,
+        `  • Dự án: ${v.displayName} | Mood 3 từ: ${v.mood}`,
+        `  • Định dạng: ${v.aspect} · ${v.fps}fps · Thời lượng ${v.duration}s (${v.totalFrames} frames)`,
+        `  • Hook 0–${t1}s (0–${t1 * v.fps}f): Mở thẳng bằng cú chuyển động cận cảnh + câu hỏi kích thích tò mò.`,
+        `[2] BẢN ĐỒ PHÂN VAI ÂM – HÌNH`,
+        `  • 0–${t1}s: Hình + 1 SFX điểm nhấn dẫn | ${t1}–${t3}s: Giọng đọc dẫn, nhạc lùi nền | ${t3}–${v.duration}s: Nhạc mở sáng + CTA rõ ràng.`,
+      ].join('\n'),
+
+      'video-script-storyboard': [
+        `[1] KỊCH BẢN & SHOT LIST (Định mức ~${v.wordBudget} chữ · ~3.1 chữ/giây)`,
+        `  • 00:00–00:0${t1} (f0–${t1 * v.fps}): [HOOK] Cảnh cận chuyển động mạnh — 1 câu ngắn gây tò mò (không chào dài dòng).`,
+        `  • 00:0${t1}–00:${String(t2).padStart(2, '0')} (f${t1 * v.fps}–${t2 * v.fps}): [BỐI CẢNH] 2 cảnh 3s kể lý do / cảm giác mà hình ảnh không nói hết.`,
+        `  • 00:${String(t2).padStart(2, '0')}–00:${String(t3).padStart(2, '0')} (f${t2 * v.fps}–${t3 * v.fps}): [CHI TIẾT ĐẮT] 3–4 cảnh B-Roll 2.5s; chừa 0.5s khoảng nghỉ sau câu đinh.`,
+        `  • 00:${String(t3).padStart(2, '0')}–00:${String(v.duration).padStart(2, '0')} (f${t3 * v.fps}–${v.totalFrames}): [CHỐT CTA] Lời kêu gọi đời thường, tự nhiên.`,
+        `[2] NGUYÊN TẮC THOẠI: 1 ý / 1 hơi thở · Cấm câu thừa kiểu "Ở đây chúng ta thấy...".`,
+      ].join('\n'),
+
+      'video-visual-producer': [
+        `[1] BẢNG QUAY DOP & CÚ MÁY SÁNG TẠO (Đổi cỡ cảnh mỗi 2–4s)`,
+        `  • Cảnh 1 (Hook): 24mm Push-in / Orbit 360° quanh chủ thể → tạo hút mắt ngay khung hình đầu.`,
+        `  • Cảnh 2–3 (Dẫn): 50mm góc ngang tầm mắt + chuyển cảnh In-camera (Whip Pan hoặc Match Cut động tác tay).`,
+        `  • Cảnh 4–5 (Cao trào): 85mm Macro cận kết cấu/biểu cảm + Dolly chậm nhấn chi tiết đắt.`,
+        `[2] ÁNH SÁNG & KIỂM SOÁT SOURCE`,
+        `  • Key Light ấm mềm 45° + Rim Light tách nền nổi khối + Negative Fill tạo chiều sâu.`,
+        `  • Đã kiểm metadata, fps khớp ${v.fps}fps và quyền sử dụng thương mại cho toàn bộ footage/stock.`,
+      ].join('\n'),
+
+      'video-audio-sound-designer': [
+        `[1] KIẾN TRÚC 3 AUDIO BUS & VOICE CHAIN`,
+        `  • Bus định tuyến: [Bus Dialogue] + [Bus Music] + [Bus SFX] + [Bus Shared Reverb Send].`,
+        `  • Voice Chain đúng thứ tự: voice_eq → click_remover → de_esser → compressor nhẹ (giữ hơi thở & room tone tự nhiên).`,
+        `[2] NHẠC NỀN, DUCKING & CHUẨN LOUDNESS`,
+        `  • Gu nhạc: ${v.musicStyle} (bắt đầu ở điểm chuyển, rút nhạc ngay trước câu đinh).`,
+        `  • Sidechain Ducker: Dialogue điều khiển Bus Music (giảm -18dB lúc nói, release chậm cho nhạc dâng êm giữa câu).`,
+        `  • SFX chọn lọc (3–5 điểm nhấn, cấm spam whoosh mọi vết cắt) · Limiter master -1.0 dBTP · Đích -14 LUFS.`,
+      ].join('\n'),
+
+      'video-timeline-editor': [
+        `[1] SƠ ĐỒ TIMELINE 7 TRACK ĐẶT TÊN & KHÓA CHUẨN`,
+        `  • Video: V1 Footage chính | V2 B-Roll / Cutaway | V3 Adjustment Grade | V4 Captions & Titles`,
+        `  • Audio: A1 Voice (Dialogue Bus) | A2 Music (Music Bus) | A3 SFX (SFX Bus)`,
+        `[2] NHỊP CẮT, LOCALITY & SPEED RAMP (${v.totalFrames} frames @ ${v.fps}fps)`,
+        `  • Cắt sạch ậm ừ & khoảng lặng > 0.4s; dùng J-Cut / L-Cut (0.3s = ${Math.round(v.fps * 0.3)}f) nối cảnh tự nhiên.`,
+        `  • Tinh chỉnh điểm cắt bằng roll/slip để giữ tính cục bộ (không lệch các track sau).`,
+        `  • Speed Ramp chỉ 1 điểm reveal (slow 40% vào khoảnh khắc đắt, ease bezier, ghép 1 SFX hit bù tiếng gốc).`,
+      ].join('\n'),
+
+      'video-motion-caption-artist': [
+        `[1] PHỤ ĐỀ ĐỘNG TIẾNG VIỆT & VÙNG AN TOÀN (${v.aspect})`,
+        `  • Nhịp chữ: 4–6 chữ/dòng, Be Vietnam Pro Bold/ExtraBold, viền tối 2px + nền mờ nhẹ tương phản cao.`,
+        `  • Safe Zone ${v.isLandscape ? '16:9: chừa lề 10% dưới & 8% hai bên' : '9:16 TikTok/Reels: chừa trên 15%, dưới 22%, mép phải 15%'} (không bị nút UI che).`,
+        `[2] KEYFRAME CRAFT & LUẬT SETTLE`,
+        `  • Vào: ease-out trong ${Math.max(4, Math.round(v.fps * 0.18))} frames | Ra: ease-in nhanh hơn 30% | Giữ zoom_x === zoom_y.`,
+        `  • Settle: chữ đáp xuống và ĐỨNG YÊN hoàn toàn trong lúc người xem đọc; kiểm tra tắt tiếng vẫn hiểu 100%.`,
+      ].join('\n'),
+
+      'video-color-vfx-artist': [
+        `[1] QUY TRÌNH CHỈNH MÀU 4 BƯỚC (Mood: ${v.mood})`,
+        `  • Bước 1 Balance: Cân phơi sáng, điểm đen/trắng & độ tương phản trước khi chỉnh màu.`,
+        `  • Bước 2 Match: Chọn 1 Hero Shot đại diện cảnh, khớp mọi shot khác về Hero Shot (ưu tiên giữ màu da tự nhiên).`,
+        `  • Bước 3 Look: 1 Adjustment Layer toàn bài + LUT dưới 45% cường độ (cấm Teal & Orange phản xạ).`,
+        `  • Bước 4 Shape: Mask mềm theo đúng hướng nguồn sáng thật.`,
+        `[2] CHUYỂN CẢNH & KIỂM TRA MÀN HÌNH`,
+        `  • Mặc định Hard Cut; chỉ giữ 1–2 motif chuyển cảnh gắn cú quay. Đã kiểm độ sâu vùng tối ở độ sáng điện thoại 50%.`,
+      ].join('\n'),
+
+      'video-qa-export-specialist': [
+        `[1] BẢNG KIỂM DUYỆT TRƯỚC KHI XUẤT (${doneRooms}/7 phòng trước đã có bàn giao)`,
+        `  • [PASS] Xem tốc độ 1× CÓ TIẾNG (loa điện thoại): giọng rõ nổi bật, không pumping, đạt -14 LUFS / -1.0 dBTP.`,
+        `  • [PASS] Xem tốc độ 1× TẮT TIẾNG: phụ đề tiếng Việt sạch lỗi chính tả, nằm trọn vùng an toàn.`,
+        `  • [PASS] Hình ảnh & Sync: khớp khẩu hình p/b/m, 0 black frame tại vết nối, vùng tối không bệt ở 50% độ sáng.`,
+        `[2] THÔNG SỐ RENDER / EXPORT CHUẨN NỀN TẢNG`,
+        `  • Container: MP4 (H.264 High Profile) · ${v.aspect} · ${v.fps}fps · VBR 14–18 Mbps · Audio AAC 48kHz 320kbps ✓`,
+      ].join('\n'),
     };
+
+    const upstreamNote = prevHandoff
+      ? `\n\n[KẾ THỪA TỪ PHÒNG TRƯỚC]\n• Đã đồng bộ ngữ cảnh: ${prevHandoff.split('\n')[0]}`
+      : '';
 
     return (
       `BÀN GIAO TỪ ${zone.code.toUpperCase()}: ${zone.label.toUpperCase()}\n` +
-      `Video: ${worldState.project} · Tổ ${count} người làm song song\n\n` +
-      `• Việc đã làm: ${taskText}\n` +
-      `• Kết quả chính: ${summary[agentId] || 'Hoàn tất công việc.'}\n` +
-      `• Quy tắc bạn đã dạy (đã tuân thủ):\n${rulesText}` +
-      (prevHandoff ? '\n\n• Đã kế thừa dữ liệu từ phòng trước.' : '')
+      `Video: ${worldState.project} · Tổ ${count} người (${squadLine})\n` +
+      `Skill áp dụng: ${pb.skills.join(' · ')}\n` +
+      `Nhiệm vụ: ${taskText}\n\n` +
+      `${specByAgent[agentId] || '• Hoàn tất công việc theo chuẩn xưởng dựng video.'}\n\n` +
+      `[QUY TẮC BẠN ĐÃ DẠY — ĐÃ KIỂM CHỨNG]\n${rulesText}` +
+      upstreamNote +
+      `\n\n[TIÊU CHÍ NGHIỆM THU]\n• ${pb.dod}`
     );
   }
 
@@ -2401,13 +2689,9 @@ window.VideoWorld = (() => {
 
   copyAntigravityBtn.addEventListener('click', async () => {
     const id = worldState.selectedAgentId;
-    const z = ZONE_BY_AGENT[id];
-    const task = (customDirectiveInput.value || z.quickTasks[0]).trim();
-    const rules = memory.agents[id]?.rules || [];
-    const rulesLine = rules.length ? `\nQuy tắc đã dạy:\n${rules.map((r) => `- ${r}`).join('\n')}` : '';
-    const prompt = `Chỉ đạo @${id} làm cho dự án video projects/${worldState.project}:\n${task}${rulesLine}`;
-    try { await navigator.clipboard.writeText(prompt); flashFeedback('Đã copy lệnh! Dán vào Antigravity (workspace video-studio-hq) để AI làm thật.', 'success'); }
-    catch { flashFeedback(prompt, 'info'); }
+    const prompt = buildRealAiPrompt(id);
+    try { await navigator.clipboard.writeText(prompt); flashFeedback('Đã copy Master Prompt dựng phim chuẩn chuyên gia! Dán thẳng vào AI để chạy thật.', 'success'); }
+    catch { flashFeedback('Trình duyệt chặn clipboard — hãy dùng nút "Lưu kịch bản" để lấy trọn bộ lệnh.', 'warn'); }
   });
 
   applyThemeUI();

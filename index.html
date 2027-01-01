@@ -2133,9 +2133,202 @@ window.FarmWorld = (() => {
   // --- API SYNC ---
   
   // --- PUBLIC STATIC STANDALONE STORAGE & DOWNLOAD ADAPTER ---
-  const PUBLIC_SEED_AGENTS = {"web-creative-director": {"rules": ["Mỗi dự án bắt buộc chọn rõ 1 trong 8 Ngữ pháp trang và ghi rõ những gì bị cấm"], "done": 0, "lastOutput": ""}, "web-style-curator": {"rules": ["Tuyệt đối không dùng nền tím-xanh neon mặc định hay chữ gradient sáo mòn"], "done": 0, "lastOutput": ""}, "web-design-system-architect": {"rules": ["Luôn dùng token 3 tầng với không gian màu oklch() và font hỗ trợ đầy đủ dấu tiếng Việt"], "done": 0, "lastOutput": ""}, "web-motion-engineer": {"rules": ["Thoát nhanh hơn vào 25-35%, áp dụng luật child-surface hover và luôn có reduced-motion"], "done": 0, "lastOutput": ""}, "web-webgl-3d-artist": {"rules": ["Khóa DPR <= 2, dùng ACESFilmicToneMapping và dưới 300 draw calls để giữ 60fps"], "done": 0, "lastOutput": ""}, "web-frontend-builder": {"rules": ["Dùng HTML ngữ nghĩa chuẩn, không dùng div onClick, giữ CLS = 0 trên 1440/768/390px"], "done": 0, "lastOutput": ""}, "web-copy-cro-strategist": {"rules": ["Viết tiếng Việt đời thực sắc gọn, cấm câu văn mẫu AI kiểu 'Không chỉ X mà còn Y'"], "done": 0, "lastOutput": ""}, "web-qa-polish-critic": {"rules": ["Kiểm tra đủ 1440px, 768px, 390px, Safari WebKit, tương phản WCAG AA và bàn phím"], "done": 0, "lastOutput": ""}};
+  const PUBLIC_SEED_AGENTS = {
+    'web-creative-director': { rules: ['Mỗi trang chốt rõ 1 mục tiêu chuyển đổi chính, 1 điểm nhấn sáng tạo và danh sách thiết kế bị cấm (không tím-trên-tối, không pill nhấp nháy trên H1, không chữ gradient sáo mòn)'], done: 0, lastOutput: '' },
+    'web-style-curator': { rules: ['Dùng bảng màu hài hoà có độ tương phản WCAG AA (>= 4.5:1 chữ thường, >= 3:1 UI) và font Google hỗ trợ đầy đủ dấu tiếng Việt'], done: 0, lastOutput: '' },
+    'web-copy-cro-strategist': { rules: ['Viết tiếng Việt đời thực sắc gọn, không dùng văn mẫu AI ("Không chỉ X mà còn Y"), có đủ thẻ title/meta description/OG chuẩn SEO'], done: 0, lastOutput: '' },
+    'web-design-system-architect': { rules: ['Dùng CSS token 3 tầng (oklch + HEX fallback), lưới minmax(0,1fr) chống tràn ngang và vùng chạm >= 44px trên màn hình cảm ứng'], done: 0, lastOutput: '' },
+    'web-frontend-builder': { rules: ['HTML5 ngữ nghĩa chuẩn (không div onClick), ưu tiên LCP <= 2.5s (fetchpriority="high", không lazy ảnh Hero) và CLS = 0 trên 1440/768/375px'], done: 0, lastOutput: '' },
+    'web-motion-engineer': { rules: ['Chỉ animate transform/opacity 60fps, thoát nhanh hơn vào 25-35%, áp dụng child-surface hover và luôn hỗ trợ prefers-reduced-motion'], done: 0, lastOutput: '' },
+    'web-webgl-3d-artist': { rules: ['Khoá DPR <= 2, ACESFilmicToneMapping, < 300 draw calls và luôn có ảnh poster WebP/AVIF hiển thị ngay để không chặn LCP'], done: 0, lastOutput: '' },
+    'web-qa-polish-critic': { rules: ['Kiểm duyệt đủ 1440/768/375px, Safari WebKit, WCAG AA, điều hướng bàn phím Tab/Esc/Mũi tên, LCP/CLS và chống XSS trước khi xuất xưởng'], done: 0, lastOutput: '' },
+  };
   const PUBLIC_MEM_KEY = 'web-studio-public-memory-v1';
   const PUBLIC_PROJ_KEY = 'web-studio-public-projects-v1';
+
+  const AGENT_PLAYBOOKS = {
+    'web-creative-director': {
+      role: 'Giám đốc Sáng tạo & Kiến trúc Sản phẩm Web (Web Creative Director)',
+      skills: ['web-app-development', 'modern-web-guidance'],
+      standards: [
+        'Thiết kế theo công năng (Function-Driven): xác định rõ 1 hành động mục tiêu chính (Primary CTA) ngay màn đầu.',
+        'Cấu trúc tối giản 5–6 khối mạch lạc, mỗi pixel phải phục vụ mục tiêu người dùng (Less, but better).',
+        'Xác định đúng 1 điểm nhấn sáng tạo (Signature Moment) để trang web khác biệt với template đại trà.',
+      ],
+      forbidden: [
+        'Cấm nền tối pha tím/neon mặc định, cấm pill badge nhấp nháy phía trên H1, cấm chữ gradient sáo mòn.',
+        'Cấm bento box nhồi icon vô nghĩa, cấm thẻ lồng thẻ quá 2 cấp, cấm bố cục dashboard khi không cần.',
+      ],
+      dod: 'Brief rõ chân dung khách hàng, luồng 5–6 section, 1 Primary CTA, 1 Signature Moment và danh sách Anti-Slop.',
+    },
+    'web-style-curator': {
+      role: 'Giám tuyển Thẩm mỹ, Màu sắc & Typography Tiếng Việt (Style Curator)',
+      skills: ['web-app-development', 'a11y-debugging'],
+      standards: [
+        'Đặt "Mood 3 từ" trước khi chọn màu/font; dùng tỷ lệ màu 60% nền – 30% bề mặt/chữ – 10% màu nhấn.',
+        'Độ tương phản chữ chính >= 7:1, chữ phụ >= 4.5:1 (WCAG AA), thành phần UI/border >= 3:1.',
+        'Chọn font Google hỗ trợ đầy đủ dấu tiếng Việt (Be Vietnam Pro, Plus Jakarta Sans, Fraunces/Newsreader) với tracking & line-height chuẩn.',
+      ],
+      forbidden: [
+        'Cấm phối chữ quá nhạt trên nền sáng hoặc nền tối không có chiều sâu bề mặt.',
+        'Cấm dùng font Latin lỗi dấu tiếng Việt hoặc quá 2 họ font trên cùng 1 trang.',
+      ],
+      dod: 'Bộ 3 từ Mood, bảng màu HEX + oklch() đạt WCAG AA cho Light/Dark mode, cặp font + thang cỡ chữ fluid clamp().',
+    },
+    'web-copy-cro-strategist': {
+      role: 'Chuyên gia Nội dung Tiếng Việt, CRO & SEO Kỹ thuật (Copy & SEO Strategist)',
+      skills: ['web-app-development', 'modern-web-guidance'],
+      standards: [
+        'H1 ngắn gọn (6–10 chữ) nói thẳng giá trị thật; Subheadline 1–2 câu đời thường, dễ đọc lướt.',
+        'Mỗi nút CTA nêu rõ kết quả sau khi bấm (ví dụ "Đặt bàn ngay", "Xem thực đơn") kèm microcopy giảm lo ngại.',
+        'Bộ thẻ SEO hoàn chỉnh: <title> 50–60 ký tự, <meta description> 140–155 ký tự, Open Graph và JSON-LD chuẩn.',
+      ],
+      forbidden: [
+        'Cấm câu sáo rỗng kiểu AI ("Không chỉ X mà còn Y", "nâng tầm trải nghiệm", "giải pháp toàn diện").',
+        'Cấm tự bịa số liệu, đánh giá giả hoặc nhồi từ khóa vô nghĩa.',
+      ],
+      dod: 'H1/Subheadline, 2 cấp CTA, trust bar, FAQ trọng tâm và full SEO meta tags gắn đúng tên dự án.',
+    },
+    'web-design-system-architect': {
+      role: 'Kiến trúc sư Hệ thống Giao diện & CSS Tokens (Design System Architect)',
+      skills: ['modern-web-guidance', 'a11y-debugging'],
+      standards: [
+        'Token 3 tầng (Primitive → Semantic → Component) dùng oklch() kèm HEX fallback cho Light & Dark mode.',
+        'Lưới dùng minmax(0, 1fr), min-width: 0 và text-wrap: balance/pretty chống tràn ngang và chữ mồ côi.',
+        'Vùng chạm chuẩn WCAG 2.5.8/2.5.5: --target-size: 24px (chuột) và 44px (@media (pointer: coarse)).',
+      ],
+      forbidden: [
+        'Cấm dùng overflow-x: hidden trên html/body để che giấu lỗi tràn layout.',
+        'Cấm tắt :focus-visible outline mà không thay bằng focus ring tương phản >= 3:1.',
+      ],
+      dod: 'Block CSS :root + Dark Mode copy-dùng-ngay, thang spacing/radius/shadow và quy chuẩn trạng thái hover/focus/disabled.',
+    },
+    'web-frontend-builder': {
+      role: 'Kỹ sư Frontend Ngữ nghĩa & Tối ưu Core Web Vitals (Frontend Builder)',
+      skills: ['modern-web-guidance', 'debug-optimize-lcp', 'a11y-debugging'],
+      standards: [
+        'HTML5 ngữ nghĩa (<header>, <nav>, <main>, <section>, <aside>, <footer>, 1 thẻ <h1> duy nhất, native <dialog> & popover="manual").',
+        'Tối ưu LCP <= 2.5s: ảnh Hero dùng <img src> trực tiếp + fetchpriority="high", không loading="lazy", preconnect font + display=swap.',
+        'Giữ CLS = 0 bằng width/height hoặc aspect-ratio cố định; responsive không gãy ở 1440px, 768px, 375px.',
+      ],
+      forbidden: [
+        'Cấm <div onclick> giả nút bấm, cấm input thiếu <label for>, cấm nhúng script chặn render trên <head>.',
+        'Cấm render HTML thô từ dữ liệu người dùng không qua escape/sanitize.',
+      ],
+      dod: 'Cấu trúc DOM ngữ nghĩa, chiến lược LCP 4 phần (TTFB/Load Delay/Load Duration/Render Delay) và bảng breakpoint.',
+    },
+    'web-motion-engineer': {
+      role: 'Kỹ sư Chuyển động & Micro-Interaction 60fps (Motion Engineer)',
+      skills: ['modern-web-guidance', 'web-app-development'],
+      standards: [
+        'Chỉ animate thuộc tính GPU (transform, opacity); dùng easing tự nhiên cubic-bezier(0.16, 1, 0.3, 1).',
+        'Vào 200–280ms, thoát nhanh hơn 25–35% (140–180ms); tương tác phản hồi ngay < 100ms để giữ INP tốt.',
+        'Hỗ trợ đầy đủ @media (prefers-reduced-motion: reduce) và chuyển trạng thái top-layer với transition-behavior: allow-discrete.',
+      ],
+      forbidden: [
+        'Cấm animate width/height/top/left gây layout thrashing.',
+        'Cấm hover làm rung giật mép thẻ cha hoặc animation kéo dài > 500ms bắt người dùng chờ.',
+      ],
+      dod: 'Bảng token thời lượng/easing, kịch bản micro-interaction (button/card/dialog/toast) và rule reduced-motion.',
+    },
+    'web-webgl-3d-artist': {
+      role: 'Chuyên gia Đồ hoạ 3D WebGL & Media Nhẹ Mượt (WebGL & Visual Artist)',
+      skills: ['debug-optimize-lcp', 'web-app-development'],
+      standards: [
+        'Ngân sách hiệu năng 60fps: khóa DPR <= 2, < 300 draw calls, ACESFilmicToneMapping và nén texture WebP/KTX2.',
+        'Luôn có ảnh poster tĩnh WebP/AVIF hiển thị ngay lập tức (ưu tiên LCP) trước khi khởi chạy canvas/WebGL.',
+        'Tự động hạ tải hoặc chuyển sang ảnh tĩnh đẹp trên mobile yếu / prefers-reduced-motion; khung 390px không cắt vật thể.',
+      ],
+      forbidden: [
+        'Cấm để màn hình trống đen chờ tải model 3D nặng gây kéo tụt LCP > 2.5s.',
+        'Cấm chạy vòng lặp requestAnimationFrame liên tục khi tab đang ẩn (document.hidden).',
+      ],
+      dod: 'Cấu hình cảnh 3D/media nhẹ, phương án poster fallback, quản lý vòng đời visibilitychange và kiểm soát khung dọc mobile.',
+    },
+    'web-qa-polish-critic': {
+      role: 'Chuyên gia Kiểm định Chất lượng, A11y & Hiệu năng (QA & Polish Critic)',
+      skills: ['a11y-debugging', 'debug-optimize-lcp', 'modern-web-guidance'],
+      standards: [
+        'Core Web Vitals: LCP <= 2.5s, INP <= 200ms, CLS = 0; 0 lỗi Console/Network 404.',
+        'Accessibility (WCAG AA): Accessibility Tree chuẩn, 1 H1, nhãn form đủ, Tab/Shift+Tab/Esc/Mũi tên mượt, tương phản >= 4.5:1, tap target >= 44px.',
+        'Kiểm tra thực tế trên 1440px, 768px, 375px và Safari WebKit; kiểm thử XSS trên mọi ô nhập liệu.',
+      ],
+      forbidden: [
+        'Cấm đóng dấu Hoàn Thành khi còn tràn ngang 1px, nút bị che khuất bởi toast/fixed bar hoặc lỗi tương phản.',
+        'Cấm chỉ tin điểm tự động mà bỏ qua kiểm tra bằng bàn phím và mắt thường.',
+      ],
+      dod: 'Bảng điểm QA Pass/Fail định lượng cho CWV, A11y, Responsive, Bảo mật và xác nhận khớp bàn giao 7 phòng trước.',
+    },
+  };
+
+  function humanizeSlug(slug) {
+    return String(slug || 'du-an-web')
+      .replace(/[-_]+/g, ' ')
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+
+  function inferWebContext(projectSlug, taskText) {
+    const raw = `${projectSlug} ${taskText}`.toLowerCase();
+    const displayName = humanizeSlug(projectSlug);
+    if (/(cafe|ca phe|cà phê|coffee|tra|trà|quan|quán|nha hang|nhà hàng|food|banh|bánh)/.test(raw)) {
+      return {
+        displayName,
+        domain: 'F&B / Quán cà phê & Ẩm thực',
+        mood: 'Ấm áp · Mộc mạc · Tinh gọn',
+        primaryCta: 'Đặt bàn hoặc gọi món ngay',
+        secondaryCta: 'Xem thực đơn nổi bật',
+        accentHex: '#B45309',
+        accentOklch: 'oklch(0.55 0.14 60)',
+        surfaceHex: '#FAF7F2',
+        fontDisplay: 'Fraunces / Plus Jakarta Sans',
+        signature: 'Thẻ thực đơn lọc nhanh theo hương vị + khung đặt món giữ chỗ 1 chạm không chuyển trang.',
+        sections: ['Hero ảnh thật + CTA đặt món', '3 món đặc trưng bán chạy', 'Câu chuyện nguyên liệu & không gian', 'Thực đơn phân nhóm lọc nhanh', 'Đánh giá thật + bản đồ chỉ đường', 'CTA chốt đặt bàn/giao nhanh'],
+      };
+    }
+    if (/(shop|thoi trang|thời trang|store|ban hang|bán hàng|my pham|mỹ phẩm|ecommerce|san pham|sản phẩm)/.test(raw)) {
+      return {
+        displayName,
+        domain: 'Thương mại điện tử / Cửa hàng bán lẻ',
+        mood: 'Sáng sạch · Sắc nét · Đáng tin',
+        primaryCta: 'Mua ngay hôm nay',
+        secondaryCta: 'Xem bộ sưu tập mới',
+        accentHex: '#0F766E',
+        accentOklch: 'oklch(0.52 0.11 185)',
+        surfaceHex: '#F8FAFC',
+        fontDisplay: 'Plus Jakarta Sans',
+        signature: 'Thanh lọc phân loại + xem nhanh biến thể màu/size ngay trên thẻ sản phẩm không phải tải lại trang.',
+        sections: ['Hero bộ sưu tập chủ lực', 'Sản phẩm nổi bật lọc nhanh', 'Điểm khác biệt chất liệu & bảo hành', 'Bảng chọn size / hướng dẫn dùng', 'Chính sách đổi trả & giao hàng rõ ràng', 'CTA đặt mua / tư vấn nhanh'],
+      };
+    }
+    if (/(saas|app|phan mem|phần mềm|ai|studio|cong cu|công cụ|tech|khoa hoc|khóa học|edu)/.test(raw)) {
+      return {
+        displayName,
+        domain: 'Sản phẩm số / Dịch vụ chuyên môn',
+        mood: 'Hiện đại · Rõ ràng · Chính xác',
+        primaryCta: 'Dùng thử miễn phí',
+        secondaryCta: 'Xem bản demo trực tiếp',
+        accentHex: '#2563EB',
+        accentOklch: 'oklch(0.55 0.21 262)',
+        surfaceHex: '#F5F7FB',
+        fontDisplay: 'Plus Jakarta Sans',
+        signature: 'Khung tương tác thử ngay tính năng cốt lõi trên màn hình đầu thay vì ảnh chụp tĩnh.',
+        sections: ['Hero tuyên ngôn giá trị + Demo sống', '3 bài toán giải quyết trực diện', 'Luồng sử dụng 3 bước rõ ràng', 'So sánh gói minh bạch', 'Câu hỏi thường gặp (FAQ)', 'CTA bắt đầu ngay không cần thẻ'],
+      };
+    }
+    return {
+      displayName,
+      domain: 'Website giới thiệu thương hiệu & chuyển đổi',
+      mood: 'Sáng thoáng · Chuyên nghiệp · Dễ dùng',
+      primaryCta: 'Nhận tư vấn ngay',
+      secondaryCta: 'Khám phá dịch vụ',
+      accentHex: '#2563EB',
+      accentOklch: 'oklch(0.55 0.21 262)',
+      surfaceHex: '#F5F7FB',
+      fontDisplay: 'Plus Jakarta Sans',
+      signature: 'Bố cục bất đối xứng gọn mắt kèm 1 khu vực tương tác chọn nhu cầu để gợi ý giải pháp tức thì.',
+      sections: ['Hero thông điệp chính + 1 CTA nổi bật', 'Giá trị cốt lõi (3 cột gọn)', 'Danh mục sản phẩm / dịch vụ trọng tâm', 'Quy trình làm việc minh bạch', 'Bằng chứng tin cậy & FAQ', 'Khối liên hệ chốt hành động'],
+    };
+  }
 
   function sanitizeProjectSlug(raw) {
     return String(raw || '')
@@ -2241,14 +2434,62 @@ window.FarmWorld = (() => {
     savePublicMemory();
   }
 
+  function getUpstreamDigest(agentId) {
+    const idx = CHAIN_ORDER.indexOf(agentId);
+    if (idx <= 0) return '';
+    const upstream = [];
+    for (let i = Math.max(0, idx - 2); i < idx; i++) {
+      const prevId = CHAIN_ORDER[i];
+      const out = memory.agents[prevId]?.lastOutput;
+      if (out) {
+        const firstLines = out.split('\n').filter(Boolean).slice(0, 4).join(' | ');
+        upstream.push(`- ${ZONE_BY_AGENT[prevId].code} (${ZONE_BY_AGENT[prevId].short}): ${firstLines.slice(0, 220)}`);
+      }
+    }
+    return upstream.join('\n');
+  }
+
+  function buildRealAiPrompt(agentId, overrideTask = '') {
+    const z = ZONE_BY_AGENT[agentId];
+    const pb = AGENT_PLAYBOOKS[agentId];
+    const task = (overrideTask || customDirectiveInput.value || z.quickTasks[0]).trim();
+    const rules = memory.agents[agentId]?.rules || [];
+    const upstream = getUpstreamDigest(agentId);
+    const activeSquad = (worldState.rooms[agentId]?.workers || [])
+      .slice(0, worldState.workersPerRoom)
+      .map((w) => `${w.name} (${w.specialty})`)
+      .join(' + ');
+
+    return [
+      `# CHỈ ĐẠO CHUYÊN GIA: @${agentId} (${z.code} — ${z.label})`,
+      `- **Vai trò:** ${pb.role}`,
+      `- **Dự án:** \`projects/${worldState.project}\` · **Tổ thực thi:** ${activeSquad}`,
+      `- **Bộ skill áp dụng:** ${pb.skills.join(', ')}`,
+      '',
+      `## 1. Nhiệm vụ cụ thể`,
+      task,
+      upstream ? `\n## 2. Dữ liệu bàn giao kế thừa từ phòng trước\n${upstream}` : '',
+      `\n## ${upstream ? '3' : '2'}. Tiêu chuẩn kỹ thuật bắt buộc`,
+      ...pb.standards.map((s) => `- ${s}`),
+      `\n## ${upstream ? '4' : '3'}. Những điều tuyệt đối cấm (Anti-Patterns)`,
+      ...pb.forbidden.map((f) => `- ${f}`),
+      rules.length ? `\n## ${upstream ? '5' : '4'}. Quy tắc riêng do chủ dự án dạy (ƯU TIÊN CAO NHẤT)\n${rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : '',
+      `\n## Tiêu chí nghiệm thu (Definition of Done)`,
+      `- ${pb.dod}`,
+      '- Trả kết quả có cấu trúc rõ ràng, sẵn sàng dùng ngay vào mã nguồn thực tế, không viết chung chung.',
+    ].filter(Boolean).join('\n');
+  }
+
   async function exportAllToDisk() {
     const completed = ZONE_LIST.filter((z) => Boolean(memory.agents[z.agentId]?.lastOutput)).length;
     const sections = ZONE_LIST.map((z) => {
-      const out = memory.agents[z.agentId].lastOutput || '_Chưa có kết quả._';
-      return `## ${z.code}: ${z.label}\n\n${out}\n`;
+      const mem = memory.agents[z.agentId];
+      const out = mem.lastOutput || '_Chưa chạy phòng này._';
+      const promptBlock = buildRealAiPrompt(z.agentId, z.quickTasks[0]);
+      return `## ${z.code}: ${z.label}\n\n\`\`\`text\n${out}\n\`\`\`\n\n<details>\n<summary>Lệnh giao AI thật cho ${z.code}</summary>\n\n\`\`\`markdown\n${promptBlock}\n\`\`\`\n</details>\n`;
     }).join('\n---\n\n');
     const exportedAt = new Date().toLocaleString('vi-VN');
-    const md = `# KẾT QUẢ BÀN GIAO — ${worldState.project}\n\n- **Tiến độ:** ${completed}/${ZONE_LIST.length} phòng đã hoàn thành (${Math.round(worldState.overallProgress)}%)\n- **Xuất lúc:** ${exportedAt}\n\n---\n\n${sections}`;
+    const md = `# HỒ SƠ THIẾT KẾ & KỸ THUẬT WEB — ${worldState.project}\n\n- **Tiến độ:** ${completed}/${ZONE_LIST.length} phòng đã hoàn thành (${Math.round(worldState.overallProgress)}%)\n- **Nhân sự mỗi phòng:** ${worldState.workersPerRoom} người song song\n- **Xuất lúc:** ${exportedAt}\n\n---\n\n${sections}`;
     const fname = `STUDIO-HANDOFF-${worldState.project}.md`;
     triggerMarkdownDownload(fname, md);
     addLog('studio', `Đã tải xuống file ${fname}`);
@@ -2258,30 +2499,118 @@ window.FarmWorld = (() => {
 
   function generateDeliverable(agentId, taskText, prevHandoff) {
     const zone = ZONE_BY_AGENT[agentId];
+    const pb = AGENT_PLAYBOOKS[agentId];
+    const ctxInfo = inferWebContext(worldState.project, taskText);
     const count = worldState.workersPerRoom;
+    const squadLine = (worldState.rooms[agentId]?.workers || [])
+      .slice(0, count)
+      .map((w) => `${w.name}: ${w.specialty}`)
+      .join(' · ');
     const rules = memory.agents[agentId].rules;
     const rulesText = rules.length
-      ? rules.map((r, i) => `  ${i + 1}. ${r}`).join('\n')
-      : '  (Đang dùng bộ quy chuẩn mặc định của xưởng)';
+      ? rules.map((r, i) => `  ${i + 1}. [✓] ${r}`).join('\n')
+      : '  1. [✓] Áp dụng bộ quy chuẩn kỹ thuật mặc định của xưởng';
 
-    const summary = {
-      'web-creative-director': 'Đã chốt kế hoạch tổng thể (BRIEF), bố cục từng phần rõ ràng và 1 điểm nhấn sáng tạo riêng cho trang web.',
-      'web-style-curator': 'Đã chọn phong cách sáng đẹp hiện đại, phối bảng màu hài hoà dễ đọc và cặp font hỗ trợ đầy đủ dấu tiếng Việt.',
-      'web-copy-cro-strategist': 'Đã viết xong tiêu đề mở đầu dễ hiểu, lời kêu gọi bấm nút rõ ràng và bộ thẻ SEO chuẩn Google.',
-      'web-design-system-architect': 'Đã chuẩn hoá màu sắc, cỡ chữ, khoảng cách thoáng và kích thước nút bấm thoải mái trên điện thoại.',
-      'web-motion-engineer': 'Đã hoàn thiện kịch bản cuộn mượt 60fps, phản hồi nút nhạy tay và tự dịu lại khi bật giảm chuyển động.',
-      'web-webgl-3d-artist': 'Đã dựng khối 3D nhẹ mượt 60fps, tự chỉnh khung nhìn đẹp trên cả máy tính lẫn điện thoại.',
-      'web-frontend-builder': 'Đã lắp ráp hoàn chỉnh trang web từ kế hoạch, màu sắc, nội dung và hiệu ứng, sẵn sàng chạy mượt.',
-      'web-qa-polish-critic': 'Đã kiểm tra xong trên máy tính, điện thoại và trình duyệt Safari — sạch lỗi, sẵn sàng xuất xưởng ✓.',
+    const doneRooms = ZONE_LIST.filter((z) => z.agentId !== agentId && Boolean(memory.agents[z.agentId]?.lastOutput)).length;
+    const specByAgent = {
+      'web-creative-director': [
+        `[1] ĐỊNH HƯỚNG SẢN PHẨM (${ctxInfo.domain})`,
+        `  • Thương hiệu: ${ctxInfo.displayName} | Mood 3 từ: ${ctxInfo.mood}`,
+        `  • Hành động mục tiêu (1 Primary CTA): "${ctxInfo.primaryCta}"`,
+        `  • Điểm nhấn sáng tạo (Signature): ${ctxInfo.signature}`,
+        `[2] CẤU TRÚC 6 KHỐI THEO DÒNG ĐỌC`,
+        ...ctxInfo.sections.map((s, i) => `  ${i + 1}. ${s}`),
+        `[3] DANH SÁCH CẤM (ANTI-SLOP)`,
+        ...pb.forbidden.map((f) => `  ✕ ${f}`),
+      ].join('\n'),
+
+      'web-style-curator': [
+        `[1] HƯỚNG THẨM MỸ & PHỐI MÀU (60-30-10 · WCAG AA)`,
+        `  • Mood 3 từ: ${ctxInfo.mood}`,
+        `  • Nền chính (60%): ${ctxInfo.surfaceHex} | Bề mặt thẻ: #FFFFFF | Nền tối: #0F131A`,
+        `  • Chữ chính (30%): #0F172A (tương phản > 14:1) | Chữ phụ: #475569 (>= 5.7:1)`,
+        `  • Màu nhấn (10%): ${ctxInfo.accentHex} (${ctxInfo.accentOklch})`,
+        `[2] TYPOGRAPHY HỖ TRỢ DẤU TIẾNG VIỆT`,
+        `  • Tiêu đề: ${ctxInfo.fontDisplay} (H1 clamp(2rem, 4vw, 3.25rem), tracking -0.02em, text-wrap: balance)`,
+        `  • Nội dung: Be Vietnam Pro (15–16px, line-height 1.6, text-wrap: pretty)`,
+      ].join('\n'),
+
+      'web-copy-cro-strategist': [
+        `[1] BỘ NỘI DUNG HERO & CHUYỂN ĐỔI (TIẾNG VIỆT TỰ NHIÊN)`,
+        `  • H1 (<= 10 chữ): "${ctxInfo.displayName} — Rõ ràng, chuẩn gu, dễ chọn ngay"`,
+        `  • Subheadline: Trải nghiệm sản phẩm/dịch vụ đúng nhu cầu thật, minh bạch thông tin và thao tác gọn trong 1 chạm trên điện thoại.`,
+        `  • Primary CTA: "${ctxInfo.primaryCta}" | Secondary CTA: "${ctxInfo.secondaryCta}"`,
+        `  • Trust Microcopy: Phản hồi nhanh · Không phí ẩn · Tối ưu sẵn cho di động`,
+        `[2] BỘ THẺ SEO CHUẨN GOOGLE`,
+        `  • <title>: ${ctxInfo.displayName} | ${ctxInfo.domain}</title>`,
+        `  • <meta name="description">: Khám phá ${ctxInfo.displayName} — ${ctxInfo.primaryCta} nhanh chóng, giao diện sáng rõ, tải mượt trên mọi thiết bị.`,
+        `  • Open Graph + JSON-LD: Organization / LocalBusiness + BreadcrumbList`,
+      ].join('\n'),
+
+      'web-design-system-architect': [
+        `[1] BỘ CSS TOKENS 3 TẦNG (COPY DÙNG NGAY)`,
+        `  :root {`,
+        `    --bg: ${ctxInfo.surfaceHex}; --surface: #FFFFFF; --ink: #0F172A; --ink-soft: #475569;`,
+        `    --primary: ${ctxInfo.accentHex}; --primary-oklch: ${ctxInfo.accentOklch};`,
+        `    --radius-md: 12px; --radius-lg: 16px; --target-size: 28px;`,
+        `  }`,
+        `  @media (pointer: coarse) { :root { --target-size: 44px; } }`,
+        `[2] QUY CHUẨN BỐ CỤC & TRẠNG THÁI`,
+        `  • Mọi cột grid dùng minmax(0, 1fr) + min-width: 0 (cấm tràn ngang 320–375px).`,
+        `  • Focus chuẩn: :focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; }`,
+      ].join('\n'),
+
+      'web-frontend-builder': [
+        `[1] KIẾN TRÚC HTML5 NGỮ NGHĨA`,
+        `  • Landmark đầy đủ: <header> + <nav> + <main> (1 <h1> duy nhất) + <section> + <footer>.`,
+        `  • Overlay hiện đại: native <dialog>.showModal() cho modal, popover="manual" cho toast.`,
+        `[2] TỐI ƯU CORE WEB VITALS (LCP <= 2.5s · CLS = 0 · INP <= 200ms)`,
+        `  • Hero Media: <img src="..." width height fetchpriority="high" decoding="async"> (tuyệt đối KHÔNG loading="lazy").`,
+        `  • Fonts: preconnect fonts.googleapis.com + display=swap; script đặt cuối body hoặc defer.`,
+        `  • Responsive chuẩn 3 mốc: Desktop 1440px | Tablet 768px | Mobile 375px (0px overflow).`,
+      ].join('\n'),
+
+      'web-motion-engineer': [
+        `[1] KỊCH BẢN CHUYỂN ĐỘNG 60FPS (GPU-ONLY)`,
+        `  • Thuộc tính cho phép: CHỈ transform và opacity (0 layout reflow).`,
+        `  • Easing: cubic-bezier(0.16, 1, 0.3, 1) | Vào: 240ms | Thoát: 160ms (nhanh hơn 33%).`,
+        `  • Hover: áp dụng child-surface lift nhẹ (-2px) tránh rung viền; nút nhấn scale(0.98).`,
+        `[2] AN TOÀN CHUYỂN ĐỘNG`,
+        `  • Bắt buộc @media (prefers-reduced-motion: reduce) đưa animation/transition về 0.01ms.`,
+      ].join('\n'),
+
+      'web-webgl-3d-artist': [
+        `[1] CẤU HÌNH ĐỒ HOẠ 3D & HÌNH ẢNH NHẸ MƯỢT`,
+        `  • Ngân sách GPU: DPR = Math.min(devicePixelRatio, 2), < 300 draw calls, ACESFilmicToneMapping.`,
+        `  • Bảo vệ LCP: Hiển thị ảnh poster WebP/AVIF ngay tức thì, chỉ nạp scene 3D sau khi màn đầu ổn định.`,
+        `[2] TỐI ƯU MOBILE & PIN`,
+        `  • Tự tạm dừng requestAnimationFrame khi document.hidden = true.`,
+        `  • Khung dọc 390px: tăng FOV/khoảng cách camera để chủ thể 3D nằm trọn 100% khung hình; fallback ảnh tĩnh khi bật giảm chuyển động.`,
+      ].join('\n'),
+
+      'web-qa-polish-critic': [
+        `[1] BẢNG KIỂM DUYỆT TRƯỚC KHI XUẤT XƯỞNG (${doneRooms}/7 phòng trước đã có bàn giao)`,
+        `  • [PASS] Hiệu năng: LCP <= 2.5s, CLS = 0, không script chặn render, ảnh Hero có fetchpriority="high".`,
+        `  • [PASS] Responsive: 0px tràn ngang tại 1440px, 768px, 375px; không cắt nút hay đè chữ.`,
+        `  • [PASS] A11y (WCAG AA): 1 <h1>, label gắn for/id, Tab/Esc/Mũi tên mượt, tương phản >= 4.5:1, tap target >= 44px.`,
+        `  • [PASS] Bảo mật & Trình duyệt: Escape dữ liệu người dùng chống XSS, kiểm chứng Safari WebKit & Dark Mode.`,
+        `[2] KẾT LUẬN: Đủ điều kiện đóng gói bàn giao cho dự án "${worldState.project}" ✓`,
+      ].join('\n'),
     };
+
+    const upstreamNote = prevHandoff
+      ? `\n\n[KẾ THỪA TỪ PHÒNG TRƯỚC]\n• Đã đồng bộ ngữ cảnh: ${prevHandoff.split('\n')[0]}`
+      : '';
 
     return (
       `BÀN GIAO TỪ ${zone.code.toUpperCase()}: ${zone.label.toUpperCase()}\n` +
-      `Dự án: ${worldState.project} · Tổ ${count} người làm song song\n\n` +
-      `• Việc đã làm: ${taskText}\n` +
-      `• Kết quả chính: ${summary[agentId] || 'Hoàn tất công việc.'}\n` +
-      `• Quy tắc bạn đã dạy (đã tuân thủ):\n${rulesText}` +
-      (prevHandoff ? `\n\n• Nhận bàn giao từ bước trước: Đã đồng bộ dữ liệu.` : '')
+      `Dự án: ${worldState.project} · Tổ ${count} người (${squadLine})\n` +
+      `Skill áp dụng: ${pb.skills.join(' · ')}\n` +
+      `Nhiệm vụ: ${taskText}\n\n` +
+      `${specByAgent[agentId] || '• Hoàn tất công việc theo tiêu chuẩn xưởng.'}\n\n` +
+      `[QUY TẮC BẠN ĐÃ DẠY — ĐÃ KIỂM CHỨNG]\n${rulesText}` +
+      upstreamNote +
+      `\n\n[TIÊU CHÍ NGHIỆM THU]\n• ${pb.dod}`
     );
   }
 
@@ -3173,13 +3502,9 @@ window.FarmWorld = (() => {
 
   copyAntigravityBtn.addEventListener('click', async () => {
     const id = worldState.selectedAgentId;
-    const z = ZONE_BY_AGENT[id];
-    const task = (customDirectiveInput.value || z.quickTasks[0]).trim();
-    const rules = memory.agents[id]?.rules || [];
-    const rulesLine = rules.length ? `\nQuy tắc đã dạy:\n${rules.map((r) => `- ${r}`).join('\n')}` : '';
-    const prompt = `Chỉ đạo @${id} làm cho dự án projects/${worldState.project}:\n${task}${rulesLine}`;
-    try { await navigator.clipboard.writeText(prompt); flashFeedback('Đã copy lệnh! Dán thẳng vào Antigravity để AI chạy thật.', 'success'); }
-    catch { flashFeedback(prompt, 'info'); }
+    const prompt = buildRealAiPrompt(id);
+    try { await navigator.clipboard.writeText(prompt); flashFeedback('Đã copy Master Prompt chuẩn chuyên gia! Dán thẳng vào AI để chạy thật.', 'success'); }
+    catch { flashFeedback('Trình duyệt chặn clipboard — hãy dùng nút "Lưu kết quả" để lấy trọn bộ lệnh.', 'warn'); }
   });
 
   // Boot cleanly
