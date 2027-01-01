@@ -2,8 +2,16 @@
 <html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F5F7FB" id="themeColorMeta">
+  <meta name="description" content="Xưởng Tạo Web 8 Phòng — Mô phỏng điều hành đội ngũ 24 nhân sự AI thiết kế web, dạy quy tắc cố định và xuất file bàn giao Markdown trực tiếp trên trình duyệt.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Xưởng Tạo Web 8 Phòng — Web Studio HQ">
+  <meta property="og:description" content="Điều hành 8 phòng chuyên môn × 3 nhân sự song song để lập kế hoạch, thiết kế giao diện, nội dung SEO, 3D và kiểm duyệt website.">
+  <meta property="og:url" content="https://quangspro1-gif.github.io/xuong-agent-studio/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://quangspro1-gif.github.io/xuong-agent-studio/">
   <title>Xưởng Tạo Web 8 Phòng — Web Studio HQ</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Crect x='6' y='6' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='18' y='6' width='8' height='8' rx='2' fill='%2393C5FD'/%3E%3Crect x='6' y='18' width='8' height='8' rx='2' fill='%2393C5FD'/%3E%3Crect x='18' y='18' width='8' height='8' rx='2' fill='%23fff'/%3E%3C/svg%3E">
   <script>try{var t=localStorage.getItem('web-studio-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.getElementById('themeColorMeta').content='#0F131A';}}catch(e){}</script>
@@ -32,6 +40,7 @@
   --danger:       #DC2626;
   --success:      #16A34A;
   --shadow-card:  0 2px 10px rgba(15, 23, 42, 0.05);
+  --target-size:  28px;
 
   --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, sans-serif;
   --font-body:    'Be Vietnam Pro', system-ui, sans-serif;
@@ -63,20 +72,22 @@ html, body {
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.5;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; }
 h1, h2, h3 { text-wrap: balance; }
+p, .room-role, .brand-sub, .helper-label, .save-hint { text-wrap: pretty; }
 button, a, select, canvas { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 .app {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 14px 18px 20px;
+  padding: 12px max(14px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-right, 0px));
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 /* --- SIMPLE CLEAN TOPBAR --- */
@@ -84,9 +95,9 @@ button, a, select, canvas { touch-action: manipulation; -webkit-tap-highlight-co
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
-  padding: 12px 16px;
+  padding: 10px 14px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -96,14 +107,17 @@ button, a, select, canvas { touch-action: manipulation; -webkit-tap-highlight-co
 .topbar-left, .topbar-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 .brand-icon {
   display: grid;
@@ -135,16 +149,20 @@ html[data-theme="dark"] .brand-icon {
 .project-bar {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   padding-left: 12px;
   border-left: 1px solid var(--border);
   font-size: 13px;
   font-weight: 600;
   color: var(--ink-soft);
+  min-width: 0;
+  max-width: 100%;
 }
 .project-bar select {
-  height: 36px;
-  min-width: 120px;
+  min-height: max(36px, var(--target-size));
+  min-width: 112px;
+  max-width: 100%;
   padding: 0 10px;
   border-radius: 9px;
   border: 1px solid var(--border-strong);
@@ -158,11 +176,13 @@ html[data-theme="dark"] .brand-icon {
 .people-switch {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 3px;
   padding: 3px 4px 3px 10px;
   border-radius: 10px;
   background: var(--surface-soft);
   border: 1px solid var(--border);
+  max-width: 100%;
 }
 .switch-label {
   font-size: 12.5px;
@@ -171,8 +191,8 @@ html[data-theme="dark"] .brand-icon {
   margin-right: 4px;
 }
 .seg-btn {
-  height: 30px;
-  padding: 0 10px;
+  min-height: max(30px, var(--target-size));
+  padding: 0 9px;
   border: 0;
   border-radius: 7px;
   background: transparent;
@@ -195,14 +215,15 @@ html[data-theme="dark"] .brand-icon {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 38px;
-  padding: 0 14px;
+  min-height: max(36px, var(--target-size));
+  padding: 0 12px;
   border-radius: 10px;
   font: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  max-width: 100%;
   transition: background-color 140ms var(--ease), transform 120ms var(--ease), border-color 140ms var(--ease);
 }
 .btn-main {
@@ -218,7 +239,14 @@ html[data-theme="dark"] .brand-icon {
   border-color: var(--danger);
 }
 .btn-main.is-stop:hover:not(:disabled) { background: #B91C1C; }
-.btn-full { width: 100%; min-height: 42px; }
+.btn-full {
+  width: 100%;
+  min-height: max(42px, var(--target-size));
+  padding: 8px 14px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+}
 
 .btn-soft {
   background: var(--surface-soft);
@@ -247,9 +275,11 @@ html[data-theme="dark"] .studio-link:hover { background: rgba(59, 130, 246, 0.24
   border-radius: 16px;
   padding: 14px;
   box-shadow: var(--shadow-card);
+  min-width: 0;
+  max-width: 100%;
 }
 
-.map-column {
+.map-column, .control-column {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -293,12 +323,14 @@ html[data-theme="dark"] .studio-link:hover { background: rgba(59, 130, 246, 0.24
 .map-mini-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .link-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: var(--target-size);
   border: 0;
   background: transparent;
   color: var(--ink-soft);
@@ -306,8 +338,8 @@ html[data-theme="dark"] .studio-link:hover { background: rgba(59, 130, 246, 0.24
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  padding: 4px 6px;
-  border-radius: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
 }
 .link-btn:hover { background: var(--surface-soft); color: var(--ink); }
 .link-btn.is-confirm { color: var(--danger); background: #FEF2F2; }
@@ -358,7 +390,8 @@ html[data-theme="dark"] .canvas-wrap { background: #141821; }
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 10px;
+  min-height: max(36px, var(--target-size));
+  padding: 6px 10px;
   border-radius: 10px;
   border: 1.5px solid var(--border);
   background: var(--surface-soft);
@@ -368,6 +401,7 @@ html[data-theme="dark"] .canvas-wrap { background: #141821; }
   font-weight: 600;
   cursor: pointer;
   text-align: left;
+  min-width: 0;
   transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
 }
 .room-pill:hover { border-color: var(--border-strong); background: var(--surface); }
@@ -392,6 +426,7 @@ html[data-theme="dark"] .room-pill[aria-selected="true"] {
 }
 .pill-name {
   flex: 1;
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -408,6 +443,7 @@ html[data-theme="dark"] .room-pill[aria-selected="true"] {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 8px;
 }
@@ -416,8 +452,11 @@ html[data-theme="dark"] .room-pill[aria-selected="true"] {
   font-family: var(--font-display);
   font-size: 14.5px;
 }
-.log-filters { display: flex; gap: 5px; }
+.log-filters { display: flex; flex-wrap: wrap; gap: 5px; }
 .chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-size);
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -533,7 +572,7 @@ html[data-theme="dark"] .member-card.is-active { background: rgba(22, 163, 74, 0
 /* 3 Clean Tabs */
 .tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
   border-radius: 11px;
@@ -545,14 +584,16 @@ html[data-theme="dark"] .member-card.is-active { background: rgba(22, 163, 74, 0
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-height: 36px;
+  min-height: max(36px, var(--target-size));
+  padding: 0 6px;
   border: 0;
   border-radius: 8px;
   background: transparent;
   color: var(--ink-soft);
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 }
 .tab[aria-selected="true"] {
@@ -575,6 +616,7 @@ html[data-theme="dark"] .member-card.is-active { background: rgba(22, 163, 74, 0
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 .tab-body[hidden] { display: none; }
 
@@ -597,6 +639,7 @@ html[data-theme="dark"] .member-card.is-active { background: rgba(22, 163, 74, 0
   justify-content: space-between;
   gap: 8px;
   width: 100%;
+  min-height: max(40px, var(--target-size));
   text-align: left;
   padding: 9px 12px;
   border-radius: 10px;
@@ -609,6 +652,7 @@ html[data-theme="dark"] .member-card.is-active { background: rgba(22, 163, 74, 0
   cursor: pointer;
   transition: border-color 130ms var(--ease), background-color 130ms var(--ease);
 }
+.quick-btn > span:first-child { min-width: 0; overflow-wrap: break-word; }
 .quick-btn:hover {
   border-color: var(--primary);
   background: #EFF6FF;
@@ -619,10 +663,12 @@ html[data-theme="dark"] .quick-btn:hover { background: rgba(59, 130, 246, 0.14);
   font-size: 11.5px;
   font-weight: 700;
   color: var(--primary);
+  white-space: nowrap;
 }
 
 textarea, input[type="text"] {
   width: 100%;
+  min-height: max(38px, var(--target-size));
   padding: 10px 12px;
   border-radius: 10px;
   border: 1.5px solid var(--border);
@@ -642,8 +688,10 @@ textarea:focus, input[type="text"]:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   width: 100%;
+  min-height: max(42px, var(--target-size));
   padding: 10px 12px;
   border-radius: 10px;
   background: #F0FDF4;
@@ -651,8 +699,11 @@ textarea:focus, input[type="text"]:focus {
   color: #166534;
   font: inherit;
   font-size: 13px;
+  text-align: left;
   cursor: pointer;
 }
+.result-notice > span { min-width: 0; }
+.result-notice > strong { flex: none; white-space: nowrap; }
 html[data-theme="dark"] .result-notice {
   background: rgba(22, 163, 74, 0.16);
   border-color: rgba(34, 197, 94, 0.4);
@@ -661,7 +712,7 @@ html[data-theme="dark"] .result-notice {
 
 /* Tab 2: Rules */
 .teach-input-row { display: flex; gap: 8px; }
-.teach-input-row input { flex: 1; }
+.teach-input-row input { flex: 1; min-width: 0; }
 .save-hint { margin: 0; font-size: 12px; color: var(--ink-mute); }
 
 .rules-list {
@@ -670,19 +721,25 @@ html[data-theme="dark"] .result-notice {
   max-height: 170px; overflow-y: auto; overscroll-behavior: contain;
 }
 .rules-list li {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 8px 11px;
   border-radius: 9px;
   background: var(--surface-soft);
   border: 1px solid var(--border);
   font-size: 13px;
 }
+.rules-list li > span { min-width: 0; overflow-wrap: break-word; }
 .rules-list li.is-empty { color: var(--ink-mute); border-style: dashed; }
 .rule-del {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--target-size);
+  min-height: var(--target-size);
   border: 0; background: transparent; color: var(--ink-mute);
-  font-weight: 700; cursor: pointer; padding: 0 4px;
+  font-weight: 700; cursor: pointer; padding: 0 4px; border-radius: 6px;
 }
-.rule-del:hover { color: var(--danger); }
+.rule-del:hover { color: var(--danger); background: rgba(220, 38, 38, 0.08); }
 
 .suggest-wrap {
   padding-top: 10px;
@@ -694,6 +751,7 @@ html[data-theme="dark"] .result-notice {
 .suggest-list { display: flex; flex-direction: column; gap: 6px; }
 .suggest-btn {
   text-align: left;
+  min-height: max(38px, var(--target-size));
   padding: 8px 10px;
   border-radius: 9px;
   border: 1px dashed var(--border-strong);
@@ -724,7 +782,8 @@ html[data-theme="dark"] .result-notice {
   line-height: 1.58;
 }
 .result-actions { display: flex; flex-direction: column; gap: 8px; }
-.result-sub-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.result-sub-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.result-sub-actions .btn-soft { white-space: normal; text-align: center; line-height: 1.25; padding: 6px 10px; }
 .toast-msg { margin: 0; min-height: 1.2em; font-size: 12.5px; font-weight: 600; color: var(--success); }
 
 /* Simple Dialog */
@@ -744,25 +803,59 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
 .dialog-box p { margin: 0; font-size: 13px; color: var(--ink-soft); }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-/* Floating Global Toast */
+/* Non-Obstructive Top-Center Global Toast (Popover + Fallback) */
+.toast-region {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
 .studio-toast {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 50;
-  max-width: min(420px, calc(100vw - 32px));
-  padding: 11px 16px;
+  top: max(12px, env(safe-area-inset-top, 0px));
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  margin: 0;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(460px, calc(100vw - 24px));
+  padding: 10px 12px 10px 15px;
   border-radius: 12px;
   background: #0F172A;
   color: #F8FAFC;
   font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+  line-height: 1.4;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: auto;
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease), display 180ms var(--ease), overlay 180ms var(--ease);
+  transition-behavior: allow-discrete;
 }
+.studio-toast[hidden] { display: none; }
 .studio-toast[data-tone="success"] { background: #14532D; border-color: #22C55E; }
 .studio-toast[data-tone="warn"] { background: #78350F; border-color: #F59E0B; }
+.toast-close {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.toast-close:hover { background: rgba(255, 255, 255, 0.24); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -771,14 +864,30 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
   }
 }
 
+@media (pointer: coarse) {
+  :root { --target-size: 44px; }
+}
+
 @media (max-width: 1080px) {
-  .workspace { grid-template-columns: 1fr; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
+  :root { --target-size: 44px; }
+  .app { padding: 10px 10px 18px; }
+  .topbar { padding: 10px 12px; }
+  .card { padding: 12px; }
   .room-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .team-row { grid-template-columns: 1fr; }
-  .project-bar { border-left: 0; padding-left: 0; }
+  .team-row { grid-template-columns: minmax(0, 1fr); }
+  .project-bar { border-left: 0; padding-left: 0; width: 100%; }
+  .project-bar select { flex: 1; }
+  .people-switch { width: 100%; justify-content: space-between; padding: 4px 6px; }
+  .topbar-right { width: 100%; }
+  .topbar-right .btn-main, .topbar-right .btn-soft { flex: 1 1 auto; }
   .kbd-hint { display: none; }
+}
+@media (max-width: 420px) {
+  .result-sub-actions { grid-template-columns: minmax(0, 1fr); }
+  .bar-track { width: 110px; }
 }
 
 </style>
@@ -828,7 +937,7 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
           Lưu kết quả
         </button>
 
-        <a class="btn-soft studio-link" href="./xuong-dung-video.html" title="Chuyển sang Xưởng Dựng Video ở cổng 4175">Xưởng Video →</a>
+        <a class="btn-soft studio-link" href="./xuong-dung-video.html" title="Chuyển sang Xưởng Dựng Video 8 Phòng">Xưởng Video →</a>
 
         <button type="button" class="btn-soft" id="themeToggleBtn" title="Đổi giao diện Sáng hoặc Tối">
           Chế độ tối
@@ -845,11 +954,11 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
             <div class="overall-progress">
               <span>Tiến độ chung:</span>
               <strong id="hudProgressPct">0%</strong>
-              <div class="bar-track"><div class="bar-fill" id="hudProgressFill"></div></div>
+              <div class="bar-track" id="hudProgressBar" role="progressbar" aria-label="Tiến độ chung 8 phòng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="hudProgressFill"></div></div>
             </div>
             <div class="map-mini-actions">
-              <button type="button" class="link-btn" id="modeToggleBtn" title="Dữ liệu dự án và quy tắc được lưu tự động trên trình duyệt"><span class="dot is-live" id="liveDot"></span><span id="modeLabel">Tự lưu trình duyệt</span></button>
-              <button type="button" class="link-btn" id="resetBtn">Làm mới</button>
+              <button type="button" class="link-btn" id="modeToggleBtn" title="Dữ liệu dự án và quy tắc được lưu tự động trên trình duyệt"><span class="dot is-live" id="liveDot" aria-hidden="true"></span><span id="modeLabel">Tự lưu trình duyệt</span></button>
+              <button type="button" class="link-btn" id="resetBtn" title="Đặt lại tiến độ và kết quả 8 phòng (vẫn giữ quy tắc đã dạy)">Làm mới</button>
             </div>
           </div>
 
@@ -866,9 +975,9 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
         <section class="card log-card">
           <div class="log-head">
             <h3>Hoạt động gần đây</h3>
-            <div class="log-filters">
-              <button type="button" class="chip is-active" data-log-filter="all">Tất cả</button>
-              <button type="button" class="chip" data-log-filter="selected">Chỉ phòng đang chọn</button>
+            <div class="log-filters" role="group" aria-label="Lọc nhật ký hoạt động">
+              <button type="button" class="chip is-active" data-log-filter="all" aria-pressed="true">Tất cả</button>
+              <button type="button" class="chip" data-log-filter="selected" aria-pressed="false">Chỉ phòng đang chọn</button>
             </div>
           </div>
           <ul class="log-list" id="activityFeed" aria-live="polite"></ul>
@@ -876,11 +985,11 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
       </main>
 
       <!-- RIGHT: Simple, Crystal-Clear 3-Tab Room Control Card -->
-      <aside class="control-column">
+      <aside class="control-column" aria-label="Bảng điều khiển phòng đang chọn">
         <section class="card control-card">
           <!-- Room Header -->
           <div class="room-head">
-            <div class="room-avatar" id="inspectorAvatar">ĐH</div>
+            <div class="room-avatar" id="inspectorAvatar" aria-hidden="true">ĐH</div>
             <div class="room-info">
               <div class="room-num" id="inspectorZone">Phòng 1 · Điều Hành &amp; Ý Tưởng</div>
               <h2 id="inspectorName">Điều Hành · Cấp 1</h2>
@@ -893,18 +1002,18 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
           <div class="team-row" id="squadStrip"></div>
 
           <!-- Clean 3 Vietnamese Tabs -->
-          <div class="tabs" role="tablist">
-            <button type="button" class="tab" role="tab" data-tab="work" aria-selected="true">1. Giao việc</button>
-            <button type="button" class="tab" role="tab" data-tab="rules" aria-selected="false">
-              2. Dạy quy tắc <span class="badge" id="tabRuleCount">1</span>
+          <div class="tabs" id="inspectorTabs" role="tablist" aria-label="Chức năng của phòng">
+            <button type="button" class="tab" id="tab-work" role="tab" data-tab="work" aria-controls="pane-work" aria-selected="true">1. Giao việc</button>
+            <button type="button" class="tab" id="tab-rules" role="tab" data-tab="rules" aria-controls="pane-rules" aria-selected="false">
+              2. Quy tắc <span class="badge" id="tabRuleCount">1</span>
             </button>
-            <button type="button" class="tab" role="tab" data-tab="handoff" aria-selected="false">
-              3. Kết quả <span class="unread-dot" id="tabHandoffDot" hidden></span>
+            <button type="button" class="tab" id="tab-handoff" role="tab" data-tab="handoff" aria-controls="pane-handoff" aria-selected="false">
+              3. Kết quả <span class="unread-dot" id="tabHandoffDot" aria-hidden="true" hidden></span>
             </button>
           </div>
 
           <!-- TAB 1: GIAO VIỆC -->
-          <div class="tab-body" id="pane-work" role="tabpanel">
+          <div class="tab-body" id="pane-work" role="tabpanel" aria-labelledby="tab-work">
             <p class="helper-label">Chọn nhanh 1 việc mẫu (bấm là chạy ngay):</p>
             <div class="quick-tasks" id="quickTaskList"></div>
 
@@ -922,7 +1031,7 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
           </div>
 
           <!-- TAB 2: DẠY QUY TẮC -->
-          <div class="tab-body" id="pane-rules" role="tabpanel" hidden>
+          <div class="tab-body" id="pane-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
             <p class="helper-label">Dạy phòng này những điều luôn phải làm theo:</p>
             <div class="teach-input-row">
               <input type="text" id="newRuleInput" name="rule" autocomplete="off" aria-label="Quy tắc mới cho phòng này" placeholder="Ví dụ: Luôn dùng nền sáng, chữ to dễ đọc…">
@@ -939,7 +1048,7 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
           </div>
 
           <!-- TAB 3: KẾT QUẢ BÀN GIAO -->
-          <div class="tab-body" id="pane-handoff" role="tabpanel" hidden>
+          <div class="tab-body" id="pane-handoff" role="tabpanel" aria-labelledby="tab-handoff" hidden>
             <div class="result-box" id="handoffOutput">Phòng này chưa làm việc. Bạn hãy chuyển sang tab "1. Giao việc" và bấm chạy thử nhé!</div>
 
             <div class="result-actions">
@@ -959,9 +1068,9 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
   </div>
 
   <!-- Simple Create Project Dialog -->
-  <dialog id="projectDialog" class="simple-dialog">
+  <dialog id="projectDialog" class="simple-dialog" aria-labelledby="projectDialogTitle">
     <form method="dialog" id="newProjectForm" class="dialog-box">
-      <h3>Tạo dự án web mới</h3>
+      <h3 id="projectDialogTitle">Tạo dự án web mới</h3>
       <p>Dự án mới sẽ được lưu trên trình duyệt của bạn để chuyển đổi và xuất file Markdown bất cứ lúc nào.</p>
       <input type="text" id="newProjectNameInput" name="projectName" autocomplete="off" spellcheck="false" aria-label="Tên dự án web mới" placeholder="Ví dụ: cafe-dalat hoặc shop-thoi-trang…" required>
       <div class="dialog-actions">
@@ -971,7 +1080,12 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
     </form>
   </dialog>
 
-  <div id="studioToast" class="studio-toast" role="status" aria-live="polite" hidden></div>
+  <div class="toast-region" role="region" aria-label="Thông báo">
+    <div id="studioToast" class="studio-toast" popover="manual" role="status" aria-live="polite" hidden>
+      <span id="studioToastText"></span>
+      <button type="button" class="toast-close" id="studioToastClose" aria-label="Đóng thông báo">✕</button>
+    </div>
+  </div>
 
   <script>
 /* ==========================================================================
@@ -1119,11 +1233,11 @@ window.FarmWorld = (() => {
       tint: '#ECFDF3',
       border: '#A7E6C4',
       x: 452, y: 280, w: 376, h: 212,
-      workSpot: { x: 640, y: 414 },
+      workSpot: { x: 640, y: 444 },
       stations: [
-        { x: 640, y: 414, name: 'Trưởng nhóm', specialty: 'Dựng cấu trúc trang web', hat: '#228B5D', shirt: '#2EA36F' },
-        { x: 540, y: 392, name: 'Phụ tá 1', specialty: 'Căn chỉnh đẹp trên Mobile', hat: '#3DB37F', shirt: '#1E734D' },
-        { x: 740, y: 392, name: 'Phụ tá 2', specialty: 'Tối ưu tốc độ tải nhanh', hat: '#1A6E49', shirt: '#49BF8B' },
+        { x: 640, y: 444, name: 'Trưởng nhóm', specialty: 'Dựng cấu trúc trang web', hat: '#228B5D', shirt: '#2EA36F' },
+        { x: 540, y: 452, name: 'Phụ tá 1', specialty: 'Căn chỉnh đẹp trên Mobile', hat: '#3DB37F', shirt: '#1E734D' },
+        { x: 740, y: 452, name: 'Phụ tá 2', specialty: 'Tối ưu tốc độ tải nhanh', hat: '#1A6E49', shirt: '#49BF8B' },
       ],
       gate: { x: 640, y: 266 },
       quickTasks: [
@@ -1179,11 +1293,11 @@ window.FarmWorld = (() => {
       tint: '#F5F3FF',
       border: '#D6CCFF',
       x: 52, y: 526, w: 336, h: 186,
-      workSpot: { x: 220, y: 650 },
+      workSpot: { x: 220, y: 668 },
       stations: [
-        { x: 220, y: 650, name: 'Trưởng nhóm', specialty: 'Dựng vật thể 3D tương tác', hat: '#7C4DFF', shirt: '#8E66FF' },
-        { x: 132, y: 658, name: 'Phụ tá 1', specialty: 'Ánh sáng & hiệu ứng nền đẹp', hat: '#9B7AFF', shirt: '#6538E6' },
-        { x: 308, y: 658, name: 'Phụ tá 2', specialty: 'Tối ưu chạy nhẹ trên ĐT', hat: '#5E32D6', shirt: '#A88CFF' },
+        { x: 220, y: 668, name: 'Trưởng nhóm', specialty: 'Dựng vật thể 3D tương tác', hat: '#7C4DFF', shirt: '#8E66FF' },
+        { x: 132, y: 674, name: 'Phụ tá 1', specialty: 'Ánh sáng & hiệu ứng nền đẹp', hat: '#9B7AFF', shirt: '#6538E6' },
+        { x: 308, y: 674, name: 'Phụ tá 2', specialty: 'Tối ưu chạy nhẹ trên ĐT', hat: '#5E32D6', shirt: '#A88CFF' },
       ],
       gate: { x: 220, y: 508 },
       quickTasks: [
@@ -1209,11 +1323,11 @@ window.FarmWorld = (() => {
       tint: '#ECFEFF',
       border: '#A7E8EE',
       x: 892, y: 526, w: 336, h: 186,
-      workSpot: { x: 1060, y: 650 },
+      workSpot: { x: 1060, y: 668 },
       stations: [
-        { x: 1060, y: 650, name: 'Trưởng nhóm', specialty: 'Kiểm duyệt chất lượng tổng', hat: '#0E8F9C', shirt: '#17A3B2' },
-        { x: 970, y: 658, name: 'Phụ tá 1', specialty: 'Kiểm thử màn hình ĐT & PC', hat: '#26B5C4', shirt: '#0B7480' },
-        { x: 1150, y: 658, name: 'Phụ tá 2', specialty: 'Bắt lỗi bấm nút & tốc độ', hat: '#096B75', shirt: '#38C2D1' },
+        { x: 1060, y: 668, name: 'Trưởng nhóm', specialty: 'Kiểm duyệt chất lượng tổng', hat: '#0E8F9C', shirt: '#17A3B2' },
+        { x: 970, y: 674, name: 'Phụ tá 1', specialty: 'Kiểm thử màn hình ĐT & PC', hat: '#26B5C4', shirt: '#0B7480' },
+        { x: 1150, y: 674, name: 'Phụ tá 2', specialty: 'Bắt lỗi bấm nút & tốc độ', hat: '#096B75', shirt: '#38C2D1' },
       ],
       gate: { x: 1060, y: 508 },
       quickTasks: [
@@ -1391,7 +1505,8 @@ window.FarmWorld = (() => {
   function drawRoomProps(ctx, z, t, isWorking, cropStage, isDark) {
     const deskBg = isDark ? '#272E3F' : '#FFFFFF';
     const deskStroke = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.1)';
-    const bx = z.x + 20, by = z.y + 50, bw = z.w - 40, bh = 74;
+    const isBottomRow = z.h < 190;
+    const bx = z.x + 20, by = z.y + (isBottomRow ? 46 : 50), bw = z.w - 40, bh = isBottomRow ? 62 : 74;
 
     ctx.fillStyle = deskBg;
     roundRect(ctx, bx, by, bw, bh, 10);
@@ -1480,15 +1595,15 @@ window.FarmWorld = (() => {
       ctx.stroke();
     } else if (z.id === 'webgl') {
       // Friendly rotating 3D Diamond Crystal
-      const cx = bx + bw * 0.34, cy = by + bh * 0.52;
+      const cx = bx + bw * 0.34, cy = by + bh * 0.5;
       const a = t * (isWorking ? 2.8 : 1.0);
       const pts = [
-        { x: cx, y: cy - 24 },
-        { x: cx + Math.cos(a) * 24, y: cy + Math.sin(a) * 8 },
-        { x: cx + Math.cos(a + Math.PI / 2) * 24, y: cy + Math.sin(a + Math.PI / 2) * 8 },
-        { x: cx + Math.cos(a + Math.PI) * 24, y: cy + Math.sin(a + Math.PI) * 8 },
-        { x: cx + Math.cos(a + 1.5 * Math.PI) * 24, y: cy + Math.sin(a + 1.5 * Math.PI) * 8 },
-        { x: cx, y: cy + 22 },
+        { x: cx, y: cy - 20 },
+        { x: cx + Math.cos(a) * 20, y: cy + Math.sin(a) * 7 },
+        { x: cx + Math.cos(a + Math.PI / 2) * 20, y: cy + Math.sin(a + Math.PI / 2) * 7 },
+        { x: cx + Math.cos(a + Math.PI) * 20, y: cy + Math.sin(a + Math.PI) * 7 },
+        { x: cx + Math.cos(a + 1.5 * Math.PI) * 20, y: cy + Math.sin(a + 1.5 * Math.PI) * 7 },
+        { x: cx, y: cy + 19 },
       ];
       ctx.fillStyle = 'rgba(124, 77, 255, 0.22)';
       ctx.strokeStyle = '#7C4DFF';
@@ -1500,17 +1615,17 @@ window.FarmWorld = (() => {
       }
       ctx.fillStyle = isDark ? '#CBD5E1' : '#4C1D95';
       ctx.font = '700 12px "Be Vietnam Pro", sans-serif';
-      ctx.fillText('3D · 60fps', bx + bw * 0.56, by + 40);
+      ctx.fillText('3D · 60fps', bx + bw * 0.56, by + 32);
     } else if (z.id === 'qa') {
       // Friendly checklist with green checkmarks
       const items = ['Đẹp trên Điện thoại', 'Chạy mượt 60fps', 'Nút bấm chuẩn xác'];
       items.forEach((lbl, idx) => {
         ctx.fillStyle = '#16A34A';
-        ctx.font = '800 12px "Be Vietnam Pro", sans-serif';
-        ctx.fillText('✓', bx + 18, by + 22 + idx * 18);
+        ctx.font = '800 11.5px "Be Vietnam Pro", sans-serif';
+        ctx.fillText('✓', bx + 18, by + 15 + idx * 15.5);
         ctx.fillStyle = isDark ? '#CBD5E1' : '#334155';
         ctx.font = '600 11.5px "Be Vietnam Pro", sans-serif';
-        ctx.fillText(lbl, bx + 36, by + 22 + idx * 18);
+        ctx.fillText(lbl, bx + 36, by + 15 + idx * 15.5);
       });
     }
   }
@@ -1812,6 +1927,8 @@ window.FarmWorld = (() => {
   const htmlEl = document.documentElement;
   const themeColorMeta = document.getElementById('themeColorMeta');
   const studioToast = document.getElementById('studioToast');
+  const studioToastText = document.getElementById('studioToastText');
+  const studioToastClose = document.getElementById('studioToastClose');
   const hudPhaseText = document.getElementById('hudPhaseText');
   const projectSelect = document.getElementById('projectSelect');
   const newProjectBtn = document.getElementById('newProjectBtn');
@@ -1820,12 +1937,14 @@ window.FarmWorld = (() => {
   const themeToggleBtn = document.getElementById('themeToggleBtn');
 
   const hudProgressPct = document.getElementById('hudProgressPct');
+  const hudProgressBar = document.getElementById('hudProgressBar');
   const hudProgressFill = document.getElementById('hudProgressFill');
   const modeToggleBtn = document.getElementById('modeToggleBtn');
   const liveDot = document.getElementById('liveDot');
   const modeLabel = document.getElementById('modeLabel');
   const resetBtn = document.getElementById('resetBtn');
   const roomPills = document.getElementById('roomPills');
+  const inspectorTabs = document.getElementById('inspectorTabs');
   const activityFeed = document.getElementById('activityFeed');
 
   const inspectorAvatar = document.getElementById('inspectorAvatar');
@@ -2070,15 +2189,28 @@ window.FarmWorld = (() => {
         lastOutput: String(src.lastOutput || ''),
         unread: false,
       };
+      if (memory.agents[id].lastOutput && worldState.rooms[id]) {
+        worldState.rooms[id].status = 'done';
+        worldState.rooms[id].progress = 100;
+      }
     }
     let savedProjs = null;
     try { savedProjs = JSON.parse(localStorage.getItem(PUBLIC_PROJ_KEY) || 'null'); } catch {}
-    const list = Array.isArray(savedProjs) && savedProjs.length ? savedProjs : ['cafe-dalat'];
-    if (!list.includes(worldState.project)) worldState.project = list[0];
+    const list = Array.isArray(savedProjs) && savedProjs.length ? [...savedProjs] : ['cafe-dalat'];
+    const urlSlug = sanitizeProjectSlug(urlParams.get('project') || '');
+    if (urlSlug && !list.includes(urlSlug)) {
+      list.push(urlSlug);
+      worldState.project = urlSlug;
+    } else if (!list.includes(worldState.project)) {
+      worldState.project = list[0];
+    }
     worldState.projects = list;
+    recalculateOverallProgress();
     renderProjectSelect();
+    updateHud();
     renderRoomPills();
     renderInspector();
+    requestRenderNow();
   }
 
   function renderProjectSelect() {
@@ -2110,12 +2242,13 @@ window.FarmWorld = (() => {
   }
 
   async function exportAllToDisk() {
-    const sections = CHAIN_ORDER.map((id) => {
-      const z = ZONE_BY_AGENT[id];
-      const out = memory.agents[id].lastOutput || '_Chưa có kết quả._';
+    const completed = ZONE_LIST.filter((z) => Boolean(memory.agents[z.agentId]?.lastOutput)).length;
+    const sections = ZONE_LIST.map((z) => {
+      const out = memory.agents[z.agentId].lastOutput || '_Chưa có kết quả._';
       return `## ${z.code}: ${z.label}\n\n${out}\n`;
     }).join('\n---\n\n');
-    const md = `# KẾT QUẢ BÀN GIAO — ${worldState.project}\n\n${sections}`;
+    const exportedAt = new Date().toLocaleString('vi-VN');
+    const md = `# KẾT QUẢ BÀN GIAO — ${worldState.project}\n\n- **Tiến độ:** ${completed}/${ZONE_LIST.length} phòng đã hoàn thành (${Math.round(worldState.overallProgress)}%)\n- **Xuất lúc:** ${exportedAt}\n\n---\n\n${sections}`;
     const fname = `STUDIO-HANDOFF-${worldState.project}.md`;
     triggerMarkdownDownload(fname, md);
     addLog('studio', `Đã tải xuống file ${fname}`);
@@ -2237,7 +2370,11 @@ window.FarmWorld = (() => {
   let activeTab = 'work';
   function switchTab(name) {
     activeTab = name;
-    document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+    document.querySelectorAll('.tab').forEach((b) => {
+      const sel = b.dataset.tab === name;
+      b.setAttribute('aria-selected', String(sel));
+      b.tabIndex = sel ? 0 : -1;
+    });
     ['work', 'rules', 'handoff'].forEach((id) => {
       document.getElementById(`pane-${id}`).hidden = id !== name;
     });
@@ -2246,13 +2383,52 @@ window.FarmWorld = (() => {
       tabHandoffDot.hidden = true;
     }
   }
-  document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  document.querySelectorAll('.tab').forEach((b) => {
+    b.tabIndex = b.dataset.tab === activeTab ? 0 : -1;
+    b.addEventListener('click', () => switchTab(b.dataset.tab));
+  });
+  function wireTablistKeyboard(container, selector, onSelect) {
+    if (!container) return;
+    container.addEventListener('keydown', (e) => {
+      const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+      if (!keys.includes(e.key)) return;
+      const items = Array.from(container.querySelectorAll(selector));
+      const idx = items.indexOf(document.activeElement);
+      if (idx < 0 || !items.length) return;
+      e.preventDefault();
+      let nextIdx = idx;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % items.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + items.length) % items.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = items.length - 1;
+      onSelect(items[nextIdx]);
+      const refreshed = Array.from(container.querySelectorAll(selector));
+      if (refreshed[nextIdx]) refreshed[nextIdx].focus();
+    });
+  }
+  wireTablistKeyboard(inspectorTabs, '.tab', (el) => switchTab(el.dataset.tab));
+  wireTablistKeyboard(roomPills, '.room-pill', (el) => selectRoom(el.dataset.agentId));
+
+  function recalculateOverallProgress(minProgress = 0) {
+    let completed = 0;
+    for (const z of ZONE_LIST) {
+      const r = worldState.rooms[z.agentId];
+      const m = memory.agents[z.agentId];
+      if ((r && r.status === 'done') || (m && Boolean(m.lastOutput))) completed++;
+    }
+    const pct = Math.round((completed / ZONE_LIST.length) * 100);
+    worldState.overallProgress = Math.max(minProgress, pct);
+    worldState.cropStage = completed >= 8 ? 4 : completed >= 5 ? 3 : completed >= 2 ? 2 : 1;
+    worldState.deliveredCrates = Math.min(6, Math.round((completed / ZONE_LIST.length) * 6));
+  }
 
   // --- RENDER UI ---
   function updateHud() {
+    const pct = Math.min(100, Math.max(0, Math.round(worldState.overallProgress)));
     hudPhaseText.textContent = worldState.phase;
-    hudProgressPct.textContent = `${Math.round(worldState.overallProgress)}%`;
-    hudProgressFill.style.width = `${Math.min(100, Math.max(0, worldState.overallProgress))}%`;
+    hudProgressPct.textContent = `${pct}%`;
+    hudProgressFill.style.width = `${pct}%`;
+    if (hudProgressBar) hudProgressBar.setAttribute('aria-valuenow', String(pct));
 
     if (worldState.busy) {
       runToggleBtn.textContent = '⏹ Dừng lại';
@@ -2269,11 +2445,12 @@ window.FarmWorld = (() => {
   function renderRoomPills() {
     roomPills.innerHTML = ZONE_LIST.map((z) => {
       const room = worldState.rooms[z.agentId];
+      const isSelected = z.agentId === worldState.selectedAgentId;
       return `
-        <button type="button" class="room-pill" role="tab" data-agent-id="${z.agentId}" aria-selected="${z.agentId === worldState.selectedAgentId}">
-          <span class="pill-num" style="background:${z.color}">${z.index}</span>
+        <button type="button" class="room-pill" role="tab" tabindex="${isSelected ? '0' : '-1'}" data-agent-id="${z.agentId}" aria-selected="${isSelected}">
+          <span class="pill-num" aria-hidden="true" style="background:${z.color}">${z.index}</span>
           <span class="pill-name">${z.short}</span>
-          <span class="pill-status" data-status="${room.status}"></span>
+          <span class="pill-status" aria-hidden="true" data-status="${room.status}"></span>
         </button>`;
     }).join('');
     roomPills.querySelectorAll('.room-pill').forEach((b) => {
@@ -2488,23 +2665,44 @@ window.FarmWorld = (() => {
 
     if (token === worldState.abortToken) {
       worldState.busy = false;
+      recalculateOverallProgress();
       worldState.phase = `${z.short} đã làm xong! Bấm "3. Kết quả" để xem bàn giao.`;
       updateHud();
       renderRoomPills();
       renderInspector();
+      requestRenderNow();
     }
+  }
+
+  function resolveParallelProjectBrief() {
+    const raw = (customDirectiveInput.value || '').trim();
+    if (!raw || raw.startsWith('BÀN GIAO TỪ ')) return '';
+    const isSingleRoomQuickTask = ZONE_LIST.some((z) => z.quickTasks.includes(raw));
+    return isSingleRoomQuickTask ? '' : raw;
+  }
+
+  function buildRoomParallelTask(agentId, projectBrief) {
+    const z = ZONE_BY_AGENT[agentId];
+    const base = z ? z.quickTasks[0] : `Hoàn thiện dự án ${worldState.project}`;
+    return projectBrief ? `${base} — ${projectBrief}` : `${base} (dự án ${worldState.project})`;
   }
 
   async function runParallelAllRooms() {
     if (worldState.busy) return;
-    const rootTask = (customDirectiveInput.value || `Tạo website hoàn chỉnh cho ${worldState.project}, sáng đẹp, dễ dùng trên cả máy tính và điện thoại`).trim();
+    const projectBrief = resolveParallelProjectBrief();
+    const taskFor = (id) => buildRoomParallelTask(id, projectBrief);
     worldState.busy = true;
     const token = ++worldState.abortToken;
     worldState.overallProgress = 5;
     worldState.cropStage = 1;
     worldState.deliveredCrates = 0;
     worldState.bugs = [];
+    for (const room of Object.values(worldState.rooms)) {
+      room.status = 'idle';
+      room.progress = 0;
+    }
     updateHud();
+    renderRoomPills();
 
     const wpr = worldState.workersPerRoom;
     addLog('studio', `Bắt đầu chạy song song cả 8 phòng (${wpr * 8} người cùng làm)!`);
@@ -2513,12 +2711,12 @@ window.FarmWorld = (() => {
     worldState.phase = `Đợt 1/4: Điều Hành + Phong Cách + Nội Dung đang làm song song (${wpr * 3} người)`;
     updateHud();
     const w1 = await Promise.all([
-      executeRoomSquad('web-creative-director', rootTask, '', token, { baseMs: 2800, deliverToZone: 'style' }),
-      executeRoomSquad('web-style-curator', rootTask, '', token, { baseMs: 3000, deliverToZone: 'tokens' }),
-      executeRoomSquad('web-copy-cro-strategist', rootTask, '', token, { baseMs: 3200, deliverToZone: 'frontend' }),
+      executeRoomSquad('web-creative-director', taskFor('web-creative-director'), '', token, { baseMs: 2800, deliverToZone: 'style' }),
+      executeRoomSquad('web-style-curator', taskFor('web-style-curator'), '', token, { baseMs: 3000, deliverToZone: 'tokens' }),
+      executeRoomSquad('web-copy-cro-strategist', taskFor('web-copy-cro-strategist'), '', token, { baseMs: 3200, deliverToZone: 'frontend' }),
     ]);
     if (token !== worldState.abortToken) return;
-    worldState.overallProgress = 34;
+    worldState.overallProgress = 38;
     worldState.cropStage = 2;
     worldState.deliveredCrates = 2;
     updateHud();
@@ -2527,12 +2725,12 @@ window.FarmWorld = (() => {
     worldState.phase = `Đợt 2/4: Giao Diện + Chuyển Động + Đồ Hoạ 3D đang làm song song (${wpr * 3} người)`;
     updateHud();
     const w2 = await Promise.all([
-      executeRoomSquad('web-design-system-architect', rootTask, w1[0] || '', token, { baseMs: 3000, deliverToZone: 'frontend' }),
-      executeRoomSquad('web-motion-engineer', rootTask, w1[0] || '', token, { baseMs: 3200, deliverToZone: 'frontend' }),
-      executeRoomSquad('web-webgl-3d-artist', rootTask, w1[0] || '', token, { baseMs: 3400, deliverToZone: 'frontend' }),
+      executeRoomSquad('web-design-system-architect', taskFor('web-design-system-architect'), w1[0] || '', token, { baseMs: 3000, deliverToZone: 'frontend' }),
+      executeRoomSquad('web-motion-engineer', taskFor('web-motion-engineer'), w1[0] || '', token, { baseMs: 3200, deliverToZone: 'frontend' }),
+      executeRoomSquad('web-webgl-3d-artist', taskFor('web-webgl-3d-artist'), w1[0] || '', token, { baseMs: 3400, deliverToZone: 'frontend' }),
     ]);
     if (token !== worldState.abortToken) return;
-    worldState.overallProgress = 66;
+    worldState.overallProgress = 75;
     worldState.cropStage = 3;
     worldState.deliveredCrates = 4;
     updateHud();
@@ -2540,9 +2738,9 @@ window.FarmWorld = (() => {
     // Đợt 3: Lắp Ráp Web Chính
     worldState.phase = `Đợt 3/4: Xưởng Lắp Ráp Web đang ghép toàn bộ sản phẩm (${wpr} người)`;
     updateHud();
-    const feOut = await executeRoomSquad('web-frontend-builder', rootTask, w2[0] || '', token, { baseMs: 3000, deliverToZone: 'barn' });
+    const feOut = await executeRoomSquad('web-frontend-builder', taskFor('web-frontend-builder'), w2[0] || '', token, { baseMs: 3000, deliverToZone: 'barn' });
     if (token !== worldState.abortToken) return;
-    worldState.overallProgress = 85;
+    worldState.overallProgress = 88;
     worldState.deliveredCrates = 5;
     updateHud();
 
@@ -2570,7 +2768,7 @@ window.FarmWorld = (() => {
     if (token !== worldState.abortToken) return;
 
     worldState.cropStage = 4;
-    await executeRoomSquad('web-qa-polish-critic', rootTask, feOut || '', token, { baseMs: 2000, deliverToZone: 'barn' });
+    await executeRoomSquad('web-qa-polish-critic', taskFor('web-qa-polish-critic'), feOut || '', token, { baseMs: 2000, deliverToZone: 'barn' });
     if (token !== worldState.abortToken) return;
     qaTeam.forEach((w) => walkWorkerTo(w, 'qa', { x: w.homeX, y: w.homeY }));
 
@@ -2583,6 +2781,7 @@ window.FarmWorld = (() => {
     updateHud();
     renderRoomPills();
     renderInspector();
+    requestRenderNow();
   }
 
   function stopExecution() {
@@ -2598,10 +2797,12 @@ window.FarmWorld = (() => {
         walkWorkerTo(w, w.homeZoneId, { x: w.homeX, y: w.homeY });
       }
     }
+    recalculateOverallProgress();
     addLog('studio', 'Đã dừng toàn bộ hoạt động.');
     updateHud();
     renderRoomPills();
     renderInspector();
+    requestRenderNow();
   }
 
   function resetAll() {
@@ -2611,7 +2812,17 @@ window.FarmWorld = (() => {
     worldState.cropStage = 1;
     worldState.deliveredCrates = 0;
     worldState.bugs = [];
+    worldState.logs = [];
     worldState.phase = 'Bấm chọn 1 phòng để giao việc, hoặc bấm Chạy cả 8 phòng';
+    for (const id of CHAIN_ORDER) {
+      if (memory.agents[id]) {
+        memory.agents[id].done = 0;
+        memory.agents[id].lastOutput = '';
+        memory.agents[id].unread = false;
+      }
+    }
+    savePublicMemory();
+    customDirectiveInput.value = '';
     for (const room of Object.values(worldState.rooms)) {
       room.status = 'idle'; room.progress = 0;
       for (const w of room.workers) {
@@ -2619,10 +2830,11 @@ window.FarmWorld = (() => {
         w.status = 'idle'; w.bubble = ''; w.progress = 0; w.carrying = null;
       }
     }
-    addLog('studio', 'Đã làm mới toàn bộ 8 phòng.');
+    addLog('studio', 'Đã làm mới toàn bộ 8 phòng (giữ nguyên các quy tắc đã dạy).');
     updateHud();
     renderRoomPills();
     renderInspector();
+    requestRenderNow();
   }
 
   async function teachRuleDirect(agentId, text) {
@@ -2703,10 +2915,12 @@ window.FarmWorld = (() => {
     }
 
     const activeMotion = hasDynamicMotion();
-    const minFrameMs = worldState.reducedMotion ? (activeMotion ? 33 : 250) : (activeMotion ? 0 : 48);
-    if (now - lastDrawTs >= minFrameMs) {
-      render(ctx, worldState, clock);
-      lastDrawTs = now;
+    if (!(worldState.reducedMotion && !activeMotion)) {
+      const minFrameMs = worldState.reducedMotion ? 33 : (activeMotion ? 0 : 66);
+      if (now - lastDrawTs >= minFrameMs) {
+        render(ctx, worldState, clock);
+        lastDrawTs = now;
+      }
     }
 
     rafId = requestAnimationFrame(tick);
@@ -2733,7 +2947,7 @@ window.FarmWorld = (() => {
     worldState.hoveredZoneId = h ? h.zoneId : null;
     canvas.style.cursor = h ? 'pointer' : 'default';
   });
-  canvas.addEventListener('pointerleave', () => { worldState.hoveredZoneId = null; });
+  canvas.addEventListener('pointerleave', () => { worldState.hoveredZoneId = null; requestRenderNow(); });
   canvas.addEventListener('click', (e) => {
     const h = hitTest(getCoords(e).x, getCoords(e).y, worldState.rooms, worldState.workersPerRoom);
     if (h && h.agentId) selectRoom(h.agentId);
@@ -2747,10 +2961,11 @@ window.FarmWorld = (() => {
   dispatchFarmBtn.addEventListener('click', () => runSingleRoom(worldState.selectedAgentId));
   exportDiskBtn.addEventListener('click', exportAllToDisk);
 
-  // 2-click safety guard on Reset when work is in progress or progress > 0
+  // 2-click safety guard on Reset when work is in progress or results exist
   let resetConfirmTimer = null;
   resetBtn.addEventListener('click', () => {
-    const needsConfirm = worldState.busy || worldState.overallProgress > 0;
+    const hasResults = Object.values(memory.agents).some((m) => m.done > 0 || Boolean(m.lastOutput));
+    const needsConfirm = worldState.busy || worldState.overallProgress > 0 || hasResults;
     if (needsConfirm && !resetBtn.classList.contains('is-confirm')) {
       resetBtn.classList.add('is-confirm');
       resetBtn.textContent = 'Bấm lại để làm mới';
@@ -2758,14 +2973,14 @@ window.FarmWorld = (() => {
       resetConfirmTimer = setTimeout(() => {
         resetBtn.classList.remove('is-confirm');
         resetBtn.textContent = 'Làm mới';
-      }, 3500);
+      }, 4500);
       return;
     }
     clearTimeout(resetConfirmTimer);
     resetBtn.classList.remove('is-confirm');
     resetBtn.textContent = 'Làm mới';
     resetAll();
-    showToast('Đã làm mới toàn bộ 8 phòng.');
+    showToast('Đã làm mới toàn bộ 8 phòng (giữ nguyên quy tắc đã dạy).');
   });
 
   handoffTeaser.addEventListener('click', () => switchTab('handoff'));
@@ -2800,6 +3015,7 @@ window.FarmWorld = (() => {
     showToast(`Đang làm việc trên dự án ${worldState.project}`);
   });
   newProjectBtn.addEventListener('click', () => {
+    hideToast();
     newProjectNameInput.value = '';
     projectDialog.showModal();
     newProjectNameInput.focus();
@@ -2811,16 +3027,21 @@ window.FarmWorld = (() => {
   newProjectForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const slug = sanitizeProjectSlug(newProjectNameInput.value.trim());
-    if (!slug) { showToast('Tên dự án không hợp lệ, hãy nhập chữ hoặc số.', 'warn'); return; }
+    if (!slug) {
+      newProjectNameInput.setCustomValidity('Hãy nhập tên dự án bằng chữ hoặc số.');
+      newProjectNameInput.reportValidity();
+      newProjectNameInput.setCustomValidity('');
+      return;
+    }
     if (!worldState.projects.includes(slug)) worldState.projects.push(slug);
     worldState.project = slug;
     savePublicProjects();
     safeStorageSet(STORAGE_KEYS.project, slug);
     syncUrlState();
     renderProjectSelect();
+    projectDialog.close();
     addLog('studio', `Đã tạo dự án mới "${slug}".`);
     showToast(`Đã tạo dự án "${slug}" thành công!`, 'success');
-    projectDialog.close();
   });
 
   customDirectiveInput.addEventListener('keydown', (e) => {
@@ -2859,26 +3080,71 @@ window.FarmWorld = (() => {
   document.querySelectorAll('[data-log-filter]').forEach((b) => {
     b.addEventListener('click', () => {
       worldState.logFilter = b.dataset.logFilter;
-      document.querySelectorAll('[data-log-filter]').forEach((x) => x.classList.remove('is-active'));
-      b.classList.add('is-active');
+      document.querySelectorAll('[data-log-filter]').forEach((x) => {
+        const active = x === b;
+        x.classList.toggle('is-active', active);
+        x.setAttribute('aria-pressed', String(active));
+      });
       renderLogs();
     });
   });
 
+  const supportsPopover = Object.hasOwn(HTMLElement.prototype, 'popover') && typeof studioToast?.showPopover === 'function';
   let toastTimer = null;
-  function showToast(msg, tone = 'info') {
+  let toastPaused = false;
+  let lastTriggerBeforeToast = null;
+
+  function hideToast(restoreFocus = false) {
     if (!studioToast) return;
-    studioToast.textContent = msg;
+    clearTimeout(toastTimer);
+    if (supportsPopover) {
+      try { if (studioToast.matches(':popover-open')) studioToast.hidePopover(); } catch {}
+    }
+    studioToast.hidden = true;
+    if (restoreFocus && lastTriggerBeforeToast && typeof lastTriggerBeforeToast.focus === 'function') {
+      lastTriggerBeforeToast.focus();
+      lastTriggerBeforeToast = null;
+    }
+  }
+
+  function scheduleToastDismiss() {
+    clearTimeout(toastTimer);
+    if (toastPaused) return;
+    toastTimer = setTimeout(() => hideToast(false), 3600);
+  }
+
+  function showToast(msg, tone = 'info') {
+    if (!studioToast || projectDialog.open) return;
+    lastTriggerBeforeToast = document.activeElement;
+    if (studioToastText) studioToastText.textContent = msg;
+    else studioToast.textContent = msg;
     studioToast.dataset.tone = tone;
     studioToast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { studioToast.hidden = true; }, 3200);
+    if (supportsPopover) {
+      try {
+        if (!studioToast.matches(':popover-open')) studioToast.showPopover();
+      } catch {}
+    }
+    if (typeof document.ariaNotify === 'function') {
+      try { document.ariaNotify(msg); } catch {}
+    }
+    scheduleToastDismiss();
+  }
+
+  if (studioToastClose) {
+    studioToastClose.addEventListener('click', () => hideToast(true));
+  }
+  if (studioToast) {
+    studioToast.addEventListener('pointerenter', () => { toastPaused = true; clearTimeout(toastTimer); });
+    studioToast.addEventListener('pointerleave', () => { toastPaused = false; scheduleToastDismiss(); });
+    studioToast.addEventListener('focusin', () => { toastPaused = true; clearTimeout(toastTimer); });
+    studioToast.addEventListener('focusout', () => { toastPaused = false; scheduleToastDismiss(); });
   }
 
   function flashFeedback(msg, tone = 'success') {
     copyFeedback.textContent = msg;
     showToast(msg, tone);
-    setTimeout(() => { if (copyFeedback.textContent === msg) copyFeedback.textContent = ''; }, 3200);
+    setTimeout(() => { if (copyFeedback.textContent === msg) copyFeedback.textContent = ''; }, 3600);
   }
 
   copyDeliverableBtn.addEventListener('click', async () => {
@@ -2925,6 +3191,9 @@ window.FarmWorld = (() => {
   renderInspector();
   loadInitialData();
   requestRenderNow();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => requestRenderNow()).catch(() => {});
+  }
   rafId = requestAnimationFrame(tick);
 })();
 
