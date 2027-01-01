@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F6FA" id="themeColorMeta">
+  <title>Xưởng Dựng Video 8 Phòng — Video Studio HQ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E11D48'/%3E%3Crect x='5' y='9' width='15' height='14' rx='3' fill='%23fff'/%3E%3Cpath d='M20 13.5 27 10v12l-7-3.5z' fill='%23FECDD3'/%3E%3C/svg%3E">
+  <script>try{var t=localStorage.getItem('video-studio-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.getElementById('themeColorMeta').content='#10121A';}}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+/* ==========================================================================
+   XƯỞNG DỰNG VIDEO 8 PHÒNG — BRIGHT MODERN VIDEO STUDIO UI (Warm Rose Accent)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --bg:           #F7F6FA;
+  --surface:      #FFFFFF;
+  --surface-soft: #FAF9FC;
+  --border:       #E5E2EE;
+  --border-strong:#D1CCE0;
+  --ink:          #111827;
+  --ink-soft:     #475569;
+  --ink-mute:     #64748B;
+  --primary:      #E11D48;
+  --primary-hover:#BE123C;
+  --danger:       #B91C1C;
+  --success:      #16A34A;
+  --shadow-card:  0 2px 10px rgba(15, 23, 42, 0.05);
+
+  --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-body:    'Be Vietnam Pro', system-ui, sans-serif;
+  --ease:         cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:           #10121A;
+  --surface:      #181B26;
+  --surface-soft: #212534;
+  --border:       rgba(255, 255, 255, 0.1);
+  --border-strong:rgba(255, 255, 255, 0.2);
+  --ink:          #F8FAFC;
+  --ink-soft:     #CBD5E1;
+  --ink-mute:     #94A3B8;
+  --primary:      #F43F5E;
+  --primary-hover:#E11D48;
+  --shadow-card:  0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; }
+h1, h2, h3 { text-wrap: balance; }
+button, a, select, canvas { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+.app {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+.topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon {
+  display: grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 10px;
+  background: #FFF1F2; color: var(--primary); border: 1px solid #FECDD3;
+}
+html[data-theme="dark"] .brand-icon { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.35); }
+.brand h1 { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 800; line-height: 1.15; }
+.brand-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-mute); }
+
+.project-bar {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding-left: 12px; border-left: 1px solid var(--border);
+  font-size: 13px; font-weight: 600; color: var(--ink-soft);
+}
+.project-bar select {
+  height: 36px; min-width: 130px; padding: 0 10px;
+  border-radius: 9px; border: 1px solid var(--border-strong);
+  background: var(--surface-soft); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+}
+
+.people-switch {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 4px 3px 10px; border-radius: 10px;
+  background: var(--surface-soft); border: 1px solid var(--border);
+}
+.switch-label { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-right: 4px; }
+.seg-btn {
+  height: 30px; padding: 0 10px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--ink-soft); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.seg-btn[aria-pressed="true"] {
+  background: var(--surface); color: var(--primary);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+.btn-main, .btn-soft {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 38px; padding: 0 14px; border-radius: 10px;
+  font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none;
+  transition: background-color 140ms var(--ease), transform 120ms var(--ease);
+}
+.btn-main { background: var(--primary); color: #FFFFFF; border: 1px solid var(--primary); }
+.btn-main:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-main:active:not(:disabled) { transform: scale(0.98); }
+.btn-main:disabled { opacity: 0.58; cursor: not-allowed; }
+.btn-main.is-stop { background: #1E293B; border-color: #1E293B; }
+.btn-full { width: 100%; min-height: 42px; }
+.btn-soft { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--border-strong); font-weight: 600; }
+.btn-soft:hover { background: var(--border); }
+.studio-link { color: var(--primary); border-color: #FECDD3; background: #FFF1F2; }
+.studio-link:hover { background: #FFE4E6; }
+html[data-theme="dark"] .studio-link { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.35); color: #FDA4AF; }
+html[data-theme="dark"] .studio-link:hover { background: rgba(244, 63, 94, 0.24); }
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(350px, 420px);
+  gap: 14px;
+  align-items: start;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+}
+.map-column { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+.map-status-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.overall-progress { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+.overall-progress strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.bar-track { width: 150px; height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #E11D48, #16A34A); transition: width 240ms var(--ease); }
+
+.map-mini-actions { display: flex; align-items: center; gap: 12px; }
+.link-btn {
+  display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent;
+  color: var(--ink-soft); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 4px 6px; border-radius: 6px;
+}
+.link-btn:hover { background: var(--surface-soft); color: var(--ink); }
+.link-btn.is-confirm { color: var(--danger); background: #FEF2F2; }
+html[data-theme="dark"] .link-btn.is-confirm { color: #FCA5A5; background: rgba(220, 38, 38, 0.18); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #94A3B8; }
+.dot.is-live { background: var(--success); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22); }
+
+.canvas-wrap { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #EEF1F6; }
+html[data-theme="dark"] .canvas-wrap { background: #141821; }
+#videoCanvas { width: 100%; height: auto; display: block; cursor: pointer; }
+.kbd-hint { margin: 8px 2px 0; font-size: 11.5px; color: var(--ink-mute); }
+.kbd-hint kbd {
+  display: inline-block; padding: 1px 5px; border-radius: 5px;
+  border: 1px solid var(--border-strong); background: var(--surface-soft);
+  color: var(--ink-soft); font-family: inherit; font-size: 11px; font-weight: 700;
+}
+
+.room-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.room-pill {
+  display: flex; align-items: center; gap: 7px; padding: 7px 10px;
+  border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-soft);
+  color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: left;
+}
+.room-pill:hover { border-color: var(--border-strong); background: var(--surface); }
+.room-pill[aria-selected="true"] { border-color: var(--primary); background: #FFF1F2; color: #BE123C; }
+html[data-theme="dark"] .room-pill[aria-selected="true"] { background: rgba(244, 63, 94, 0.16); color: #FDA4AF; }
+.pill-num { flex: none; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; color: #FFFFFF; font-size: 11px; font-weight: 700; }
+.pill-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill-status { width: 7px; height: 7px; border-radius: 50%; flex: none; background: transparent; }
+.pill-status[data-status="working"] { background: #F59E0B; }
+.pill-status[data-status="done"] { background: #16A34A; }
+
+.log-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.log-head h3 { margin: 0; font-family: var(--font-display); font-size: 14.5px; }
+.log-filters { display: flex; gap: 5px; }
+.chip { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink-soft); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.chip.is-active { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.log-list { margin: 0; padding: 0; list-style: none; max-height: 118px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 5px; }
+.log-list li { font-size: 12.5px; padding: 6px 10px; border-radius: 8px; background: var(--surface-soft); color: var(--ink-soft); overflow-wrap: anywhere; }
+.log-list .log-time { color: var(--ink-mute); margin-right: 6px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.log-list .log-who { font-weight: 700; color: var(--ink); margin-right: 4px; }
+
+.control-card { display: flex; flex-direction: column; gap: 12px; }
+.room-head { display: flex; align-items: flex-start; gap: 11px; }
+.room-avatar { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #FFFFFF; font-family: var(--font-display); font-weight: 800; font-size: 14px; }
+.room-info { flex: 1; min-width: 0; }
+.room-num { font-size: 12px; font-weight: 600; color: var(--ink-mute); }
+.room-info h2 { margin: 1px 0 2px; font-family: var(--font-display); font-size: 18px; line-height: 1.2; }
+.room-role { margin: 0; font-size: 12.5px; color: var(--ink-soft); }
+
+.state-tag { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--surface-soft); color: var(--ink-soft); border: 1px solid var(--border); }
+.state-tag[data-status="working"] { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+.state-tag[data-status="delivering"] { background: #FCE7F3; color: #BE185D; border-color: #FBCFE8; }
+.state-tag[data-status="done"] { background: #DCFCE7; color: #15803D; border-color: #BBF7D0; }
+html[data-theme="dark"] .state-tag[data-status="working"] { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border-color: rgba(245, 158, 11, 0.35); }
+html[data-theme="dark"] .state-tag[data-status="delivering"] { background: rgba(236, 72, 153, 0.18); color: #F9A8D4; border-color: rgba(236, 72, 153, 0.35); }
+html[data-theme="dark"] .state-tag[data-status="done"] { background: rgba(22, 163, 74, 0.18); color: #86EFAC; border-color: rgba(34, 197, 94, 0.35); }
+
+.team-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.member-card { padding: 8px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 2px; }
+.member-card.is-off { opacity: 0.42; border-style: dashed; }
+.member-card.is-active { background: #F0FDF4; border-color: #86EFAC; }
+html[data-theme="dark"] .member-card.is-active { background: rgba(22, 163, 74, 0.16); border-color: rgba(34, 197, 94, 0.45); }
+.member-name { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; }
+.member-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.member-job { font-size: 11px; color: var(--ink-mute); line-height: 1.3; }
+
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 11px; background: var(--surface-soft); border: 1px solid var(--border); }
+.tab { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1); }
+.badge { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--border); color: var(--ink); }
+.unread-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+
+.tab-body { display: flex; flex-direction: column; gap: 10px; }
+.tab-body[hidden] { display: none; }
+.helper-label { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
+
+.quick-tasks { display: flex; flex-direction: column; gap: 6px; }
+.quick-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border); color: var(--ink); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.quick-btn:hover { border-color: var(--primary); background: #FFF1F2; }
+html[data-theme="dark"] .quick-btn:hover { background: rgba(244, 63, 94, 0.14); }
+.quick-play { flex: none; font-size: 11.5px; font-weight: 700; color: var(--primary); }
+
+textarea, input[type="text"] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--ink); font: inherit; font-size: 13.5px; }
+textarea:focus, input[type="text"]:focus { border-color: var(--primary); outline: none; background: var(--surface); box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15); }
+
+.result-notice { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 10px 12px; border-radius: 10px; background: #F0FDF4; border: 1px solid #86EFAC; color: #166534; font: inherit; font-size: 13px; cursor: pointer; }
+html[data-theme="dark"] .result-notice { background: rgba(22, 163, 74, 0.16); border-color: rgba(34, 197, 94, 0.4); color: #86EFAC; }
+
+.teach-input-row { display: flex; gap: 8px; }
+.teach-input-row input { flex: 1; }
+.save-hint { margin: 0; font-size: 12px; color: var(--ink-mute); }
+.rules-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 170px; overflow-y: auto; overscroll-behavior: contain; }
+.rules-list li { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 8px 11px; border-radius: 9px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 13px; }
+.rules-list li.is-empty { color: var(--ink-mute); border-style: dashed; }
+.rule-del { border: 0; background: transparent; color: var(--ink-mute); font-weight: 700; cursor: pointer; padding: 0 4px; }
+.rule-del:hover { color: var(--danger); }
+
+.suggest-wrap { padding-top: 10px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 6px; }
+.suggest-list { display: flex; flex-direction: column; gap: 6px; }
+.suggest-btn { text-align: left; padding: 8px 10px; border-radius: 9px; border: 1px dashed var(--border-strong); background: transparent; color: var(--ink-soft); font: inherit; font-size: 12.5px; cursor: pointer; }
+.suggest-btn:not(:disabled):hover { border-style: solid; border-color: var(--primary); color: var(--primary); background: #FFF1F2; }
+.suggest-btn:disabled { opacity: 0.5; cursor: default; }
+
+.result-box { white-space: pre-wrap; word-break: break-word; padding: 12px 14px; min-height: 185px; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; border-radius: 11px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 13px; line-height: 1.58; }
+.result-actions { display: flex; flex-direction: column; gap: 8px; }
+.result-sub-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.toast-msg { margin: 0; min-height: 1.2em; font-size: 12.5px; font-weight: 600; color: var(--success); }
+
+dialog.simple-dialog { padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--ink); width: min(420px, calc(100% - 2rem)); box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2); overscroll-behavior: contain; }
+dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px); }
+.dialog-box { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.dialog-box h3 { margin: 0; font-family: var(--font-display); font-size: 17px; }
+.dialog-box p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.studio-toast {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50;
+  max-width: min(420px, calc(100vw - 32px)); padding: 11px 16px; border-radius: 12px;
+  background: #0F172A; color: #F8FAFC; font-size: 13px; font-weight: 600;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22); border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.studio-toast[data-tone="success"] { background: #14532D; border-color: #22C55E; }
+.studio-toast[data-tone="warn"] { background: #78350F; border-color: #F59E0B; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 1080px) { .workspace { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .room-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); } .team-row { grid-template-columns: 1fr; } .project-bar { border-left: 0; padding-left: 0; } .kbd-hint { display: none; } }
+
+</style>
+</head>
+<body>
+  <div class="app">
+    <!-- Clean Bright Simple Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="5" width="15" height="14" rx="2.5"/>
+              <path d="m17.5 10 4-2.5v9l-4-2.5"/>
+            </svg>
+          </span>
+          <div>
+            <h1>Xưởng Dựng Video 8 Phòng</h1>
+            <p class="brand-sub" id="hudPhaseText">Bấm chọn 1 phòng để giao việc dựng video, hoặc bấm Chạy cả 8 phòng</p>
+          </div>
+        </div>
+
+        <div class="project-bar">
+          <label for="projectSelect">Video:</label>
+          <select id="projectSelect"></select>
+          <button type="button" class="btn-soft" id="newProjectBtn">+ Tạo mới</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="people-switch" role="group" aria-label="Số người làm trong mỗi phòng">
+          <span class="switch-label">Mỗi phòng:</span>
+          <button type="button" class="seg-btn" data-squad-size="1" aria-pressed="false">1 người</button>
+          <button type="button" class="seg-btn" data-squad-size="2" aria-pressed="false">2 người</button>
+          <button type="button" class="seg-btn" data-squad-size="3" aria-pressed="true">3 người</button>
+        </div>
+
+        <button type="button" class="btn-main" id="runToggleBtn">▶ Chạy cả 8 phòng</button>
+        <button type="button" class="btn-soft" id="exportDiskBtn">Lưu kịch bản</button>
+        <a class="btn-soft studio-link" href="../" title="Mở Xưởng Tạo Web ở cổng 4174">← Xưởng Web</a>
+        <button type="button" class="btn-soft" id="themeToggleBtn">Chế độ tối</button>
+      </div>
+    </header>
+
+    <!-- Spacious 2-Column Workspace -->
+    <div class="workspace">
+      <main class="map-column">
+        <section class="card map-card">
+          <div class="map-status-row">
+            <div class="overall-progress">
+              <span>Tiến độ dựng video:</span>
+              <strong id="hudProgressPct">0%</strong>
+              <div class="bar-track"><div class="bar-fill" id="hudProgressFill"></div></div>
+            </div>
+            <div class="map-mini-actions">
+              <button type="button" class="link-btn" id="modeToggleBtn" title="Dữ liệu dự án và quy tắc được lưu tự động trên trình duyệt"><span class="dot is-live" id="liveDot"></span><span id="modeLabel">Tự lưu trình duyệt</span></button>
+              <button type="button" class="link-btn" id="resetBtn">Làm mới</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="videoCanvas" width="1280" height="760" role="img" aria-label="Sơ đồ 8 phòng sản xuất và dựng phim của Xưởng Dựng Video"></canvas>
+          </div>
+
+          <div class="room-pills" id="roomPills" role="tablist" aria-label="Chọn nhanh 8 phòng dựng video"></div>
+          <p class="kbd-hint">Mẹo nhanh: bấm phím <kbd>1</kbd>–<kbd>8</kbd> để chọn phòng · nhấn đúp vào phòng trên bản đồ để chạy ngay · <kbd>Esc</kbd> để dừng</p>
+        </section>
+
+        <section class="card log-card">
+          <div class="log-head">
+            <h3>Hoạt động dựng phim gần đây</h3>
+            <div class="log-filters">
+              <button type="button" class="chip is-active" data-log-filter="all">Tất cả</button>
+              <button type="button" class="chip" data-log-filter="selected">Chỉ phòng đang chọn</button>
+            </div>
+          </div>
+          <ul class="log-list" id="activityFeed" aria-live="polite"></ul>
+        </section>
+      </main>
+
+      <!-- Right Simple 3-Step Room Control Card -->
+      <aside class="control-column">
+        <section class="card control-card">
+          <div class="room-head">
+            <div class="room-avatar" id="inspectorAvatar">ĐD</div>
+            <div class="room-info">
+              <div class="room-num" id="inspectorZone">Phòng 1 · Đạo Diễn &amp; Ý Tưởng</div>
+              <h2 id="inspectorName">Đạo Diễn · Cấp 1</h2>
+              <p class="room-role" id="inspectorRole">Lên concept, hook 3 giây &amp; khung hình · Đã xong 0 việc</p>
+            </div>
+            <span class="state-tag" id="inspectorStatus" data-status="idle">Sẵn sàng</span>
+          </div>
+
+          <div class="team-row" id="squadStrip"></div>
+
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab" role="tab" data-tab="work" aria-selected="true">1. Giao việc</button>
+            <button type="button" class="tab" role="tab" data-tab="rules" aria-selected="false">
+              2. Quy tắc <span class="badge" id="tabRuleCount">1</span>
+            </button>
+            <button type="button" class="tab" role="tab" data-tab="handoff" aria-selected="false">
+              3. Kết quả <span class="unread-dot" id="tabHandoffDot" hidden></span>
+            </button>
+          </div>
+
+          <div class="tab-body" id="pane-work" role="tabpanel">
+            <p class="helper-label">Chọn nhanh 1 việc mẫu (bấm là chạy ngay):</p>
+            <div class="quick-tasks" id="quickTaskList"></div>
+
+            <label for="customDirectiveInput" class="helper-label">Hoặc gõ ý tưởng video của bạn:</label>
+            <textarea id="customDirectiveInput" name="directive" rows="3" autocomplete="off" placeholder="Ví dụ: Dựng video dọc 30 giây giới thiệu quán cà phê sân thượng, nhạc sôi động, phụ đề động tiếng Việt…"></textarea>
+
+            <button type="button" class="btn-main btn-full" id="dispatchBtn">
+              ▶ Cho phòng này làm ngay (3 người song song)
+            </button>
+
+            <button type="button" class="result-notice" id="handoffTeaser" hidden>
+              <span>Phòng này đã có kết quả bàn giao mới!</span>
+              <strong>Xem kết quả →</strong>
+            </button>
+          </div>
+
+          <div class="tab-body" id="pane-rules" role="tabpanel" hidden>
+            <p class="helper-label">Dạy phòng này nguyên tắc dựng video của riêng bạn:</p>
+            <div class="teach-input-row">
+              <input type="text" id="newRuleInput" name="rule" autocomplete="off" aria-label="Quy tắc mới cho phòng dựng video này" placeholder="Ví dụ: Video luôn dọc 1080x1920, không dùng nhạc có lời…">
+              <button type="button" class="btn-main" id="teachRuleBtn">Dạy</button>
+            </div>
+            <p class="save-hint" id="saveNote">Quy tắc tự động lưu vĩnh viễn ngay trên trình duyệt của bạn.</p>
+
+            <ul class="rules-list" id="rulesList"></ul>
+
+            <div class="suggest-wrap">
+              <p class="helper-label">Gợi ý hay (bấm 1 lần để dạy luôn):</p>
+              <div class="suggest-list" id="suggestedRulesList"></div>
+            </div>
+          </div>
+
+          <div class="tab-body" id="pane-handoff" role="tabpanel" hidden>
+            <div class="result-box" id="handoffOutput">Phòng này chưa làm việc. Hãy chuyển sang tab "1. Giao việc" để chạy thử nhé!</div>
+
+            <div class="result-actions">
+              <button type="button" class="btn-main btn-full" id="passNextBtn">
+                <span id="passNextLabel">Chuyển kết quả sang phòng kế tiếp →</span>
+              </button>
+              <div class="result-sub-actions">
+                <button type="button" class="btn-soft" id="copyDeliverableBtn">Sao chép</button>
+                <button type="button" class="btn-soft" id="copyAntigravityBtn">Copy lệnh giao AI thật</button>
+              </div>
+            </div>
+            <p class="toast-msg" id="copyFeedback" aria-live="polite"></p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <dialog id="projectDialog" class="simple-dialog">
+    <form method="dialog" id="newProjectForm" class="dialog-box">
+      <h3>Tạo dự án video mới</h3>
+      <p>Dự án video mới sẽ được lưu trên trình duyệt của bạn để quản lý và tải kịch bản Markdown bất cứ lúc nào.</p>
+      <input type="text" id="newProjectNameInput" name="projectName" autocomplete="off" spellcheck="false" aria-label="Tên dự án video mới" placeholder="Ví dụ: quang-cao-cafe-30s hoặc review-app…" required>
+      <div class="dialog-actions">
+        <button type="button" class="btn-soft" id="cancelProjectBtn">Đóng</button>
+        <button type="submit" class="btn-main">Tạo dự án</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="studioToast" class="studio-toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+/* ==========================================================================
+   XƯỞNG DỰNG VIDEO 8 PHÒNG — BRIGHT STUDIO FLOORPLAN RENDERER (1280 x 760)
+   8 pastel video production rooms × 3 animated specialists (24 workers) +
+   Multi-track Timeline with live playhead, Audio Equalizer, Color Wheels &
+   Video Export Hub.
+   ========================================================================== */
+
+window.VideoWorld = (() => {
+  const W = 1280;
+  const H = 760;
+
+  const ZONES = {
+    director: {
+      id: 'director',
+      index: 1,
+      agentId: 'video-creative-director',
+      code: 'Phòng 1',
+      label: 'Đạo Diễn & Ý Tưởng',
+      short: 'Đạo Diễn',
+      role: 'Lên concept, hook 3 giây & tỷ lệ khung hình',
+      initials: 'ĐD',
+      color: '#D95D39',
+      tint: '#FFF3EE',
+      border: '#F3C5B3',
+      x: 52, y: 46, w: 336, h: 196,
+      workSpot: { x: 220, y: 184 },
+      stations: [
+        { x: 220, y: 184, name: 'Trưởng Đạo Diễn', specialty: 'Chốt ý tưởng & phong cách', hat: '#D95D39', shirt: '#3B66A8' },
+        { x: 132, y: 192, name: 'Phụ tá 1', specialty: 'Nghĩ Hook 3 giây đầu', hat: '#EB8360', shirt: '#5680C2' },
+        { x: 308, y: 192, name: 'Phụ tá 2', specialty: 'Canh nhịp & khung 9:16', hat: '#B34322', shirt: '#2E528C' },
+      ],
+      gate: { x: 220, y: 266 },
+      quickTasks: [
+        'Lên ý tưởng video dọc 30 giây (9:16) kèm Hook 3 giây đầu',
+        'Lên kế hoạch video quảng cáo sản phẩm 15 giây thu hút',
+        'Chia đầu việc dựng video cho cả 8 phòng chạy song song',
+      ],
+      suggestedRules: [
+        'Video ngắn luôn mặc định khung dọc 1080x1920 (9:16) cho TikTok/Reels/Shorts',
+        'Mở đầu bằng cảnh chuyển động mạnh hoặc câu hỏi tò mò trong 2 giây đầu',
+      ],
+    },
+    script: {
+      id: 'script',
+      index: 2,
+      agentId: 'video-script-storyboard',
+      code: 'Phòng 2',
+      label: 'Biên Kịch & Phân Cảnh',
+      short: 'Biên Kịch',
+      role: 'Viết kịch bản lời thoại & Shot List từng giây',
+      initials: 'BK',
+      color: '#8B5CF6',
+      tint: '#F5F3FF',
+      border: '#D5C8FF',
+      x: 472, y: 46, w: 336, h: 196,
+      workSpot: { x: 640, y: 184 },
+      stations: [
+        { x: 640, y: 184, name: 'Biên Kịch Chính', specialty: 'Viết lời thoại tự nhiên', hat: '#7C3AED', shirt: '#8B5CF6' },
+        { x: 550, y: 192, name: 'Phụ tá 1', specialty: 'Vẽ phân cảnh Shot List', hat: '#9E77FA', shirt: '#6D28D9' },
+        { x: 730, y: 192, name: 'Phụ tá 2', specialty: 'Canh thời lượng từng cảnh', hat: '#5B21B6', shirt: '#A78BFA' },
+      ],
+      gate: { x: 640, y: 266 },
+      quickTasks: [
+        'Viết kịch bản lời đọc tự nhiên + bảng phân cảnh từng giây',
+        'Rút gọn kịch bản xuống dưới 120 chữ để đọc nhanh gọn 30s',
+        'Viết lời kêu gọi cuối video tự nhiên không gượng ép',
+      ],
+      suggestedRules: [
+        'Mỗi cảnh trong Shot List chỉ kéo dài 2 đến 4 giây để giữ mắt người xem',
+        'Lời thoại viết theo văn nói đời thường, tránh chữ nghĩa sách vở',
+      ],
+    },
+    visual: {
+      id: 'visual',
+      index: 3,
+      agentId: 'video-visual-producer',
+      code: 'Phòng 3',
+      label: 'Quay Phim & Cú Máy Sáng Tạo',
+      canvasLabel: 'Quay Phim & Cú Máy',
+      short: 'Quay Phim',
+      role: 'Người quay (DOP) thiết kế cú máy sáng tạo, góc lạ & ánh sáng',
+      initials: 'QP',
+      color: '#2563EB',
+      tint: '#EFF6FF',
+      border: '#BFD9FC',
+      x: 892, y: 46, w: 336, h: 196,
+      workSpot: { x: 1060, y: 184 },
+      stations: [
+        { x: 1060, y: 184, name: 'Trưởng Quay (DOP)', specialty: 'Cú máy Whip Pan, Orbit, Dolly', hat: '#2563EB', shirt: '#3B82F6' },
+        { x: 970, y: 192, name: 'Quay Gimbal / FPV', specialty: 'Chuyển cảnh tự nhiên & POV', hat: '#60A5FA', shirt: '#1D4ED8' },
+        { x: 1150, y: 192, name: 'Ánh Sáng & B-Roll', specialty: 'Ống kính, ánh sáng & góc lạ', hat: '#1E40AF', shirt: '#60A5FA' },
+      ],
+      gate: { x: 1060, y: 266 },
+      quickTasks: [
+        'Thiết kế bộ cú máy sáng tạo (Whip Pan, Match Cut, Dolly Zoom, Orbit 360°)',
+        'Ghi rõ tiêu cự ống kính (24/50/85mm), góc máy thấp & sơ đồ ánh sáng từng cảnh',
+        'Lên chuỗi cú máy chuyển cảnh mượt ngay lúc quay (In-camera transitions)',
+      ],
+      suggestedRules: [
+        'Đổi cỡ cảnh (Toàn → Trung → Cận) mỗi 2-4 giây kèm chuyển động máy có chủ đích',
+        'Ưu tiên chuyển cảnh sáng tạo ngay lúc quay (Whip Pan, che ống kính, Match Cut)',
+      ],
+    },
+    audio: {
+      id: 'audio',
+      index: 4,
+      agentId: 'video-audio-sound-designer',
+      code: 'Phòng 4',
+      label: 'Giọng Đọc, Nhạc & SFX',
+      short: 'Âm Thanh',
+      role: 'Lồng tiếng, lọc tạp âm, nhạc nền & hiệu ứng âm thanh',
+      initials: 'AT',
+      color: '#C78A1B',
+      tint: '#FFF9EA',
+      border: '#F1DCAA',
+      x: 52, y: 288, w: 324, h: 196,
+      workSpot: { x: 214, y: 422 },
+      stations: [
+        { x: 214, y: 422, name: 'Kỹ Sư Âm Thanh', specialty: 'Voiceover & lọc ồn giọng', hat: '#C78A1B', shirt: '#DDA132' },
+        { x: 126, y: 430, name: 'Phụ tá 1', specialty: 'Chọn nhạc & ducking -18dB', hat: '#E0AC43', shirt: '#B57B14' },
+        { x: 302, y: 430, name: 'Phụ tá 2', specialty: 'Gắn SFX chuyển cảnh', hat: '#9E6A10', shirt: '#EAB652' },
+      ],
+      gate: { x: 396, y: 390 },
+      quickTasks: [
+        'Tạo giọng đọc tiếng Việt truyền cảm + lọc sạch tiếng ồn nền',
+        'Chọn nhạc nền đúng nhịp & tự hạ nhỏ nhạc khi có lời nói',
+        'Gắn tiếng whoosh, pop, riser tạo điểm nhấn chuyển cảnh',
+      ],
+      suggestedRules: [
+        'Luôn cân bằng âm lượng tổng đạt chuẩn -14 LUFS cho TikTok và YouTube',
+        'Không dùng hiệu ứng âm thanh quá dày gây ồn tai người xem',
+      ],
+    },
+    timeline: {
+      id: 'timeline',
+      index: 5,
+      agentId: 'video-timeline-editor',
+      code: 'Phòng 5',
+      label: 'Phòng Dựng Timeline Chính',
+      short: 'Dựng Phim',
+      role: 'Cắt nhịp, ghép đa track Video + B-Roll + Âm thanh',
+      initials: 'ED',
+      color: '#0D9488',
+      tint: '#ECFDF5',
+      border: '#99E6D8',
+      x: 452, y: 280, w: 376, h: 212,
+      workSpot: { x: 640, y: 414 },
+      stations: [
+        { x: 640, y: 414, name: 'Editor Chính', specialty: 'Ghép Timeline 4 track', hat: '#0D9488', shirt: '#14B8A6' },
+        { x: 540, y: 392, name: 'Phụ tá 1', specialty: 'Cắt khoảng lặng & J/L-Cut', hat: '#2DD4BF', shirt: '#0F766E' },
+        { x: 740, y: 392, name: 'Phụ tá 2', specialty: 'Cắt hình khớp nhịp beat', hat: '#115E59', shirt: '#2DD4BF' },
+      ],
+      gate: { x: 640, y: 266 },
+      quickTasks: [
+        'Cắt gọn khoảng lặng, dựng mạch video nhanh cuốn hút theo nhịp nhạc',
+        'Ghép xen kẽ B-Roll, chèn J-Cut / L-Cut chuyển đoạn tự nhiên',
+        'Đồng bộ đa góc máy và cân lại tốc độ (speed ramp) đoạn cao trào',
+      ],
+      suggestedRules: [
+        'Cắt dứt khoát mọi đoạn ậm ừ, khoảng lặng dài hơn 0.4 giây',
+        'Chèn B-Roll minh hoạ đúng lúc lời thoại nhắc tới chi tiết đó',
+      ],
+    },
+    caption: {
+      id: 'caption',
+      index: 6,
+      agentId: 'video-motion-caption-artist',
+      code: 'Phòng 6',
+      label: 'Phụ Đề Động & Đồ Hoạ',
+      short: 'Phụ Đề',
+      role: 'Chữ động tiếng Việt, hoa chữ & tiêu đề nổi bật',
+      initials: 'PĐ',
+      color: '#DB2777',
+      tint: '#FDF2F8',
+      border: '#F5C2DD',
+      x: 904, y: 288, w: 324, h: 196,
+      workSpot: { x: 1066, y: 422 },
+      stations: [
+        { x: 1066, y: 422, name: 'Chuyên Gia Phụ Đề', specialty: 'Tạo phụ đề động theo từng từ', hat: '#DB2777', shirt: '#EC4899' },
+        { x: 978, y: 430, name: 'Phụ tá 1', specialty: 'Thiết kế tiêu đề & Lower-third', hat: '#F472B6', shirt: '#BE185D' },
+        { x: 1154, y: 430, name: 'Phụ tá 2', specialty: 'Căn vùng an toàn TikTok/Reels', hat: '#9D174D', shirt: '#F472B6' },
+      ],
+      gate: { x: 882, y: 390 },
+      quickTasks: [
+        'Tạo phụ đề động tiếng Việt nổi bật từng từ theo giọng đọc',
+        'Thiết kế bảng tên, tiêu đề đầu video & thẻ CTA cuối video',
+        'Căn phụ đề gọn vào vùng an toàn, tránh bị nút TikTok/Reels che',
+      ],
+      suggestedRules: [
+        'Mỗi dòng phụ đề tối đa 4-6 chữ để người xem đọc lướt trong nửa giây',
+        'Dùng chữ viền rõ hoặc nền mờ nhẹ để nổi bật trên mọi khung hình sáng tối',
+      ],
+    },
+    color: {
+      id: 'color',
+      index: 7,
+      agentId: 'video-color-vfx-artist',
+      code: 'Phòng 7',
+      label: 'Chỉnh Màu & Kỹ Xảo VFX',
+      short: 'Màu & VFX',
+      role: 'Chỉnh màu điện ảnh, tách nền & chuyển cảnh mượt',
+      initials: 'VFX',
+      color: '#E11D48',
+      tint: '#FFF1F2',
+      border: '#FECDD3',
+      x: 52, y: 526, w: 336, h: 186,
+      workSpot: { x: 220, y: 650 },
+      stations: [
+        { x: 220, y: 650, name: 'Colorist Chính', specialty: 'Chỉnh màu LUT & khớp sáng', hat: '#E11D48', shirt: '#F43F5E' },
+        { x: 132, y: 658, name: 'Phụ tá 1', specialty: 'Tách nền & mask chủ thể', hat: '#FB7185', shirt: '#BE123C' },
+        { x: 308, y: 658, name: 'Phụ tá 2', specialty: 'Chuyển cảnh & hạt phim nhẹ', hat: '#9F1239', shirt: '#FB7185' },
+      ],
+      gate: { x: 220, y: 508 },
+      quickTasks: [
+        'Khớp ánh sáng và áp màu điện ảnh đồng nhất cho mọi cảnh quay',
+        'Tách nền sạch chủ thể để đặt chữ chạy phía sau người nói',
+        'Làm mượt chuyển cảnh giữa các phân đoạn chính',
+      ],
+      suggestedRules: [
+        'Luôn giữ tông da người tự nhiên, không đẩy bão hoà màu quá gắt',
+        'Không lạm dụng quá 2 kiểu chuyển cảnh trong cùng một video',
+      ],
+    },
+    qa: {
+      id: 'qa',
+      index: 8,
+      agentId: 'video-qa-export-specialist',
+      code: 'Phòng 8',
+      label: 'Kiểm Duyệt & Xuất File',
+      short: 'Kiểm & Xuất',
+      role: 'Soi lỗi tiếng-hình, chính tả & xuất MP4 chuẩn nét',
+      initials: 'MP4',
+      color: '#16A34A',
+      tint: '#F0FDF4',
+      border: '#BBF7D0',
+      x: 892, y: 526, w: 336, h: 186,
+      workSpot: { x: 1060, y: 650 },
+      stations: [
+        { x: 1060, y: 650, name: 'Trưởng Kiểm Duyệt', specialty: 'Duyệt tổng thể trước khi xuất', hat: '#16A34A', shirt: '#22C55E' },
+        { x: 970, y: 658, name: 'Phụ tá 1', specialty: 'Soi lệch tiếng & lỗi chính tả', hat: '#4ADE80', shirt: '#15803D' },
+        { x: 1150, y: 658, name: 'Phụ tá 2', specialty: 'Xuất MP4 chuẩn TikTok/YouTube', hat: '#166534', shirt: '#4ADE80' },
+      ],
+      gate: { x: 1060, y: 508 },
+      quickTasks: [
+        'Soi toàn bộ lệch tiếng-hình, khung đen và lỗi chính tả phụ đề',
+        'Kiểm tra vùng an toàn TikTok/Reels & độ to âm thanh -14 LUFS',
+        'Xuất bản hoàn chỉnh MP4 H.264 1080p 60fps sẵn sàng đăng tải',
+      ],
+      suggestedRules: [
+        'Xem thử ở tốc độ thật và tắt tiếng để chắc phụ đề vẫn truyền đủ ý',
+        'Xuất đúng H.264 AAC 320kbps để đăng lên mọi nền tảng không bị mờ vỡ',
+      ],
+    },
+  };
+
+  const BARN = {
+    id: 'barn',
+    label: 'Khu Xuất Video Thành Phẩm',
+    x: 472, y: 532, w: 336, h: 180,
+    gate: { x: 640, y: 510 },
+    dropSpot: { x: 640, y: 634 },
+  };
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  const floorCache = { light: null, dark: null };
+
+  function getFloorCache(isDark) {
+    const key = isDark ? 'dark' : 'light';
+    if (floorCache[key]) return floorCache[key];
+    const off = document.createElement('canvas');
+    off.width = W;
+    off.height = H;
+    const octx = off.getContext('2d');
+
+    octx.fillStyle = isDark ? '#141821' : '#EEF1F6';
+    octx.fillRect(0, 0, W, H);
+    octx.fillStyle = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(15,23,42,0.05)';
+    for (let gx = 24; gx < W; gx += 32) {
+      for (let gy = 24; gy < H; gy += 32) octx.fillRect(gx, gy, 2, 2);
+    }
+
+    octx.strokeStyle = isDark ? '#232938' : '#FFFFFF';
+    octx.lineWidth = 26;
+    octx.lineCap = 'round';
+    octx.lineJoin = 'round';
+    octx.beginPath();
+    octx.moveTo(220, 266); octx.lineTo(1060, 266);
+    octx.moveTo(220, 510); octx.lineTo(1060, 510);
+    octx.moveTo(400, 266); octx.lineTo(400, 510);
+    octx.moveTo(878, 266); octx.lineTo(878, 510);
+    octx.moveTo(220, 240); octx.lineTo(220, 266);
+    octx.moveTo(640, 240); octx.lineTo(640, 280);
+    octx.moveTo(1060, 240); octx.lineTo(1060, 266);
+    octx.moveTo(640, 492); octx.lineTo(640, 532);
+    octx.moveTo(220, 510); octx.lineTo(220, 526);
+    octx.moveTo(1060, 510); octx.lineTo(1060, 526);
+    octx.stroke();
+
+    floorCache[key] = off;
+    return off;
+  }
+
+  function drawStudioFloor(ctx, t, isDark, reducedMotion) {
+    ctx.drawImage(getFloorCache(isDark), 0, 0);
+
+    ctx.save();
+    ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.22)' : 'rgba(100,116,139,0.25)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 12]);
+    ctx.lineDashOffset = reducedMotion ? 0 : -t * 18;
+    ctx.beginPath();
+    ctx.moveTo(220, 266); ctx.lineTo(1060, 266);
+    ctx.moveTo(220, 510); ctx.lineTo(1060, 510);
+    ctx.moveTo(400, 266); ctx.lineTo(400, 510);
+    ctx.moveTo(878, 266); ctx.lineTo(878, 510);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPlant(ctx, x, y) {
+    ctx.fillStyle = '#C97B53';
+    roundRect(ctx, x - 7, y, 14, 12, 3); ctx.fill();
+    ctx.fillStyle = '#48A361';
+    ctx.beginPath(); ctx.arc(x, y - 5, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#6AC280';
+    ctx.beginPath(); ctx.arc(x - 5, y - 2, 5.5, 0, Math.PI * 2); ctx.arc(x + 5, y - 3, 5.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function drawVideoProps(ctx, z, t, isWorking, stage, isDark) {
+    const deskBg = isDark ? '#272E3F' : '#FFFFFF';
+    const deskStroke = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.1)';
+    const bx = z.x + 20, by = z.y + 50, bw = z.w - 40, bh = 74;
+
+    ctx.fillStyle = deskBg;
+    roundRect(ctx, bx, by, bw, bh, 10);
+    ctx.fill();
+    ctx.strokeStyle = deskStroke;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    if (z.id === 'director') {
+      // Clapperboard (Bảng đánh cảnh phim) + 9:16 badge
+      ctx.fillStyle = '#1E293B';
+      roundRect(ctx, bx + 18, by + 16, 74, 44, 6); ctx.fill();
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#FFFFFF' : '#1E293B';
+        ctx.fillRect(bx + 20 + i * 17, by + 17, 17, 11);
+      }
+      ctx.fillStyle = '#FED7AA';
+      roundRect(ctx, bx + 108, by + 16, 86, 44, 8); ctx.fill();
+      ctx.fillStyle = '#9A3412';
+      ctx.font = '800 11.5px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('HOOK 3s', bx + 123, by + 40);
+      ctx.fillStyle = '#DBEAFE';
+      roundRect(ctx, bx + 208, by + 16, 68, 44, 8); ctx.fill();
+      ctx.fillStyle = '#1E40AF';
+      ctx.fillText('9:16', bx + 228, by + 40);
+    } else if (z.id === 'script') {
+      // 4 Storyboard Shot Cards
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#EDE9FE' : '#F3E8FF';
+        roundRect(ctx, bx + 14 + i * 68, by + 14, 58, 46, 6); ctx.fill();
+        ctx.fillStyle = '#7C3AED';
+        ctx.font = '700 9.5px "Be Vietnam Pro", sans-serif';
+        ctx.fillText(`Cảnh ${i + 1}`, bx + 23 + i * 68, by + 28);
+        ctx.fillStyle = 'rgba(124,58,237,0.3)';
+        ctx.fillRect(bx + 22 + i * 68, by + 38, 40, 4);
+        ctx.fillRect(bx + 22 + i * 68, by + 46, 28, 4);
+      }
+    } else if (z.id === 'visual') {
+      // Animated Cinema Camera Moving Along a Curved Dolly / Orbit Rail!
+      ctx.strokeStyle = '#93C5FD';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(bx + 148, by + 62, 46, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+
+      const camAngle = Math.PI * 1.5 + Math.sin(t * (isWorking ? 3.5 : 1.2)) * 0.34;
+      const camX = bx + 148 + Math.cos(camAngle) * 46;
+      const camY = by + 62 + Math.sin(camAngle) * 46;
+      ctx.fillStyle = '#1E293B';
+      roundRect(ctx, camX - 18, camY - 12, 36, 22, 5); ctx.fill();
+      ctx.fillStyle = '#38BDF8';
+      ctx.beginPath(); ctx.arc(camX, camY - 1, 6, 0, Math.PI * 2); ctx.fill();
+
+      // REC indicator on camera set
+      if (Math.floor(t * 2) % 2 === 0 || isWorking) {
+        ctx.fillStyle = '#EF4444';
+        ctx.beginPath(); ctx.arc(bx + bw - 38, by + 16, 4, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = isDark ? '#F87171' : '#DC2626';
+      ctx.font = '800 9.5px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('REC', bx + bw - 30, by + 16.5);
+
+      // Creative Shot Badges
+      const tags = ['ORBIT', 'WHIP', 'DOLLY'];
+      tags.forEach((lbl, idx) => {
+        ctx.fillStyle = idx === Math.floor(t * 2) % 3 && isWorking ? '#2563EB' : '#DBEAFE';
+        roundRect(ctx, bx + 14 + idx * 96, by + 44, 78, 22, 6); ctx.fill();
+        ctx.fillStyle = idx === Math.floor(t * 2) % 3 && isWorking ? '#FFFFFF' : '#1E40AF';
+        ctx.font = '800 10px "Be Vietnam Pro", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(lbl, bx + 53 + idx * 96, by + 56);
+      });
+      ctx.textAlign = 'left';
+    } else if (z.id === 'audio') {
+      // Live Animated Audio Equalizer Bars!
+      for (let i = 0; i < 16; i++) {
+        const amp = isWorking ? (10 + Math.abs(Math.sin(t * 9 + i * 0.65)) * 34) : (8 + Math.abs(Math.sin(t * 2.5 + i * 0.5)) * 14);
+        ctx.fillStyle = i % 3 === 0 ? '#D97706' : '#F59E0B';
+        roundRect(ctx, bx + 16 + i * 16, by + 37 - amp / 2, 10, amp, 4);
+        ctx.fill();
+      }
+    } else if (z.id === 'timeline') {
+      // LIVE 4-TRACK VIDEO EDITING TIMELINE + MOVING RED PLAYHEAD!
+      const trackColors = ['#0D9488', '#3B82F6', '#F59E0B', '#EC4899'];
+      const trackLabels = ['V1', 'V2', 'VO', 'BG'];
+      const fillRatio = stage >= 4 ? 1 : stage === 3 ? 0.78 : stage === 2 ? 0.5 : 0.25;
+      for (let r = 0; r < 4; r++) {
+        const ty = by + 9 + r * 15;
+        ctx.fillStyle = isDark ? '#94A3B8' : '#64748B';
+        ctx.font = '700 9px "Be Vietnam Pro", sans-serif';
+        ctx.fillText(trackLabels[r], bx + 10, ty + 6);
+        const maxW = bw - 44;
+        const segments = 4;
+        for (let s = 0; s < segments; s++) {
+          if ((s + 1) / segments > fillRatio + 0.05) continue;
+          const sw = (maxW / segments) - 5;
+          ctx.fillStyle = stage >= 4 && r === 0 ? '#F59E0B' : trackColors[r];
+          roundRect(ctx, bx + 32 + s * (sw + 5), ty, sw, 10, 3);
+          ctx.fill();
+        }
+      }
+      // Red Moving Playhead
+      const playX = bx + 32 + ((t * (isWorking ? 75 : 22)) % (bw - 46));
+      ctx.fillStyle = '#EF4444';
+      ctx.fillRect(playX, by + 5, 2, bh - 10);
+      ctx.beginPath();
+      ctx.moveTo(playX - 5, by + 5); ctx.lineTo(playX + 7, by + 5); ctx.lineTo(playX + 1, by + 12); ctx.closePath();
+      ctx.fill();
+    } else if (z.id === 'caption') {
+      // Kinetic Subtitle Preview Box
+      ctx.fillStyle = '#1E293B';
+      roundRect(ctx, bx + 18, by + 12, bw - 36, 50, 8); ctx.fill();
+      const pulse = 1 + (isWorking ? Math.sin(t * 8) * 0.05 : 0);
+      ctx.save();
+      ctx.translate(bx + bw / 2, by + 37);
+      ctx.scale(pulse, pulse);
+      ctx.fillStyle = '#FACC15';
+      ctx.font = '800 15px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('CHỮ ĐỘNG TIẾNG VIỆT', 0, 1);
+      ctx.restore();
+      ctx.textAlign = 'left';
+    } else if (z.id === 'color') {
+      // 3 Color Grading Wheels (Lift / Gamma / Gain)
+      const wheels = [
+        { x: bx + 54, c: '#3B82F6', lbl: 'Tối' },
+        { x: bx + 148, c: '#10B981', lbl: 'Trung' },
+        { x: bx + 242, c: '#F43F5E', lbl: 'Sáng' },
+      ];
+      for (const wh of wheels) {
+        ctx.strokeStyle = wh.c;
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(wh.x, by + 35, 19, 0, Math.PI * 2); ctx.stroke();
+        const ox = Math.cos(t * (isWorking ? 3 : 0.8) + wh.x) * 5;
+        const oy = Math.sin(t * (isWorking ? 3 : 0.8) + wh.x) * 5;
+        ctx.fillStyle = wh.c;
+        ctx.beginPath(); ctx.arc(wh.x + ox, by + 35 + oy, 4, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (z.id === 'qa') {
+      const items = ['Khớp tiếng & hình', 'Phụ đề sạch lỗi chữ', 'Chuẩn -14 LUFS · MP4'];
+      items.forEach((lbl, idx) => {
+        ctx.fillStyle = '#16A34A';
+        ctx.font = '800 12px "Be Vietnam Pro", sans-serif';
+        ctx.fillText('✓', bx + 18, by + 22 + idx * 18);
+        ctx.fillStyle = isDark ? '#CBD5E1' : '#334155';
+        ctx.font = '600 11.5px "Be Vietnam Pro", sans-serif';
+        ctx.fillText(lbl, bx + 36, by + 22 + idx * 18);
+      });
+    }
+  }
+
+  function drawRoom(ctx, z, room, isSelected, isHovered, wpr, stage, t, isDark) {
+    const { x, y, w, h } = z;
+    const isWorking = room && (room.status === 'working' || room.status === 'delivering');
+    const isDone = room && room.status === 'done';
+
+    ctx.save();
+    ctx.fillStyle = isDark ? 'rgba(0,0,0,0.3)' : 'rgba(15, 23, 42, 0.06)';
+    roundRect(ctx, x + 2, y + 4, w, h, 16); ctx.fill();
+
+    ctx.fillStyle = isDark ? '#1B202C' : z.tint;
+    roundRect(ctx, x, y, w, h, 16); ctx.fill();
+
+    ctx.lineWidth = isSelected ? 3 : isWorking ? 2.5 : 1.5;
+    ctx.strokeStyle = isSelected ? z.color : isWorking ? '#16A34A' : isHovered ? z.color : (isDark ? 'rgba(255,255,255,0.12)' : z.border);
+    roundRect(ctx, x, y, w, h, 16); ctx.stroke();
+
+    ctx.fillStyle = isDark ? 'rgba(255,255,255,0.05)' : '#FFFFFF';
+    roundRect(ctx, x + 8, y + 8, w - 16, 32, 9); ctx.fill();
+    ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)';
+    ctx.lineWidth = 1; ctx.stroke();
+
+    ctx.fillStyle = z.color;
+    ctx.beginPath(); ctx.arc(x + 24, y + 24, 9.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 10.5px "Be Vietnam Pro", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(z.index), x + 24, y + 24.5);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = isDark ? '#F1F5F9' : '#111827';
+    ctx.font = '700 12.5px "Be Vietnam Pro", sans-serif';
+    ctx.fillText(z.canvasLabel || z.label, x + 40, y + 24.5);
+
+    const pillText = isWorking ? `${room.progress}%` : isDone ? 'Xong ✓' : `${wpr} người`;
+    ctx.fillStyle = isWorking ? '#DCFCE7' : isDone ? '#D1FAE5' : (isDark ? 'rgba(255,255,255,0.08)' : '#F3F4F6');
+    roundRect(ctx, x + w - 72, y + 13, 56, 22, 6); ctx.fill();
+    ctx.fillStyle = isWorking || isDone ? '#15803D' : (isDark ? '#CBD5E1' : '#4B5563');
+    ctx.font = '700 10.5px "Be Vietnam Pro", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(pillText, x + w - 44, y + 24.5);
+    ctx.textAlign = 'left';
+
+    drawVideoProps(ctx, z, t, isWorking, stage, isDark);
+    drawPlant(ctx, x + 26, y + h - 22);
+    ctx.restore();
+  }
+
+  function drawExportHub(ctx, b, progress, cratesCount, isDark) {
+    ctx.save();
+    ctx.fillStyle = isDark ? 'rgba(0,0,0,0.3)' : 'rgba(15, 23, 42, 0.06)';
+    roundRect(ctx, b.x + 2, b.y + 4, b.w, b.h, 16); ctx.fill();
+
+    ctx.fillStyle = isDark ? '#1B202C' : '#FFFFFF';
+    roundRect(ctx, b.x, b.y, b.w, b.h, 16); ctx.fill();
+    ctx.strokeStyle = progress >= 100 ? '#16A34A' : (isDark ? 'rgba(255,255,255,0.14)' : '#CBD5E1');
+    ctx.lineWidth = progress >= 100 ? 2.5 : 1.5; ctx.stroke();
+
+    ctx.fillStyle = isDark ? '#F1F5F9' : '#111827';
+    ctx.font = '700 13px "Be Vietnam Pro", sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`Khu Xuất Video Thành Phẩm · ${Math.round(progress)}%`, b.x + 18, b.y + 24);
+
+    ctx.fillStyle = isDark ? '#2A3142' : '#E5E7EB';
+    roundRect(ctx, b.x + 18, b.y + 44, b.w - 36, 10, 5); ctx.fill();
+    ctx.fillStyle = progress >= 100 ? '#16A34A' : '#E11D48';
+    roundRect(ctx, b.x + 18, b.y + 44, (b.w - 36) * (Math.min(100, progress) / 100), 10, 5); ctx.fill();
+
+    const names = ['Kịch Bản', 'Cảnh Quay', 'Âm Thanh', 'Timeline', 'Màu & Chữ', 'Xuất MP4'];
+    for (let i = 0; i < 6; i++) {
+      const sx = b.x + 18 + (i % 3) * 102;
+      const sy = b.y + 68 + Math.floor(i / 3) * 46;
+      const done = i < cratesCount;
+      ctx.fillStyle = done ? '#DCFCE7' : (isDark ? '#252B3B' : '#F8FAFC');
+      roundRect(ctx, sx, sy, 94, 36, 8); ctx.fill();
+      ctx.strokeStyle = done ? '#22C55E' : (isDark ? 'rgba(255,255,255,0.08)' : '#E2E8F0');
+      ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = done ? '#15803D' : (isDark ? '#94A3B8' : '#64748B');
+      ctx.font = '700 11px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(done ? `${names[i]} ✓` : names[i], sx + 47, sy + 18);
+    }
+    ctx.textAlign = 'left';
+    ctx.restore();
+  }
+
+  function drawCuteWorker(ctx, w, zone, isSelectedRoom, t, reducedMotion) {
+    const { x, y, status, moving, carrying, progress, isLead, hatColor, shirtColor, phaseOffset } = w;
+    const scale = isLead ? 1.0 : 0.85;
+    const bob = reducedMotion ? 0 : moving ? Math.abs(Math.sin(t * 14 + phaseOffset)) * 4 : status === 'working' ? Math.abs(Math.sin(t * 9 + phaseOffset)) * 2.5 : Math.sin(t * 2.2 + phaseOffset) * 0.7;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    if (isLead && isSelectedRoom) {
+      ctx.strokeStyle = zone.color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(0, 14, 18, 7, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
+    ctx.beginPath(); ctx.ellipse(0, 14, 13, 5, 0, 0, Math.PI * 2); ctx.fill();
+
+    const leg = moving ? Math.sin(t * 14 + phaseOffset) * 3.5 : 0;
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(-5.5, 5 + leg * 0.4, 4, 8);
+    ctx.fillRect(1.5, 5 - leg * 0.4, 4, 8);
+
+    ctx.translate(0, -bob);
+    ctx.fillStyle = shirtColor;
+    roundRect(ctx, -9.5, -10, 19, 17, 6); ctx.fill();
+    ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 1.6; ctx.stroke();
+
+    ctx.fillStyle = '#FDE1C4';
+    ctx.beginPath(); ctx.arc(0, -17.5, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#1E293B';
+    ctx.beginPath(); ctx.arc(-3.2, -17.5, 1.4, 0, Math.PI * 2); ctx.arc(3.2, -17.5, 1.4, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = hatColor;
+    ctx.beginPath(); ctx.arc(0, -20.5, 9.5, Math.PI, 0); ctx.fill(); ctx.stroke();
+
+    if (carrying) {
+      ctx.fillStyle = '#F59E0B';
+      roundRect(ctx, -10, -4, 20, 13, 3); ctx.fill();
+      ctx.strokeStyle = '#78350F'; ctx.lineWidth = 1.4; ctx.stroke();
+    }
+
+    if (status === 'working' && progress > 0 && progress < 100) {
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+      roundRect(ctx, -16, -37, 32, 5, 2.5); ctx.fill();
+      ctx.fillStyle = '#22C55E';
+      roundRect(ctx, -15, -36, 30 * (progress / 100), 3, 1.5); ctx.fill();
+    }
+
+    if (isLead) {
+      ctx.fillStyle = '#1E293B';
+      roundRect(ctx, -34, 16, 68, 16, 8); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 9.5px "Be Vietnam Pro", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(zone.short, 0, 24);
+      ctx.textAlign = 'left';
+    }
+    ctx.restore();
+  }
+
+  function drawSpeechBubble(ctx, x, y, bubble) {
+    const txt = bubble.length > 26 ? bubble.slice(0, 25) + '…' : bubble;
+    ctx.save();
+    ctx.font = '700 11px "Be Vietnam Pro", sans-serif';
+    const tw = Math.min(200, ctx.measureText(txt).width + 18);
+    const bx = Math.max(12, Math.min(W - tw - 12, x - tw / 2));
+    const by = Math.max(10, y - 62);
+    ctx.fillStyle = '#FFFFFF';
+    roundRect(ctx, bx, by, tw, 24, 8); ctx.fill();
+    ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = '#111827';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(txt, bx + tw / 2, by + 12);
+    ctx.restore();
+  }
+
+  function render(ctx, worldState, t) {
+    const isDark = worldState.theme === 'dark';
+    const wpr = worldState.workersPerRoom || 3;
+    const reduced = Boolean(worldState.reducedMotion);
+    const animT = reduced ? 0 : t;
+    ctx.clearRect(0, 0, W, H);
+    drawStudioFloor(ctx, animT, isDark, reduced);
+
+    for (const z of Object.values(ZONES)) {
+      drawRoom(ctx, z, worldState.rooms[z.agentId], worldState.selectedAgentId === z.agentId, worldState.hoveredZoneId === z.id, wpr, worldState.timelineStage, animT, isDark);
+    }
+
+    if (worldState.bugs && worldState.bugs.length) {
+      for (const b of worldState.bugs) {
+        if (b.squashed) continue;
+        ctx.fillStyle = '#EF4444';
+        ctx.beginPath(); ctx.arc(b.x + Math.sin(animT * 9 + b.seed) * 3, b.y + Math.cos(animT * 8 + b.seed) * 2, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+    }
+
+    drawExportHub(ctx, BARN, worldState.overallProgress, worldState.deliveredCrates, isDark);
+
+    const visible = [];
+    for (const room of Object.values(worldState.rooms)) {
+      for (let i = 0; i < Math.min(wpr, room.workers.length); i++) visible.push(room.workers[i]);
+    }
+    visible.sort((a, b) => a.y - b.y);
+    for (const w of visible) drawCuteWorker(ctx, w, ZONES[w.homeZoneId], worldState.selectedAgentId === w.agentId, animT, reduced);
+    for (const w of visible) if (w.isLead && w.bubble) drawSpeechBubble(ctx, w.x, w.y, w.bubble);
+
+    for (const p of worldState.particles) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      if (p.text) {
+        ctx.font = '800 12px "Be Vietnam Pro", sans-serif';
+        ctx.fillStyle = p.color || '#15803D';
+        ctx.fillText(p.text, p.x, p.y);
+      } else {
+        ctx.fillStyle = p.color || '#E11D48';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r || 3, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  function hitTest(px, py, rooms, wpr) {
+    for (const room of Object.values(rooms)) {
+      for (let i = 0; i < Math.min(wpr, room.workers.length); i++) {
+        const w = room.workers[i];
+        if ((px - w.x) ** 2 + (py - (w.y - 8)) ** 2 <= 24 * 24) return { type: 'worker', agentId: w.agentId, zoneId: w.homeZoneId };
+      }
+    }
+    for (const z of Object.values(ZONES)) {
+      if (px >= z.x && px <= z.x + z.w && py >= z.y && py <= z.y + z.h) return { type: 'zone', agentId: z.agentId, zoneId: z.id };
+    }
+    return null;
+  }
+
+  return { W, H, ZONES, BARN, render, hitTest };
+})();
+
+</script>
+<script>
+/* ==========================================================================
+   XƯỞNG DỰNG VIDEO 8 PHÒNG — PARALLEL 24-WORKER VIDEO PRODUCTION ENGINE
+   ========================================================================== */
+
+(() => {
+  if (!window.VideoWorld || !window.VideoWorld.ZONES) return;
+  const { W, H, ZONES, BARN, render, hitTest } = window.VideoWorld;
+  const canvas = document.getElementById('videoCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function setupCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  setupCanvas();
+
+  const htmlEl = document.documentElement;
+  const themeColorMeta = document.getElementById('themeColorMeta');
+  const studioToast = document.getElementById('studioToast');
+  const hudPhaseText = document.getElementById('hudPhaseText');
+  const projectSelect = document.getElementById('projectSelect');
+  const newProjectBtn = document.getElementById('newProjectBtn');
+  const runToggleBtn = document.getElementById('runToggleBtn');
+  const exportDiskBtn = document.getElementById('exportDiskBtn');
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+
+  const hudProgressPct = document.getElementById('hudProgressPct');
+  const hudProgressFill = document.getElementById('hudProgressFill');
+  const modeToggleBtn = document.getElementById('modeToggleBtn');
+  const liveDot = document.getElementById('liveDot');
+  const modeLabel = document.getElementById('modeLabel');
+  const resetBtn = document.getElementById('resetBtn');
+  const roomPills = document.getElementById('roomPills');
+  const activityFeed = document.getElementById('activityFeed');
+
+  const inspectorAvatar = document.getElementById('inspectorAvatar');
+  const inspectorZone = document.getElementById('inspectorZone');
+  const inspectorName = document.getElementById('inspectorName');
+  const inspectorRole = document.getElementById('inspectorRole');
+  const inspectorStatus = document.getElementById('inspectorStatus');
+  const squadStrip = document.getElementById('squadStrip');
+
+  const tabRuleCount = document.getElementById('tabRuleCount');
+  const tabHandoffDot = document.getElementById('tabHandoffDot');
+  const quickTaskList = document.getElementById('quickTaskList');
+  const customDirectiveInput = document.getElementById('customDirectiveInput');
+  const dispatchBtn = document.getElementById('dispatchBtn');
+  const handoffTeaser = document.getElementById('handoffTeaser');
+
+  const newRuleInput = document.getElementById('newRuleInput');
+  const teachRuleBtn = document.getElementById('teachRuleBtn');
+  const saveNote = document.getElementById('saveNote');
+  const rulesList = document.getElementById('rulesList');
+  const suggestedRulesList = document.getElementById('suggestedRulesList');
+
+  const handoffOutput = document.getElementById('handoffOutput');
+  const passNextBtn = document.getElementById('passNextBtn');
+  const passNextLabel = document.getElementById('passNextLabel');
+  const copyDeliverableBtn = document.getElementById('copyDeliverableBtn');
+  const copyAntigravityBtn = document.getElementById('copyAntigravityBtn');
+  const copyFeedback = document.getElementById('copyFeedback');
+
+  const projectDialog = document.getElementById('projectDialog');
+  const newProjectForm = document.getElementById('newProjectForm');
+  const newProjectNameInput = document.getElementById('newProjectNameInput');
+  const cancelProjectBtn = document.getElementById('cancelProjectBtn');
+
+  const ZONE_LIST = Object.values(ZONES).sort((a, b) => a.index - b.index);
+  const ZONE_BY_AGENT = {};
+  for (const z of ZONE_LIST) ZONE_BY_AGENT[z.agentId] = z;
+
+  const CHAIN_ORDER = [
+    'video-creative-director',
+    'video-script-storyboard',
+    'video-visual-producer',
+    'video-audio-sound-designer',
+    'video-timeline-editor',
+    'video-motion-caption-artist',
+    'video-color-vfx-artist',
+    'video-qa-export-specialist',
+  ];
+
+  const SQUAD_SPEED = { 1: 1.0, 2: 1.8, 3: 2.8 };
+  const STATUS_VI = { idle: 'Sẵn sàng', working: 'Đang làm', delivering: 'Đang bàn giao', done: 'Đã xong ✓' };
+
+  const STORAGE_KEYS = {
+    theme: 'video-studio-theme',
+    squad: 'video-studio-squad',
+    room: 'video-studio-room',
+    project: 'video-studio-project',
+  };
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const timeFormatter = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+  function safeStorageGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+  function safeStorageSet(k, v) { try { localStorage.setItem(k, String(v)); } catch {} }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const savedTheme = safeStorageGet(STORAGE_KEYS.theme);
+  const initialTheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (htmlEl.getAttribute('data-theme') || 'light');
+  const savedSquad = Number(safeStorageGet(STORAGE_KEYS.squad));
+  const initialSquad = [1, 2, 3].includes(savedSquad) ? savedSquad : 3;
+
+  let initialAgent = safeStorageGet(STORAGE_KEYS.room);
+  const roomParam = Number(urlParams.get('room'));
+  if (roomParam >= 1 && roomParam <= ZONE_LIST.length) initialAgent = ZONE_LIST[roomParam - 1].agentId;
+  if (!ZONE_BY_AGENT[initialAgent]) initialAgent = 'video-creative-director';
+
+  const initialProject = urlParams.get('project') || safeStorageGet(STORAGE_KEYS.project) || 'quang-cao-cafe-30s';
+
+  const memory = { agents: {} };
+  for (const id of CHAIN_ORDER) memory.agents[id] = { rules: [], done: 0, lastOutput: '', unread: false };
+
+  const worldState = {
+    project: initialProject,
+    projects: [initialProject],
+    phase: 'Bấm chọn 1 phòng để giao việc dựng video, hoặc bấm Chạy cả 8 phòng',
+    overallProgress: 0,
+    timelineStage: 1,
+    deliveredCrates: 0,
+    theme: initialTheme,
+    reducedMotion: reducedMotionQuery.matches,
+    workersPerRoom: initialSquad,
+    liveSync: false,
+    lastLiveTimestamp: '',
+    selectedAgentId: initialAgent,
+    hoveredZoneId: null,
+    logFilter: 'all',
+    rooms: {},
+    particles: [],
+    bugs: [],
+    logs: [],
+    busy: false,
+    abortToken: 0,
+  };
+
+  function syncUrlState() {
+    try {
+      const z = ZONE_BY_AGENT[worldState.selectedAgentId];
+      const u = new URL(window.location.href);
+      if (z) u.searchParams.set('room', String(z.index));
+      if (worldState.project) u.searchParams.set('project', worldState.project);
+      window.history.replaceState(null, '', u.pathname + u.search);
+    } catch {}
+  }
+
+  function applyThemeUI() {
+    htmlEl.setAttribute('data-theme', worldState.theme);
+    if (themeColorMeta) themeColorMeta.content = worldState.theme === 'dark' ? '#10121A' : '#F7F6FA';
+    themeToggleBtn.textContent = worldState.theme === 'light' ? 'Chế độ tối' : 'Chế độ sáng';
+  }
+
+  function applySquadButtonsUI() {
+    document.querySelectorAll('[data-squad-size]').forEach((x) => {
+      x.setAttribute('aria-pressed', String(Number(x.dataset.squadSize) === worldState.workersPerRoom));
+    });
+  }
+
+  for (const z of ZONE_LIST) {
+    const workers = z.stations.map((st, idx) => ({
+      id: `${z.agentId}-${idx}`,
+      agentId: z.agentId,
+      homeZoneId: z.id,
+      stationIndex: idx,
+      isLead: idx === 0,
+      name: st.name,
+      specialty: st.specialty,
+      hatColor: st.hat,
+      shirtColor: st.shirt,
+      homeX: st.x,
+      homeY: st.y,
+      x: st.x,
+      y: st.y,
+      waypoints: [],
+      moving: false,
+      status: 'idle',
+      bubble: '',
+      progress: 0,
+      carrying: null,
+      phaseOffset: z.index * 1.2 + idx * 2.0,
+      onArrive: null,
+    }));
+
+    worldState.rooms[z.agentId] = {
+      agentId: z.agentId,
+      zoneId: z.id,
+      status: 'idle',
+      progress: 0,
+      workers,
+    };
+  }
+
+  
+  // --- PUBLIC STATIC STANDALONE STORAGE & DOWNLOAD ADAPTER ---
+  const PUBLIC_SEED_AGENTS = {"video-creative-director": {"rules": ["3 giây đầu phải có hook hình ảnh hoặc câu hỏi đánh thẳng vào sự tò mò của người xem"], "done": 0, "lastOutput": ""}, "video-script-storyboard": {"rules": ["Chia rõ từng cảnh theo giây (0-3s, 3-8s...) và viết lời thoại tự nhiên như người thật nói"], "done": 0, "lastOutput": ""}, "video-visual-producer": {"rules": ["Mỗi cảnh quay phải ghi rõ cỡ cảnh, tiêu cự ống kính và kiểu chuyển động máy sáng tạo (Whip Pan, Orbit, Match Cut, Dolly...)"], "done": 0, "lastOutput": ""}, "video-audio-sound-designer": {"rules": ["Giọng đọc luôn rõ nổi bật hơn nhạc nền (giảm nhạc xuống dưới lời thoại) và đạt chuẩn -14 LUFS"], "done": 0, "lastOutput": ""}, "video-timeline-editor": {"rules": ["Cắt gọn khoảng lặng thừa, dùng J-cut/L-cut mượt và đổi góc hình mỗi 2-4 giây cho video ngắn"], "done": 0, "lastOutput": ""}, "video-motion-caption-artist": {"rules": ["Phụ đề tiếng Việt phải đúng chính tả, chữ to rõ và đặt gọn trong vùng an toàn không bị nút bấm che"], "done": 0, "lastOutput": ""}, "video-color-vfx-artist": {"rules": ["Giữ màu da tự nhiên, khớp sáng giữa các cảnh và chỉ dùng chuyển cảnh mượt có chủ ý"], "done": 0, "lastOutput": ""}, "video-qa-export-specialist": {"rules": ["Soi kỹ lệch tiếng-hình, lỗi chính tả phụ đề và xuất đúng định dạng MP4 H.264 1080p/4K"], "done": 0, "lastOutput": ""}};
+  const PUBLIC_MEM_KEY = 'video-studio-public-memory-v1';
+  const PUBLIC_PROJ_KEY = 'video-studio-public-projects-v1';
+
+  function sanitizeProjectSlug(raw) {
+    return String(raw || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9-_]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 60);
+  }
+
+  function savePublicMemory() {
+    try {
+      const payload = { agents: {} };
+      for (const id of CHAIN_ORDER) {
+        payload.agents[id] = {
+          rules: memory.agents[id].rules || [],
+          done: memory.agents[id].done || 0,
+          lastOutput: memory.agents[id].lastOutput || '',
+        };
+      }
+      localStorage.setItem(PUBLIC_MEM_KEY, JSON.stringify(payload));
+    } catch {}
+  }
+
+  function savePublicProjects() {
+    try { localStorage.setItem(PUBLIC_PROJ_KEY, JSON.stringify(worldState.projects)); } catch {}
+  }
+
+  function triggerMarkdownDownload(filename, content) {
+    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  async function loadInitialData() {
+    let loaded = null;
+    try { loaded = JSON.parse(localStorage.getItem(PUBLIC_MEM_KEY) || 'null'); } catch {}
+    const srcAgents = (loaded && loaded.agents) ? loaded.agents : PUBLIC_SEED_AGENTS;
+    for (const id of CHAIN_ORDER) {
+      const src = srcAgents[id] || PUBLIC_SEED_AGENTS[id] || { rules: [], done: 0, lastOutput: '' };
+      memory.agents[id] = {
+        rules: Array.isArray(src.rules) ? [...src.rules] : [],
+        done: Number(src.done || 0),
+        lastOutput: String(src.lastOutput || ''),
+        unread: false,
+      };
+    }
+    let savedProjs = null;
+    try { savedProjs = JSON.parse(localStorage.getItem(PUBLIC_PROJ_KEY) || 'null'); } catch {}
+    const list = Array.isArray(savedProjs) && savedProjs.length ? savedProjs : ['quang-cao-cafe-30s'];
+    if (!list.includes(worldState.project)) worldState.project = list[0];
+    worldState.projects = list;
+    renderProjectSelect();
+    renderRoomPills();
+    renderInspector();
+  }
+
+  function renderProjectSelect() {
+    projectSelect.innerHTML = worldState.projects
+      .map((p) => {
+        const safe = escapeHtml(p);
+        return `<option value="${safe}" ${p === worldState.project ? 'selected' : ''}>${safe}</option>`;
+      })
+      .join('');
+  }
+
+  async function persistTeachRule(agentId, ruleText) {
+    memory.agents[agentId].rules.push(ruleText);
+    savePublicMemory();
+    saveNote.textContent = `Đã lưu quy tắc mới cho ${ZONE_BY_AGENT[agentId].short} trên trình duyệt!`;
+  }
+
+  async function persistDeleteRule(agentId, idx) {
+    memory.agents[agentId].rules.splice(idx, 1);
+    savePublicMemory();
+    saveNote.textContent = 'Đã xoá quy tắc khỏi bộ nhớ của phòng này.';
+  }
+
+  async function persistCompletion(agentId, outputText) {
+    memory.agents[agentId].done += 1;
+    memory.agents[agentId].lastOutput = outputText;
+    memory.agents[agentId].unread = activeTab !== 'handoff' || worldState.selectedAgentId !== agentId;
+    savePublicMemory();
+  }
+
+  async function exportAllToDisk() {
+    const sections = CHAIN_ORDER.map((id) => {
+      const z = ZONE_BY_AGENT[id];
+      const out = memory.agents[id].lastOutput || '_Chưa có kết quả._';
+      return `## ${z.code}: ${z.label}\n\n${out}\n`;
+    }).join('\n---\n\n');
+    const md = `# KẾT QUẢ BÀN GIAO — ${worldState.project}\n\n${sections}`;
+    const fname = `VIDEO-PLAN-${worldState.project}.md`;
+    triggerMarkdownDownload(fname, md);
+    addLog('studio', `Đã tải xuống file ${fname}`);
+    flashFeedback(`Đã tải xuống file ${fname}!`, 'success');
+    hudPhaseText.textContent = `Đã tải xuống file ${fname}`;
+  }
+
+  function generateDeliverable(agentId, taskText, prevHandoff) {
+    const zone = ZONE_BY_AGENT[agentId];
+    const count = worldState.workersPerRoom;
+    const rules = memory.agents[agentId].rules;
+    const rulesText = rules.length ? rules.map((r, i) => `  ${i + 1}. ${r}`).join('\n') : '  (Áp dụng tiêu chuẩn xưởng dựng video)';
+
+    const summary = {
+      'video-creative-director': 'Đã chốt định dạng dọc 9:16 (30 giây), Hook 3 giây đầu cận cảnh chuyển động mạnh + câu hỏi giữ chân người xem.',
+      'video-script-storyboard': 'Đã viết kịch bản 110 chữ tiếng Việt tự nhiên + bảng Shot List 8 cảnh (mỗi cảnh 2.5–4 giây rõ góc máy).',
+      'video-visual-producer': 'Đã thiết kế trọn bộ cú máy sáng tạo: Mở đầu bằng cú Push-in/Orbit 360° (24mm), chuyển cảnh Whip Pan + Match Cut tay cầm (50mm) và cận Macro sản phẩm (85mm) với ánh sáng Key ấm + Rim viền nổi khối.',
+      'video-audio-sound-designer': 'Đã chuẩn bị giọng đọc rõ ấm (Voice Isolation), nhạc nền hạ -18dB dưới lời thoại, 5 SFX whoosh/pop chuẩn -14 LUFS.',
+      'video-timeline-editor': 'Đã cắt sạch khoảng lặng thừa, ghép Timeline 4 track (V1, B-Roll, Voice, Music) với J-Cut mượt theo nhịp beat.',
+      'video-motion-caption-artist': 'Đã lên phụ đề động tiếng Việt từng từ (4-5 chữ/dòng), tiêu đề đầu video và căn chuẩn vùng an toàn TikTok/Reels.',
+      'video-color-vfx-artist': 'Đã khớp sáng giữa toàn bộ 8 cảnh, áp màu điện ảnh giữ da tự nhiên và làm mượt 2 chuyển cảnh chính.',
+      'video-qa-export-specialist': 'Đã kiểm tra lệch tiếng-hình, lỗi chính tả phụ đề và vùng an toàn — ĐẠT CHUẨN XUẤT MP4 H.264 1080p 60fps ✓.',
+    };
+
+    return (
+      `BÀN GIAO TỪ ${zone.code.toUpperCase()}: ${zone.label.toUpperCase()}\n` +
+      `Video: ${worldState.project} · Tổ ${count} người làm song song\n\n` +
+      `• Việc đã làm: ${taskText}\n` +
+      `• Kết quả chính: ${summary[agentId] || 'Hoàn tất công việc.'}\n` +
+      `• Quy tắc bạn đã dạy (đã tuân thủ):\n${rulesText}` +
+      (prevHandoff ? '\n\n• Đã kế thừa dữ liệu từ phòng trước.' : '')
+    );
+  }
+
+  // Pathfinding
+  const TIMELINE_DROP_SLOTS = {
+    'video-audio-sound-designer': { gate: { x: 400, y: 390 }, spot: { x: 486, y: 406 } },
+    'video-color-vfx-artist':     { gate: { x: 400, y: 468 }, spot: { x: 492, y: 464 } },
+    'video-motion-caption-artist':{ gate: { x: 878, y: 390 }, spot: { x: 794, y: 406 } },
+    'video-visual-producer':      { gate: { x: 878, y: 332 }, spot: { x: 786, y: 344 } },
+    'video-script-storyboard':    { gate: { x: 640, y: 266 }, spot: { x: 580, y: 332 } },
+    'video-creative-director':    { gate: { x: 400, y: 320 }, spot: { x: 500, y: 334 } },
+    'video-qa-export-specialist': { gate: { x: 878, y: 466 }, spot: { x: 750, y: 454 } },
+  };
+
+  function getZoneSpot(zoneId, agentId, customPoint) {
+    if (customPoint) return { gate: ZONES[zoneId]?.gate || BARN.gate, spot: customPoint };
+    if (zoneId === 'barn') return { gate: BARN.gate, spot: BARN.dropSpot };
+    if (zoneId === 'timeline' && agentId && TIMELINE_DROP_SLOTS[agentId]) return TIMELINE_DROP_SLOTS[agentId];
+    const z = ZONES[zoneId];
+    return z ? { gate: z.gate, spot: z.workSpot } : { gate: { x: 640, y: 266 }, spot: { x: 640, y: 414 } };
+  }
+
+  function findZoneContaining(x, y) {
+    if (x >= BARN.x && x <= BARN.x + BARN.w && y >= BARN.y && y <= BARN.y + BARN.h) return 'barn';
+    for (const z of ZONE_LIST) {
+      if (x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h) return z.id;
+    }
+    return null;
+  }
+
+  function buildWaypoints(fromX, fromY, fromZoneId, toZoneId, agentId, customSpot) {
+    const src = getZoneSpot(fromZoneId);
+    const dst = getZoneSpot(toZoneId, agentId, customSpot);
+    if (fromZoneId === toZoneId) return [dst.spot];
+    const pts = [{ x: src.gate.x, y: src.gate.y }];
+    const dstLaneY = dst.gate.y >= 490 ? 510 : 266;
+    const srcLaneY = src.gate.y >= 490 ? 510 : 266;
+    if (srcLaneY !== dstLaneY) {
+      const midX = fromX < 640 ? 400 : 878;
+      pts.push({ x: midX, y: srcLaneY }, { x: midX, y: dstLaneY });
+    }
+    pts.push({ x: dst.gate.x, y: dstLaneY }, { x: dst.gate.x, y: dst.gate.y }, { x: dst.spot.x, y: dst.spot.y });
+    return pts;
+  }
+
+  function walkWorkerTo(worker, targetZoneId, customSpot = null) {
+    return new Promise((resolve) => {
+      const curZone = findZoneContaining(worker.x, worker.y) || worker.homeZoneId;
+      worker.waypoints = buildWaypoints(worker.x, worker.y, curZone, targetZoneId, worker.agentId, customSpot);
+      worker.onArrive = resolve;
+    });
+  }
+
+  function waitMs(ms, token) {
+    return new Promise((resolve) => setTimeout(() => resolve(token === worldState.abortToken), Math.max(40, ms)));
+  }
+
+  function spawnBurst(x, y, text, color = '#16A34A') {
+    if (text) worldState.particles.push({ x: x - 20, y: y - 28, vx: 0, vy: -22, life: 1.2, text, color });
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI * 2 * i) / 6;
+      worldState.particles.push({ x, y: y - 8, vx: Math.cos(a) * 24, vy: Math.sin(a) * 24 - 10, life: 0.75, r: 2.8, color });
+    }
+  }
+
+  function addLog(agentId, message) {
+    const time = timeFormatter.format(new Date());
+    const zone = ZONE_BY_AGENT[agentId];
+    const who = zone ? zone.short : 'Xưởng Video';
+    worldState.logs.unshift({ time, agentId, who, message });
+    worldState.logs = worldState.logs.slice(0, 40);
+    renderLogs();
+  }
+
+  function renderLogs() {
+    const list = worldState.logFilter === 'selected'
+      ? worldState.logs.filter((l) => l.agentId === worldState.selectedAgentId || l.agentId === 'studio')
+      : worldState.logs;
+    activityFeed.innerHTML = list
+      .map((l) => `<li><span class="log-time">${escapeHtml(l.time)}</span><span class="log-who">${escapeHtml(l.who)}:</span>${escapeHtml(l.message)}</li>`)
+      .join('');
+  }
+
+  let activeTab = 'work';
+  function switchTab(name) {
+    activeTab = name;
+    document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+    ['work', 'rules', 'handoff'].forEach((id) => { document.getElementById(`pane-${id}`).hidden = id !== name; });
+    if (name === 'handoff') {
+      memory.agents[worldState.selectedAgentId].unread = false;
+      tabHandoffDot.hidden = true;
+    }
+  }
+  document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  function updateHud() {
+    hudPhaseText.textContent = worldState.phase;
+    hudProgressPct.textContent = `${Math.round(worldState.overallProgress)}%`;
+    hudProgressFill.style.width = `${Math.min(100, Math.max(0, worldState.overallProgress))}%`;
+    if (worldState.busy) {
+      runToggleBtn.textContent = '⏹ Dừng lại';
+      runToggleBtn.classList.add('is-stop');
+      dispatchBtn.disabled = true;
+    } else {
+      runToggleBtn.textContent = '▶ Chạy cả 8 phòng';
+      runToggleBtn.classList.remove('is-stop');
+      dispatchBtn.disabled = false;
+      dispatchBtn.textContent = `▶ Cho phòng này làm ngay (${worldState.workersPerRoom} người song song)`;
+    }
+  }
+
+  function renderRoomPills() {
+    roomPills.innerHTML = ZONE_LIST.map((z) => {
+      const room = worldState.rooms[z.agentId];
+      return `
+        <button type="button" class="room-pill" role="tab" data-agent-id="${z.agentId}" aria-selected="${z.agentId === worldState.selectedAgentId}">
+          <span class="pill-num" style="background:${z.color}">${z.index}</span>
+          <span class="pill-name">${z.short}</span>
+          <span class="pill-status" data-status="${room.status}"></span>
+        </button>`;
+    }).join('');
+    roomPills.querySelectorAll('.room-pill').forEach((b) => b.addEventListener('click', () => selectRoom(b.dataset.agentId)));
+  }
+
+  function selectRoom(agentId) {
+    worldState.selectedAgentId = agentId;
+    safeStorageSet(STORAGE_KEYS.room, agentId);
+    syncUrlState();
+    renderRoomPills();
+    renderInspector();
+    if (worldState.logFilter === 'selected') renderLogs();
+    requestRenderNow();
+  }
+
+  function getNextAgentId(agentId) {
+    const i = CHAIN_ORDER.indexOf(agentId);
+    return i >= 0 && i < CHAIN_ORDER.length - 1 ? CHAIN_ORDER[i + 1] : null;
+  }
+
+  function renderInspector() {
+    const id = worldState.selectedAgentId;
+    const z = ZONE_BY_AGENT[id];
+    const room = worldState.rooms[id];
+    const mem = memory.agents[id];
+    if (!z || !room || !mem) return;
+
+    const level = 1 + Math.floor(mem.done / 3);
+    inspectorAvatar.textContent = z.initials;
+    inspectorAvatar.style.background = z.color;
+    inspectorZone.textContent = `${z.code} · ${z.label}`;
+    inspectorName.textContent = `${z.short} · Cấp ${level}`;
+    inspectorRole.textContent = `${z.role} · Đã xong ${mem.done} việc`;
+    inspectorStatus.dataset.status = room.status;
+    inspectorStatus.textContent = STATUS_VI[room.status] || 'Sẵn sàng';
+
+    squadStrip.innerHTML = room.workers
+      .map((w, idx) => {
+        const on = idx < worldState.workersPerRoom;
+        const active = on && (w.status === 'working' || w.status === 'delivering');
+        return `
+          <div class="member-card ${!on ? 'is-off' : ''} ${active ? 'is-active' : ''}">
+            <div class="member-name">
+              <span class="member-dot" style="background:${active ? '#16A34A' : w.hatColor}"></span>
+              <span>${w.name}</span>
+            </div>
+            <span class="member-job">${on ? w.specialty : 'Đang nghỉ'}</span>
+          </div>`;
+      })
+      .join('');
+
+    tabRuleCount.textContent = String(mem.rules.length);
+    tabHandoffDot.hidden = !mem.unread;
+
+    quickTaskList.innerHTML = z.quickTasks
+      .map((t, i) => `<button type="button" class="quick-btn" data-qrun="${i}"><span>${t}</span><span class="quick-play">Chạy ▶</span></button>`)
+      .join('');
+    quickTaskList.querySelectorAll('[data-qrun]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = z.quickTasks[Number(btn.dataset.qrun)];
+        customDirectiveInput.value = t;
+        runSingleRoom(id, t);
+      });
+    });
+
+    handoffTeaser.hidden = !mem.lastOutput;
+
+    rulesList.innerHTML = '';
+    if (!mem.rules.length) {
+      rulesList.innerHTML = '<li class="is-empty">Chưa dạy quy tắc nào. Gõ ở trên hoặc bấm gợi ý bên dưới nhé!</li>';
+    } else {
+      mem.rules.forEach((ruleText, idx) => {
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.textContent = ruleText;
+        const del = document.createElement('button');
+        del.type = 'button'; del.className = 'rule-del'; del.textContent = '✕';
+        del.setAttribute('aria-label', 'Xoá quy tắc');
+        del.addEventListener('click', async () => { await persistDeleteRule(id, idx); renderInspector(); });
+        li.append(span, del);
+        rulesList.append(li);
+      });
+    }
+
+    suggestedRulesList.innerHTML = '';
+    (z.suggestedRules || []).forEach((sr) => {
+      const has = mem.rules.includes(sr);
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'suggest-btn'; b.disabled = has;
+      b.textContent = has ? `✓ Đã dạy: ${sr}` : `+ ${sr}`;
+      b.addEventListener('click', () => teachRuleDirect(id, sr));
+      suggestedRulesList.append(b);
+    });
+
+    const nextId = getNextAgentId(id);
+    passNextLabel.textContent = nextId ? `Chuyển kết quả sang ${ZONE_BY_AGENT[nextId].short} →` : 'Đưa kết quả xuống ô giao việc';
+    handoffOutput.textContent = mem.lastOutput || 'Phòng này chưa làm việc. Hãy chuyển sang tab "1. Giao việc" để chạy thử nhé!';
+  }
+
+  async function executeRoomSquad(agentId, taskText, prevHandoff, token, options = {}) {
+    const room = worldState.rooms[agentId];
+    const zone = ZONE_BY_AGENT[agentId];
+    if (!room || !zone || token !== worldState.abortToken) return null;
+
+    const count = worldState.workersPerRoom;
+    const speedFactor = SQUAD_SPEED[count];
+    const active = room.workers.slice(0, count);
+    const lead = active[0];
+
+    room.status = 'working';
+    room.progress = 10;
+    active.forEach((w) => { w.status = 'working'; w.progress = 10; w.carrying = null; });
+    lead.bubble = count > 1 ? `${count} người đang dựng…` : 'Đang dựng…';
+    addLog(agentId, `Tổ ${count} người bắt đầu: ${taskText}`);
+    renderRoomPills();
+    if (worldState.selectedAgentId === agentId) renderInspector();
+
+    await Promise.all(active.map((w) => Math.hypot(w.x - w.homeX, w.y - w.homeY) > 12 ? walkWorkerTo(w, zone.id, { x: w.homeX, y: w.homeY }) : Promise.resolve()));
+    if (token !== worldState.abortToken) return null;
+
+    const actualMs = Math.round((options.baseMs || 3000) / speedFactor);
+    const ticks = 10;
+    for (let i = 1; i <= ticks; i++) {
+      const ok = await waitMs(actualMs / ticks, token);
+      if (!ok) return null;
+      const pct = Math.round((i / ticks) * 100);
+      room.progress = pct;
+      active.forEach((w, idx) => { w.progress = Math.min(100, pct + idx * 4); });
+    }
+
+    const deliverable = generateDeliverable(agentId, taskText, prevHandoff);
+    await persistCompletion(agentId, deliverable);
+    room.status = 'done';
+    room.progress = 100;
+    active.forEach((w) => { w.status = 'done'; w.progress = 100; });
+    lead.bubble = 'Xong ✓';
+    spawnBurst(lead.x, lead.y, 'XONG ✓', '#16A34A');
+    addLog(agentId, 'Đã xong và bàn giao kết quả!');
+    renderRoomPills();
+    if (worldState.selectedAgentId === agentId) renderInspector();
+
+    if (options.deliverToZone) {
+      const courier = active[count > 1 ? 1 : 0];
+      room.status = 'delivering';
+      courier.status = 'delivering';
+      courier.carrying = 'Clip';
+      lead.bubble = 'Bàn giao 📦';
+      if (worldState.selectedAgentId === agentId) renderInspector();
+
+      await walkWorkerTo(courier, options.deliverToZone);
+      if (token !== worldState.abortToken) return null;
+      if (options.deliverToZone === 'barn') worldState.deliveredCrates = Math.min(6, worldState.deliveredCrates + 1);
+      spawnBurst(courier.x, courier.y, 'ĐÃ GIAO ✓', '#E11D48');
+      courier.carrying = null; courier.status = 'done'; room.status = 'done'; lead.bubble = '';
+      if (worldState.selectedAgentId === agentId) renderInspector();
+      walkWorkerTo(courier, zone.id, { x: courier.homeX, y: courier.homeY });
+    } else {
+      setTimeout(() => { if (!worldState.busy && lead.bubble === 'Xong ✓') lead.bubble = ''; }, 1800);
+    }
+    return deliverable;
+  }
+
+  async function runSingleRoom(agentId, overrideTask) {
+    if (worldState.busy) return;
+    const z = ZONE_BY_AGENT[agentId];
+    const task = (overrideTask || customDirectiveInput.value || z.quickTasks[0]).trim();
+    worldState.selectedAgentId = agentId;
+    worldState.busy = true;
+    const token = ++worldState.abortToken;
+    worldState.phase = `${z.code}: ${z.short} (${worldState.workersPerRoom} người) đang thực hiện…`;
+    updateHud(); renderRoomPills(); renderInspector();
+
+    const deliverZone = z.id === 'timeline' || z.id === 'qa' ? 'barn' : 'timeline';
+    await executeRoomSquad(agentId, task, '', token, { baseMs: 3000, deliverToZone: deliverZone });
+
+    if (token === worldState.abortToken) {
+      worldState.busy = false;
+      worldState.phase = `${z.short} đã hoàn tất! Bấm "3. Kết quả" để xem bàn giao.`;
+      updateHud(); renderRoomPills(); renderInspector();
+    }
+  }
+
+  async function runParallelAllRooms() {
+    if (worldState.busy) return;
+    const rootTask = (customDirectiveInput.value || `Dựng video hoàn chỉnh cho ${worldState.project} (dọc 9:16, 30s, phụ đề động tiếng Việt, chuẩn -14 LUFS)`).trim();
+    worldState.busy = true;
+    const token = ++worldState.abortToken;
+    worldState.overallProgress = 5;
+    worldState.timelineStage = 1;
+    worldState.deliveredCrates = 0;
+    worldState.bugs = [];
+    updateHud();
+
+    const wpr = worldState.workersPerRoom;
+    addLog('studio', `Bắt đầu sản xuất video song song cả 8 phòng (${wpr * 8} người)!`);
+
+    worldState.phase = `Đợt 1/4: Đạo Diễn + Biên Kịch + Quay Phim (Cú máy sáng tạo) đang làm song song (${wpr * 3} người)`;
+    updateHud();
+    const w1 = await Promise.all([
+      executeRoomSquad('video-creative-director', rootTask, '', token, { baseMs: 2800, deliverToZone: 'script' }),
+      executeRoomSquad('video-script-storyboard', rootTask, '', token, { baseMs: 3000, deliverToZone: 'audio' }),
+      executeRoomSquad('video-visual-producer', rootTask, '', token, { baseMs: 3200, deliverToZone: 'timeline' }),
+    ]);
+    if (token !== worldState.abortToken) return;
+    worldState.overallProgress = 34; worldState.timelineStage = 2; worldState.deliveredCrates = 2; updateHud();
+
+    worldState.phase = `Đợt 2/4: Âm Thanh + Phụ Đề Động + Chỉnh Màu đang làm song song (${wpr * 3} người)`;
+    updateHud();
+    const w2 = await Promise.all([
+      executeRoomSquad('video-audio-sound-designer', rootTask, w1[0] || '', token, { baseMs: 3000, deliverToZone: 'timeline' }),
+      executeRoomSquad('video-motion-caption-artist', rootTask, w1[1] || '', token, { baseMs: 3200, deliverToZone: 'timeline' }),
+      executeRoomSquad('video-color-vfx-artist', rootTask, w1[2] || '', token, { baseMs: 3400, deliverToZone: 'timeline' }),
+    ]);
+    if (token !== worldState.abortToken) return;
+    worldState.overallProgress = 66; worldState.timelineStage = 3; worldState.deliveredCrates = 4; updateHud();
+
+    worldState.phase = `Đợt 3/4: Phòng Dựng Timeline Chính đang ghép 4 track (${wpr} người)`;
+    updateHud();
+    const tlOut = await executeRoomSquad('video-timeline-editor', rootTask, w2[0] || '', token, { baseMs: 3000, deliverToZone: 'barn' });
+    if (token !== worldState.abortToken) return;
+    worldState.overallProgress = 85; worldState.deliveredCrates = 5; updateHud();
+
+    worldState.phase = `Đợt 4/4: Phòng Kiểm Duyệt đang soi lỗi lệch tiếng & chữ trước khi xuất MP4`;
+    worldState.bugs = [
+      { x: 522, y: 362, seed: 1, squashed: false },
+      { x: 646, y: 396, seed: 2, squashed: false },
+      { x: 742, y: 358, seed: 3, squashed: false },
+    ];
+    updateHud();
+    const qaTeam = worldState.rooms['video-qa-export-specialist'].workers.slice(0, wpr);
+    qaTeam[0].bubble = 'Soi lỗi video!';
+    await Promise.all(
+      worldState.bugs.map(async (b, idx) => {
+        const h = qaTeam[idx % qaTeam.length];
+        h.status = 'working';
+        await walkWorkerTo(h, 'timeline', { x: b.x, y: b.y + 18 });
+        if (token !== worldState.abortToken) return;
+        await waitMs(220, token);
+        b.squashed = true;
+        spawnBurst(b.x, b.y, 'ĐÃ SỬA ✓', '#16A34A');
+      })
+    );
+    if (token !== worldState.abortToken) return;
+
+    worldState.timelineStage = 4;
+    await executeRoomSquad('video-qa-export-specialist', rootTask, tlOut || '', token, { baseMs: 2000, deliverToZone: 'barn' });
+    if (token !== worldState.abortToken) return;
+    qaTeam.forEach((w) => walkWorkerTo(w, 'qa', { x: w.homeX, y: w.homeY }));
+
+    worldState.busy = false;
+    worldState.overallProgress = 100;
+    worldState.deliveredCrates = 6;
+    worldState.phase = `Xuất bản 100%! Bấm "Lưu kịch bản" để lưu trọn bộ dự án ${worldState.project}`;
+    spawnBurst(BARN.dropSpot.x, BARN.dropSpot.y - 20, 'XUẤT MP4 100% ★', '#16A34A');
+    addLog('studio', `Toàn bộ 8 phòng đã dựng xong dự án video ${worldState.project}!`);
+    updateHud(); renderRoomPills(); renderInspector();
+  }
+
+  function stopExecution() {
+    worldState.abortToken++;
+    worldState.busy = false;
+    worldState.bugs = [];
+    worldState.phase = 'Đã dừng lại theo yêu cầu của bạn.';
+    for (const room of Object.values(worldState.rooms)) {
+      if (room.status === 'working' || room.status === 'delivering') room.status = 'idle';
+      for (const w of room.workers) {
+        w.carrying = null; w.bubble = '';
+        if (w.status === 'working' || w.status === 'delivering') w.status = 'idle';
+        walkWorkerTo(w, w.homeZoneId, { x: w.homeX, y: w.homeY });
+      }
+    }
+    addLog('studio', 'Đã dừng toàn bộ hoạt động dựng video.');
+    updateHud(); renderRoomPills(); renderInspector();
+  }
+
+  function resetAll() {
+    worldState.abortToken++;
+    worldState.busy = false;
+    worldState.overallProgress = 0;
+    worldState.timelineStage = 1;
+    worldState.deliveredCrates = 0;
+    worldState.bugs = [];
+    worldState.phase = 'Bấm chọn 1 phòng để giao việc dựng video, hoặc bấm Chạy cả 8 phòng';
+    for (const room of Object.values(worldState.rooms)) {
+      room.status = 'idle'; room.progress = 0;
+      for (const w of room.workers) {
+        w.x = w.homeX; w.y = w.homeY; w.waypoints = []; w.moving = false;
+        w.status = 'idle'; w.bubble = ''; w.progress = 0; w.carrying = null;
+      }
+    }
+    addLog('studio', 'Đã làm mới toàn bộ 8 phòng dựng video.');
+    updateHud(); renderRoomPills(); renderInspector();
+  }
+
+  async function teachRuleDirect(agentId, text) {
+    const clean = text.trim();
+    if (!clean) return;
+    const lead = worldState.rooms[agentId]?.workers[0];
+    await persistTeachRule(agentId, clean);
+    addLog(agentId, `Bạn vừa dạy quy tắc: "${clean}"`);
+    showToast(`Đã lưu quy tắc cho ${ZONE_BY_AGENT[agentId].short}`, 'success');
+    if (lead) {
+      lead.bubble = 'Đã nhớ!';
+      spawnBurst(lead.x, lead.y, 'ĐÃ NHỚ ✓', '#E11D48');
+      setTimeout(() => { if (!worldState.busy && lead.bubble === 'Đã nhớ!') lead.bubble = ''; }, 1800);
+    }
+    renderInspector();
+  }
+
+  let pollTimer = null;
+  async function pollLiveState() {}
+
+  let lastTs = performance.now();
+  let lastDrawTs = 0;
+  let clock = 0;
+  let rafId = null;
+
+  function hasDynamicMotion() {
+    if (worldState.busy || worldState.particles.length > 0 || worldState.bugs.length > 0 || worldState.hoveredZoneId) return true;
+    for (const room of Object.values(worldState.rooms)) {
+      if (room.status === 'working' || room.status === 'delivering') return true;
+      for (const w of room.workers) if (w.moving) return true;
+    }
+    return false;
+  }
+
+  function requestRenderNow() {
+    render(ctx, worldState, clock);
+    lastDrawTs = performance.now();
+  }
+
+  function tick(now) {
+    rafId = null;
+    if (document.hidden) return;
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    clock += dt;
+    const moveSpeed = 165 + worldState.workersPerRoom * 35;
+    for (const room of Object.values(worldState.rooms)) {
+      for (const w of room.workers) {
+        if (w.waypoints.length > 0) {
+          w.moving = true;
+          const t = w.waypoints[0];
+          const dx = t.x - w.x, dy = t.y - w.y;
+          const dist = Math.hypot(dx, dy);
+          const step = moveSpeed * dt;
+          if (dist <= step) {
+            w.x = t.x; w.y = t.y; w.waypoints.shift();
+            if (w.waypoints.length === 0) {
+              w.moving = false;
+              if (typeof w.onArrive === 'function') { const cb = w.onArrive; w.onArrive = null; cb(); }
+            }
+          } else { w.x += (dx / dist) * step; w.y += (dy / dist) * step; }
+        } else { w.moving = false; }
+      }
+    }
+    for (let i = worldState.particles.length - 1; i >= 0; i--) {
+      const p = worldState.particles[i];
+      p.x += (p.vx || 0) * dt; p.y += (p.vy || 0) * dt; p.life -= dt * 1.1;
+      if (p.life <= 0) worldState.particles.splice(i, 1);
+    }
+    const activeMotion = hasDynamicMotion();
+    const minFrameMs = worldState.reducedMotion ? (activeMotion ? 33 : 250) : (activeMotion ? 0 : 48);
+    if (now - lastDrawTs >= minFrameMs) {
+      render(ctx, worldState, clock);
+      lastDrawTs = now;
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !rafId) { lastTs = performance.now(); rafId = requestAnimationFrame(tick); }
+  });
+  reducedMotionQuery.addEventListener('change', (e) => {
+    worldState.reducedMotion = e.matches;
+    requestRenderNow();
+  });
+
+  function getCoords(e) {
+    const r = canvas.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+  }
+  canvas.addEventListener('pointermove', (e) => {
+    const h = hitTest(getCoords(e).x, getCoords(e).y, worldState.rooms, worldState.workersPerRoom);
+    worldState.hoveredZoneId = h ? h.zoneId : null;
+    canvas.style.cursor = h ? 'pointer' : 'default';
+  });
+  canvas.addEventListener('pointerleave', () => { worldState.hoveredZoneId = null; });
+  canvas.addEventListener('click', (e) => {
+    const h = hitTest(getCoords(e).x, getCoords(e).y, worldState.rooms, worldState.workersPerRoom);
+    if (h && h.agentId) selectRoom(h.agentId);
+  });
+  canvas.addEventListener('dblclick', (e) => {
+    const h = hitTest(getCoords(e).x, getCoords(e).y, worldState.rooms, worldState.workersPerRoom);
+    if (h && h.agentId && !worldState.busy) runSingleRoom(h.agentId);
+  });
+
+  runToggleBtn.addEventListener('click', () => (worldState.busy ? stopExecution() : runParallelAllRooms()));
+  dispatchBtn.addEventListener('click', () => runSingleRoom(worldState.selectedAgentId));
+  exportDiskBtn.addEventListener('click', exportAllToDisk);
+
+  let resetConfirmTimer = null;
+  resetBtn.addEventListener('click', () => {
+    const needsConfirm = worldState.busy || worldState.overallProgress > 0;
+    if (needsConfirm && !resetBtn.classList.contains('is-confirm')) {
+      resetBtn.classList.add('is-confirm');
+      resetBtn.textContent = 'Bấm lại để làm mới';
+      clearTimeout(resetConfirmTimer);
+      resetConfirmTimer = setTimeout(() => {
+        resetBtn.classList.remove('is-confirm');
+        resetBtn.textContent = 'Làm mới';
+      }, 3500);
+      return;
+    }
+    clearTimeout(resetConfirmTimer);
+    resetBtn.classList.remove('is-confirm');
+    resetBtn.textContent = 'Làm mới';
+    resetAll();
+    showToast('Đã làm mới toàn bộ 8 phòng dựng video.');
+  });
+
+  handoffTeaser.addEventListener('click', () => switchTab('handoff'));
+
+  document.querySelectorAll('[data-squad-size]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const sz = Number(b.dataset.squadSize);
+      worldState.workersPerRoom = sz;
+      safeStorageSet(STORAGE_KEYS.squad, sz);
+      applySquadButtonsUI();
+      addLog('studio', `Đã chọn ${sz} người làm song song mỗi phòng dựng video.`);
+      updateHud(); renderInspector(); requestRenderNow();
+    });
+  });
+
+  themeToggleBtn.addEventListener('click', () => {
+    worldState.theme = worldState.theme === 'light' ? 'dark' : 'light';
+    safeStorageSet(STORAGE_KEYS.theme, worldState.theme);
+    applyThemeUI();
+    requestRenderNow();
+  });
+
+  modeToggleBtn.addEventListener('click', () => {
+    showToast('Bản web công khai tự động lưu dự án, cấp độ và quy tắc ngay trên trình duyệt của bạn.', 'success');
+  });
+
+  projectSelect.addEventListener('change', () => {
+    worldState.project = projectSelect.value;
+    safeStorageSet(STORAGE_KEYS.project, worldState.project);
+    syncUrlState();
+    addLog('studio', `Đã chuyển sang dự án video "${worldState.project}".`);
+    showToast(`Đang dựng dự án ${worldState.project}`);
+  });
+  newProjectBtn.addEventListener('click', () => { newProjectNameInput.value = ''; projectDialog.showModal(); newProjectNameInput.focus(); });
+  cancelProjectBtn.addEventListener('click', () => projectDialog.close());
+  projectDialog.addEventListener('click', (e) => { if (e.target === projectDialog) projectDialog.close(); });
+  newProjectForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const slug = sanitizeProjectSlug(newProjectNameInput.value.trim());
+    if (!slug) { showToast('Tên dự án không hợp lệ, hãy nhập chữ hoặc số.', 'warn'); return; }
+    if (!worldState.projects.includes(slug)) worldState.projects.push(slug);
+    worldState.project = slug;
+    savePublicProjects();
+    safeStorageSet(STORAGE_KEYS.project, slug);
+    syncUrlState();
+    renderProjectSelect();
+    addLog('studio', `Đã tạo dự án mới "${slug}".`);
+    showToast(`Đã tạo dự án "${slug}" thành công!`, 'success');
+    projectDialog.close();
+  });
+
+  customDirectiveInput.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !worldState.busy) {
+      e.preventDefault();
+      runSingleRoom(worldState.selectedAgentId);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (projectDialog.open) return;
+    const tag = (e.target && e.target.tagName) || '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if (e.key === 'Escape' && worldState.busy) {
+      e.preventDefault();
+      stopExecution();
+      showToast('Đã dừng hoạt động 8 phòng dựng video.', 'warn');
+      return;
+    }
+    if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key >= '1' && e.key <= '8') {
+      const z = ZONE_LIST[Number(e.key) - 1];
+      if (z) selectRoom(z.agentId);
+    }
+  });
+
+  teachRuleBtn.addEventListener('click', () => {
+    const v = newRuleInput.value.trim();
+    if (!v) return newRuleInput.focus();
+    newRuleInput.value = '';
+    teachRuleDirect(worldState.selectedAgentId, v);
+  });
+  newRuleInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); teachRuleBtn.click(); } });
+
+  document.querySelectorAll('[data-log-filter]').forEach((b) => {
+    b.addEventListener('click', () => {
+      worldState.logFilter = b.dataset.logFilter;
+      document.querySelectorAll('[data-log-filter]').forEach((x) => x.classList.remove('is-active'));
+      b.classList.add('is-active');
+      renderLogs();
+    });
+  });
+
+  let toastTimer = null;
+  function showToast(msg, tone = 'info') {
+    if (!studioToast) return;
+    studioToast.textContent = msg;
+    studioToast.dataset.tone = tone;
+    studioToast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { studioToast.hidden = true; }, 3200);
+  }
+
+  function flashFeedback(msg, tone = 'success') {
+    copyFeedback.textContent = msg;
+    showToast(msg, tone);
+    setTimeout(() => { if (copyFeedback.textContent === msg) copyFeedback.textContent = ''; }, 3200);
+  }
+
+  copyDeliverableBtn.addEventListener('click', async () => {
+    const text = memory.agents[worldState.selectedAgentId]?.lastOutput || '';
+    if (!text) return flashFeedback('Chưa có kết quả để sao chép.', 'warn');
+    try { await navigator.clipboard.writeText(text); flashFeedback('Đã sao chép kết quả!', 'success'); }
+    catch { flashFeedback('Hãy bôi đen ô kết quả để sao chép.', 'warn'); }
+  });
+
+  passNextBtn.addEventListener('click', () => {
+    const curId = worldState.selectedAgentId;
+    const text = memory.agents[curId]?.lastOutput || '';
+    if (!text) return flashFeedback('Chưa có kết quả để chuyển tiếp.', 'warn');
+    const nextId = getNextAgentId(curId);
+    if (nextId) {
+      selectRoom(nextId);
+      customDirectiveInput.value = text;
+      switchTab('work');
+      addLog(nextId, `Đã nhận bàn giao từ ${ZONE_BY_AGENT[curId].short}.`);
+      showToast(`Đã chuyển bàn giao sang ${ZONE_BY_AGENT[nextId].short}`, 'success');
+    } else {
+      customDirectiveInput.value = text;
+      switchTab('work');
+    }
+  });
+
+  copyAntigravityBtn.addEventListener('click', async () => {
+    const id = worldState.selectedAgentId;
+    const z = ZONE_BY_AGENT[id];
+    const task = (customDirectiveInput.value || z.quickTasks[0]).trim();
+    const rules = memory.agents[id]?.rules || [];
+    const rulesLine = rules.length ? `\nQuy tắc đã dạy:\n${rules.map((r) => `- ${r}`).join('\n')}` : '';
+    const prompt = `Chỉ đạo @${id} làm cho dự án video projects/${worldState.project}:\n${task}${rulesLine}`;
+    try { await navigator.clipboard.writeText(prompt); flashFeedback('Đã copy lệnh! Dán vào Antigravity (workspace video-studio-hq) để AI làm thật.', 'success'); }
+    catch { flashFeedback(prompt, 'info'); }
+  });
+
+  applyThemeUI();
+  applySquadButtonsUI();
+  addLog('studio', 'Xưởng Dựng Video 8 Phòng đã mở cửa! Chọn 1 phòng hoặc bấm "▶ Chạy cả 8 phòng" để bắt đầu.');
+  updateHud();
+  renderRoomPills();
+  renderInspector();
+  loadInitialData();
+  requestRenderNow();
+  rafId = requestAnimationFrame(tick);
+})();
+
+</script>
+</body>
+</html>
