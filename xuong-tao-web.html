@@ -63,6 +63,7 @@ html[data-theme="dark"] {
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html, body {
   margin: 0;
@@ -666,7 +667,7 @@ html[data-theme="dark"] .quick-btn:hover { background: rgba(59, 130, 246, 0.14);
   white-space: nowrap;
 }
 
-textarea, input[type="text"] {
+textarea, input[type="text"], input[type="url"] {
   width: 100%;
   min-height: max(38px, var(--target-size));
   padding: 10px 12px;
@@ -677,11 +678,683 @@ textarea, input[type="text"] {
   font: inherit;
   font-size: 13.5px;
 }
-textarea:focus, input[type="text"]:focus {
+textarea:focus, input[type="text"]:focus, input[type="url"]:focus {
   border-color: var(--primary);
   outline: none;
   background: var(--surface);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+textarea[aria-invalid="true"], input[aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Aside Quick Web Bar */
+.aside-web-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-soft);
+  font-size: 12.5px;
+}
+.aside-web-bar.has-web {
+  border-style: solid;
+  border-color: #93C5FD;
+  background: #EFF6FF;
+}
+html[data-theme="dark"] .aside-web-bar.has-web {
+  border-color: rgba(59, 130, 246, 0.45);
+  background: rgba(59, 130, 246, 0.14);
+}
+.aside-web-summary {
+  flex: 1 1 160px;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.aside-web-bar.has-web .aside-web-summary { color: var(--ink); }
+.aside-web-jump {
+  flex: none;
+  min-height: max(30px, var(--target-size));
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--primary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.aside-web-jump:hover { border-color: var(--primary); background: #DBEAFE; }
+html[data-theme="dark"] .aside-web-jump:hover { background: rgba(59, 130, 246, 0.22); }
+
+/* Web Scan & Optimize Hub Card */
+.web-hub-card { display: flex; flex-direction: column; gap: 12px; }
+.web-hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.web-hub-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.web-hub-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 800;
+}
+.web-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #EFF6FF;
+  color: var(--primary);
+  border: 1px solid #BFDBFE;
+}
+html[data-theme="dark"] .web-count-pill {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93C5FD;
+  border-color: rgba(59, 130, 246, 0.35);
+}
+.web-hub-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.web-hub-sub { margin: -4px 0 0; font-size: 12.5px; color: var(--ink-mute); }
+
+.web-role-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.web-role-legend {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-right: 4px;
+  float: left;
+  line-height: max(34px, var(--target-size));
+}
+.web-role-options { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.role-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: max(34px, var(--target-size));
+  padding: 4px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.role-radio input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.role-radio:has(input:checked) {
+  border-color: var(--primary);
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+html[data-theme="dark"] .role-radio:has(input:checked) {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93C5FD;
+}
+.role-radio:has(input:focus-visible) { outline: 2.5px solid var(--primary); outline-offset: 2px; }
+
+.web-input-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 16px 14px;
+  border-radius: 12px;
+  min-width: 0;
+  border: 1.5px dashed var(--border-strong);
+  background: var(--surface-soft);
+  cursor: pointer;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+}
+.dropzone:hover, .dropzone:focus-within { border-color: var(--primary); }
+.dropzone.is-dragover {
+  border-style: solid;
+  border-color: var(--primary);
+  background: #EFF6FF;
+}
+html[data-theme="dark"] .dropzone.is-dragover { background: rgba(59, 130, 246, 0.16); }
+.dropzone-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--primary);
+}
+.dropzone-title { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.dropzone-sub { margin: 0; font-size: 12px; color: var(--ink-mute); line-height: 1.45; }
+.dropzone-pick { margin-top: 2px; cursor: pointer; }
+
+.web-input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  min-width: 0;
+}
+.hub-subtabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.hub-subtab {
+  min-height: max(32px, var(--target-size));
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.hub-subtab[aria-selected="true"] {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+.hub-form { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.hub-form[hidden] { display: none; }
+.field-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field-label { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.field-hint { margin: 0; font-size: 11.5px; color: var(--ink-mute); line-height: 1.4; }
+.field-error { margin: 0; font-size: 12px; font-weight: 600; color: var(--danger); }
+html[data-theme="dark"] .field-error { color: #FCA5A5; }
+.hub-code-area {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  resize: vertical;
+  min-height: 92px;
+}
+.hub-form-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hub-form-actions .btn-main { flex: 1 1 150px; }
+
+/* Live Deep Scan Report Panel */
+.scan-report {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 13px;
+  border: 1px solid #BFDBFE;
+  background: linear-gradient(180deg, #F8FBFF 0%, var(--surface) 100%);
+}
+html[data-theme="dark"] .scan-report {
+  border-color: rgba(59, 130, 246, 0.35);
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.12) 0%, var(--surface-soft) 100%);
+}
+.scan-report[hidden] { display: none; }
+
+.scan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.scan-score-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.scan-score-ring {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  border: 2px solid currentColor;
+  background: var(--surface);
+}
+.scan-score-ring strong { font-size: 21px; line-height: 1; font-weight: 800; }
+.scan-score-ring span { font-size: 10px; font-weight: 700; opacity: 0.85; margin-top: 2px; }
+.scan-score-ring.is-low { color: #DC2626; background: #FEF2F2; }
+.scan-score-ring.is-mid { color: #B45309; background: #FFFBEB; }
+.scan-score-ring.is-high { color: #15803D; background: #F0FDF4; }
+html[data-theme="dark"] .scan-score-ring.is-low { color: #FCA5A5; background: rgba(220, 38, 38, 0.18); }
+html[data-theme="dark"] .scan-score-ring.is-mid { color: #FCD34D; background: rgba(217, 119, 6, 0.18); }
+html[data-theme="dark"] .scan-score-ring.is-high { color: #86EFAC; background: rgba(22, 163, 74, 0.18); }
+
+.scan-headline { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.scan-title-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.scan-title-line strong { font-family: var(--font-display); font-size: 14.5px; color: var(--ink); overflow-wrap: anywhere; }
+.scan-target-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #DCFCE7;
+  color: #166534;
+  border: 1px solid #86EFAC;
+  white-space: nowrap;
+}
+html[data-theme="dark"] .scan-target-badge {
+  background: rgba(22, 163, 74, 0.2);
+  color: #86EFAC;
+  border-color: rgba(34, 197, 94, 0.4);
+}
+.scan-meta-line { font-size: 12px; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+.scan-metrics-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.scan-metric-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.scan-metric-chip strong { color: var(--ink); }
+.scan-swatch-list { display: inline-flex; align-items: center; gap: 4px; }
+.scan-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  display: inline-block;
+}
+
+.scan-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.scan-pillar {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.scan-pillar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.scan-pillar-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.scan-pillar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 260ms var(--ease);
+}
+
+.scan-findings-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 196px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.scan-finding {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.scan-finding.is-critical { border-left: 3px solid #DC2626; }
+.scan-finding.is-warn { border-left: 3px solid #D97706; }
+.scan-finding.is-good { border-left: 3px solid #16A34A; }
+.scan-room-tag {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.scan-finding-text { min-width: 0; flex: 1; color: var(--ink); }
+
+.scan-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.scan-cta-row .btn-main { flex: 1 1 220px; }
+.scan-cta-row .btn-soft { flex: 0 1 auto; }
+
+/* Attached Web Source List */
+.web-source-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.web-empty {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--ink-mute);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.web-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+}
+.web-item.is-active {
+  border-color: var(--primary);
+  background: #EFF6FF;
+}
+html[data-theme="dark"] .web-item.is-active {
+  background: rgba(59, 130, 246, 0.14);
+}
+.web-item-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 220px;
+  min-width: 0;
+  cursor: pointer;
+}
+.web-thumb {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--primary);
+}
+.web-thumb.is-own { color: #1D4ED8; background: #DBEAFE; border-color: #93C5FD; }
+.web-thumb.is-ref { color: #7C3AED; background: #F3E8FF; border-color: #D8B4FE; }
+html[data-theme="dark"] .web-thumb.is-own { color: #93C5FD; background: rgba(59, 130, 246, 0.2); border-color: rgba(59, 130, 246, 0.4); }
+html[data-theme="dark"] .web-thumb.is-ref { color: #D8B4FE; background: rgba(139, 92, 246, 0.2); border-color: rgba(139, 92, 246, 0.4); }
+.web-meta-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.web-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.web-name { font-size: 13px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.web-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.web-tag.is-own { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+.web-tag.is-ref { background: #F5F3FF; color: #6D28D9; border-color: #DDD6FE; }
+.web-tag.is-score-low { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+.web-tag.is-score-mid { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+.web-tag.is-score-high { background: #F0FDF4; color: #15803D; border-color: #BBF7D0; }
+html[data-theme="dark"] .web-tag.is-own { background: rgba(59, 130, 246, 0.18); color: #93C5FD; border-color: rgba(59, 130, 246, 0.35); }
+html[data-theme="dark"] .web-tag.is-ref { background: rgba(139, 92, 246, 0.18); color: #DDD6FE; border-color: rgba(139, 92, 246, 0.35); }
+html[data-theme="dark"] .web-tag.is-score-low { background: rgba(220, 38, 38, 0.18); color: #FCA5A5; border-color: rgba(220, 38, 38, 0.35); }
+html[data-theme="dark"] .web-tag.is-score-mid { background: rgba(217, 119, 6, 0.18); color: #FCD34D; border-color: rgba(217, 119, 6, 0.35); }
+html[data-theme="dark"] .web-tag.is-score-high { background: rgba(22, 163, 74, 0.18); color: #86EFAC; border-color: rgba(22, 163, 74, 0.35); }
+.web-sub { font-size: 12px; color: var(--ink-mute); overflow-wrap: anywhere; }
+.web-item-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.web-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: max(32px, var(--target-size));
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.web-act-btn:hover { border-color: var(--primary); color: var(--primary); }
+.web-act-btn.is-primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+.web-act-btn.is-primary:hover { background: var(--primary-hover); color: #FFFFFF; }
+.web-act-btn.is-danger:hover { border-color: var(--danger); color: var(--danger); background: #FEF2F2; }
+html[data-theme="dark"] .web-act-btn.is-danger:hover { background: rgba(220, 38, 38, 0.18); color: #FCA5A5; }
+
+/* Optimization Before/After Preview Dialog */
+dialog.web-opt-dialog { width: min(1060px, calc(100% - 1.5rem)); max-height: 92vh; }
+.web-opt-dialog .dialog-box { max-height: 90vh; overflow-y: auto; overscroll-behavior: contain; gap: 12px; }
+.opt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.opt-score-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #F0FDF4;
+  border: 1px solid #86EFAC;
+  color: #166534;
+  font-size: 13px;
+  font-weight: 700;
+}
+html[data-theme="dark"] .opt-score-delta {
+  background: rgba(22, 163, 74, 0.18);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #86EFAC;
+}
+.opt-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.opt-mode-tabs, .opt-device-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.opt-tab-btn {
+  min-height: max(30px, var(--target-size));
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.opt-tab-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+}
+.opt-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-height: 360px;
+}
+.opt-stage.is-single { grid-template-columns: minmax(0, 1fr); }
+.opt-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  min-width: 0;
+}
+.opt-pane[hidden] { display: none; }
+.opt-pane-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.opt-iframe-shell {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: #E2E8F0;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+}
+html[data-theme="dark"] .opt-iframe-shell { background: #0B1018; }
+.opt-iframe-shell iframe {
+  width: 100%;
+  height: min(50vh, 420px);
+  border: 0;
+  background: #FFFFFF;
+  transition: width 220ms var(--ease);
+}
+.opt-iframe-shell.is-mobile iframe { width: 375px; max-width: 100%; }
+.opt-changes-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.opt-changes-list li {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink);
+}
+.opt-code-box {
+  width: 100%;
+  min-height: 280px;
+  max-height: 46vh;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0F172A;
+  color: #E2E8F0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow: auto;
+  white-space: pre;
+  margin: 0;
 }
 
 .result-notice {
@@ -801,7 +1474,7 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
 .dialog-box { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .dialog-box h3 { margin: 0; font-family: var(--font-display); font-size: 17px; }
 .dialog-box p { margin: 0; font-size: 13px; color: var(--ink-soft); }
-.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 
 /* Non-Obstructive Top-Center Global Toast (Popover + Fallback) */
 .toast-region {
@@ -871,6 +1544,12 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
 @media (max-width: 1080px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 820px) {
+  .web-input-grid { grid-template-columns: minmax(0, 1fr); }
+  .scan-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opt-stage { grid-template-columns: minmax(0, 1fr); }
+  .opt-changes-list { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 680px) {
   :root { --target-size: 44px; }
   .app { padding: 10px 10px 18px; }
@@ -883,6 +1562,12 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
   .people-switch { width: 100%; justify-content: space-between; padding: 4px 6px; }
   .topbar-right { width: 100%; }
   .topbar-right .btn-main, .topbar-right .btn-soft { flex: 1 1 auto; }
+  .web-role-legend { width: 100%; line-height: 1.4; }
+  .web-role-options { width: 100%; }
+  .role-radio { flex: 1 1 auto; justify-content: center; }
+  .web-item-actions { width: 100%; }
+  .web-act-btn { flex: 1 1 auto; }
+  .scan-pillars { grid-template-columns: minmax(0, 1fr); }
   .kbd-hint { display: none; }
 }
 @media (max-width: 420px) {
@@ -971,6 +1656,120 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
           <p class="kbd-hint">Mẹo nhanh: bấm phím <kbd>1</kbd>–<kbd>8</kbd> để chọn phòng · nhấn đúp vào phòng trên bản đồ để chạy ngay · <kbd>Esc</kbd> để dừng</p>
         </section>
 
+        <!-- Web Scan & Optimize Hub: Put in your own web or a reference web for 8-Room Deep Scan & Pro Optimization -->
+        <section class="card web-hub-card" id="webHubCard" aria-labelledby="webHubTitle">
+          <div class="web-hub-head">
+            <div class="web-hub-head-left">
+              <h3 id="webHubTitle">Quét &amp; Tối Ưu Web (Đưa Web Của Bạn hoặc Web Mẫu Vào)</h3>
+              <span class="web-count-pill" id="webCountBadge">Chưa nạp web</span>
+            </div>
+            <div class="web-hub-actions">
+              <button type="button" class="btn-soft" id="loadDemoWebBtn" title="Nạp thử 1 trang web mẫu có sẵn nhiều lỗi thực tế để test 8 phòng scan và tối ưu ngay">✨ Thử web mẫu có lỗi</button>
+              <button type="button" class="link-btn" id="clearWebSourcesBtn" hidden>Xoá tất cả</button>
+            </div>
+          </div>
+          <p class="web-hub-sub">Kéo thả file HTML/CSS/JS, dán link web hoặc dán thẳng mã HTML — 8 phòng sẽ quét sâu bố cục, thẩm mỹ, SEO, tốc độ LCP, A11y &amp; tự tạo bản web tối ưu chuyên nghiệp.</p>
+
+          <fieldset class="web-role-fieldset">
+            <legend class="web-role-legend">Mục tiêu xử lý:</legend>
+            <div class="web-role-options">
+              <label class="role-radio">
+                <input type="radio" name="webRole" value="own" checked>
+                <span>🛠 Web tôi tạo (Scan &amp; Tối ưu chuyên nghiệp)</span>
+              </label>
+              <label class="role-radio">
+                <input type="radio" name="webRole" value="reference">
+                <span>✨ Web mẫu (Scan học gu &amp; làm hay hơn)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="web-input-grid">
+            <div class="dropzone" id="webDropzone">
+              <input type="file" id="webFileInput" class="visually-hidden" multiple accept=".html,.htm,.css,.js,.jsx,.tsx,.vue,.svg,.json,text/html,text/css,application/javascript">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 16V4"/>
+                  <path d="m7 9 5-5 5 5"/>
+                  <path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"/>
+                </svg>
+              </div>
+              <p class="dropzone-title">Kéo thả file Web vào đây</p>
+              <p class="dropzone-sub">Nhận file <strong>.html, .htm, .css, .js, .jsx, .tsx</strong>. Tự động quét cấu trúc DOM, màu sắc, font, SEO, ảnh Hero LCP &amp; A11y ngay trên máy.</p>
+              <label for="webFileInput" class="btn-soft dropzone-pick">Chọn file từ máy…</label>
+            </div>
+
+            <div class="web-input-box">
+              <div class="hub-subtabs" id="webInputTabs" role="tablist" aria-label="Cách đưa web vào">
+                <button type="button" class="hub-subtab" id="subtab-url" role="tab" data-web-input="url" aria-controls="form-web-url" aria-selected="true">🔗 Dán Link Web</button>
+                <button type="button" class="hub-subtab" id="subtab-code" role="tab" data-web-input="code" aria-controls="form-web-code" aria-selected="false">&lt;/&gt; Dán Mã HTML</button>
+              </div>
+
+              <form class="hub-form" id="form-web-url" role="tabpanel" aria-labelledby="subtab-url" novalidate>
+                <div class="field-group">
+                  <label for="webUrlInput" class="field-label">Đường dẫn website của bạn hoặc web mẫu</label>
+                  <input type="url" id="webUrlInput" name="webUrl" autocorrect="off" autocapitalize="none" spellcheck="false" autocomplete="off" enterkeyhint="go" placeholder="https://tenwebcuaban.com hoặc link GitHub Pages / Vercel…" aria-invalid="false" aria-describedby="webUrlHint" data-error="webUrlError" required>
+                  <p class="field-hint" id="webUrlHint">Hệ thống sẽ thử tải mã nguồn tự động để quét sâu; nếu trang chặn CORS vẫn lưu đầy đủ hồ sơ tối ưu cho 8 phòng.</p>
+                  <p class="field-error" id="webUrlError" hidden></p>
+                </div>
+                <div class="field-group">
+                  <label for="webUrlNoteInput" class="field-label">Ghi chú muốn tối ưu (tuỳ chọn)</label>
+                  <input type="text" id="webUrlNoteInput" name="webUrlNote" autocomplete="off" placeholder="Ví dụ: Làm lại Hero cho sang hơn, tối ưu mobile và nút đặt hàng…">
+                </div>
+                <div class="hub-form-actions">
+                  <button type="submit" class="btn-main" id="addWebUrlBtn">🔍 Quét &amp; Nạp Link Web</button>
+                </div>
+              </form>
+
+              <form class="hub-form" id="form-web-code" role="tabpanel" aria-labelledby="subtab-code" novalidate hidden>
+                <div class="field-group">
+                  <label for="webCodeNameInput" class="field-label">Tên trang web (tuỳ chọn)</label>
+                  <input type="text" id="webCodeNameInput" name="webCodeName" autocomplete="off" placeholder="Ví dụ: landing-shop-giay.html">
+                </div>
+                <div class="field-group">
+                  <label for="webCodeInput" class="field-label">Dán mã HTML / CSS của web vào đây</label>
+                  <textarea id="webCodeInput" name="webCode" class="hub-code-area" rows="4" spellcheck="false" placeholder="<!DOCTYPE html>&#10;<html>&#10;  <head><title>Web của tôi</title></head>&#10;  <body>...</body>&#10;</html>" aria-invalid="false" data-error="webCodeError" required></textarea>
+                  <p class="field-error" id="webCodeError" hidden></p>
+                </div>
+                <div class="hub-form-actions">
+                  <button type="submit" class="btn-main" id="addWebCodeBtn">🔍 Quét &amp; Nạp Mã Web</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Live Deep Scan Report (auto-shown when a web is loaded) -->
+          <div class="scan-report" id="webScanReport" hidden>
+            <div class="scan-top">
+              <div class="scan-score-wrap">
+                <div class="scan-score-ring is-mid" id="scanScoreRing" aria-label="Điểm chất lượng web hiện tại">
+                  <strong id="scanScoreValue">--</strong>
+                  <span>/100</span>
+                </div>
+                <div class="scan-headline">
+                  <div class="scan-title-line">
+                    <strong id="scanActiveTitle">Đang chờ quét…</strong>
+                    <span class="scan-target-badge" id="scanTargetBadge">Mục tiêu tối ưu: 95+/100</span>
+                  </div>
+                  <div class="scan-meta-line" id="scanMetaLine"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="scan-metrics-row" id="scanMetricsRow"></div>
+            <div class="scan-pillars" id="scanPillarsGrid"></div>
+            <ul class="scan-findings-list" id="scanFindingsList" aria-label="Các điểm phát hiện khi quét web"></ul>
+
+            <div class="scan-cta-row">
+              <button type="button" class="btn-main" id="scanRunAllBtn">🚀 Cho cả 8 phòng Scan &amp; Tối ưu ngay</button>
+              <button type="button" class="btn-soft" id="openOptimizePreviewBtn" hidden>✨ Xem &amp; Tải Bản Web Đã Tối Ưu</button>
+              <button type="button" class="btn-soft" id="copyScanMasterPromptBtn">📋 Copy Master Prompt Tối Ưu</button>
+            </div>
+          </div>
+
+          <ul class="web-source-list" id="webSourceList" aria-live="polite"></ul>
+        </section>
+
         <!-- Clean Short Activity Log -->
         <section class="card log-card">
           <div class="log-head">
@@ -1016,6 +1815,11 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
           <div class="tab-body" id="pane-work" role="tabpanel" aria-labelledby="tab-work">
             <p class="helper-label">Chọn nhanh 1 việc mẫu (bấm là chạy ngay):</p>
             <div class="quick-tasks" id="quickTaskList"></div>
+
+            <div class="aside-web-bar" id="asideWebBar">
+              <span class="aside-web-summary" id="asideWebSummary">🔍 Chưa nạp web cần scan / tối ưu</span>
+              <button type="button" class="aside-web-jump" id="jumpToWebHubBtn">Đưa web vào ↓</button>
+            </div>
 
             <label for="customDirectiveInput" class="helper-label">Hoặc gõ yêu cầu riêng của bạn:</label>
             <textarea id="customDirectiveInput" name="directive" rows="3" autocomplete="off" placeholder="Ví dụ: Làm web giới thiệu quán cà phê Đà Lạt phong cách sáng sạch, dễ đặt hàng…"></textarea>
@@ -1068,7 +1872,7 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
   </div>
 
   <!-- Simple Create Project Dialog -->
-  <dialog id="projectDialog" class="simple-dialog" aria-labelledby="projectDialogTitle">
+  <dialog id="projectDialog" class="simple-dialog" closedby="any" aria-labelledby="projectDialogTitle">
     <form method="dialog" id="newProjectForm" class="dialog-box">
       <h3 id="projectDialogTitle">Tạo dự án web mới</h3>
       <p>Dự án mới sẽ được lưu trên trình duyệt của bạn để chuyển đổi và xuất file Markdown bất cứ lúc nào.</p>
@@ -1079,6 +1883,68 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px
       </div>
     </form>
   </dialog>
+
+  <!-- Before / After Web Optimization Preview & Export Dialog -->
+  <dialog id="webOptimizeDialog" class="simple-dialog web-opt-dialog" closedby="any" aria-labelledby="webOptTitle">
+    <div class="dialog-box">
+      <div class="opt-head">
+        <div>
+          <h3 id="webOptTitle">Bản Web Đã Tối Ưu Bởi 8 Phòng</h3>
+          <p id="webOptSubtitle">So sánh trực tiếp bản gốc và bản đã được 8 phòng tự động nâng cấp SEO, Typography, LCP, A11y &amp; Responsive.</p>
+        </div>
+        <div class="opt-score-delta" id="optScoreDelta">Điểm gốc -- → Sau tối ưu --</div>
+      </div>
+
+      <div class="opt-toolbar">
+        <div class="opt-mode-tabs" role="group" aria-label="Chế độ xem so sánh">
+          <button type="button" class="opt-tab-btn" data-opt-view="split" aria-pressed="true">So sánh 2 khung</button>
+          <button type="button" class="opt-tab-btn" data-opt-view="after" aria-pressed="false">Bản đã tối ưu</button>
+          <button type="button" class="opt-tab-btn" data-opt-view="before" aria-pressed="false">Bản gốc</button>
+          <button type="button" class="opt-tab-btn" data-opt-view="code" aria-pressed="false">Mã nguồn &amp; Thay đổi</button>
+        </div>
+        <div class="opt-device-tabs" role="group" aria-label="Kích thước màn hình xem trước">
+          <button type="button" class="opt-tab-btn" data-opt-device="desktop" aria-pressed="true">🖥 Desktop</button>
+          <button type="button" class="opt-tab-btn" data-opt-device="mobile" aria-pressed="false">📱 Mobile 375px</button>
+        </div>
+      </div>
+
+      <div class="opt-stage" id="optPreviewStage">
+        <div class="opt-pane" id="optBeforePane">
+          <div class="opt-pane-label">
+            <span>Bản gốc bạn đưa vào</span>
+            <span id="optBeforeScoreLabel">--/100</span>
+          </div>
+          <div class="opt-iframe-shell" id="optBeforeShell">
+            <iframe id="optBeforeFrame" sandbox="" title="Xem trước bản web gốc"></iframe>
+          </div>
+        </div>
+        <div class="opt-pane" id="optAfterPane">
+          <div class="opt-pane-label">
+            <span>Bản đã tối ưu bởi 8 phòng</span>
+            <span id="optAfterScoreLabel">--/100</span>
+          </div>
+          <div class="opt-iframe-shell" id="optAfterShell">
+            <iframe id="optAfterFrame" sandbox="" title="Xem trước bản web đã tối ưu"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div id="optCodeSection" hidden>
+        <p class="helper-label" style="margin-bottom:6px;">Các tối ưu thực tế đã tự động áp dụng:</p>
+        <ul class="opt-changes-list" id="optChangesList"></ul>
+        <p class="helper-label" style="margin:10px 0 6px;">Mã HTML đã tối ưu (sẵn sàng tải về hoặc chạy ngay):</p>
+        <pre class="opt-code-box" id="optCodePreview"></pre>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn-soft" id="copyOptCodeBtn">📋 Sao chép mã HTML tối ưu</button>
+        <button type="button" class="btn-main" id="downloadOptHtmlBtn">⬇ Tải file HTML đã tối ưu</button>
+        <button type="button" class="btn-soft" id="closeWebOptBtn">Đóng</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="srAnnouncer" class="visually-hidden" aria-live="polite"></div>
 
   <div class="toast-region" role="region" aria-label="Thông báo">
     <div id="studioToast" class="studio-toast" popover="manual" role="status" aria-live="polite" hidden>
@@ -1979,6 +2845,63 @@ window.FarmWorld = (() => {
   const newProjectNameInput = document.getElementById('newProjectNameInput');
   const cancelProjectBtn = document.getElementById('cancelProjectBtn');
 
+  const webHubCard = document.getElementById('webHubCard');
+  const webCountBadge = document.getElementById('webCountBadge');
+  const loadDemoWebBtn = document.getElementById('loadDemoWebBtn');
+  const clearWebSourcesBtn = document.getElementById('clearWebSourcesBtn');
+  const webDropzone = document.getElementById('webDropzone');
+  const webFileInput = document.getElementById('webFileInput');
+  const webInputTabs = document.getElementById('webInputTabs');
+  const formWebUrl = document.getElementById('form-web-url');
+  const formWebCode = document.getElementById('form-web-code');
+  const webUrlInput = document.getElementById('webUrlInput');
+  const webUrlError = document.getElementById('webUrlError');
+  const webUrlNoteInput = document.getElementById('webUrlNoteInput');
+  const addWebUrlBtn = document.getElementById('addWebUrlBtn');
+  const webCodeNameInput = document.getElementById('webCodeNameInput');
+  const webCodeInput = document.getElementById('webCodeInput');
+  const webCodeError = document.getElementById('webCodeError');
+  const addWebCodeBtn = document.getElementById('addWebCodeBtn');
+
+  const webScanReport = document.getElementById('webScanReport');
+  const scanScoreRing = document.getElementById('scanScoreRing');
+  const scanScoreValue = document.getElementById('scanScoreValue');
+  const scanActiveTitle = document.getElementById('scanActiveTitle');
+  const scanTargetBadge = document.getElementById('scanTargetBadge');
+  const scanMetaLine = document.getElementById('scanMetaLine');
+  const scanMetricsRow = document.getElementById('scanMetricsRow');
+  const scanPillarsGrid = document.getElementById('scanPillarsGrid');
+  const scanFindingsList = document.getElementById('scanFindingsList');
+  const scanRunAllBtn = document.getElementById('scanRunAllBtn');
+  const openOptimizePreviewBtn = document.getElementById('openOptimizePreviewBtn');
+  const copyScanMasterPromptBtn = document.getElementById('copyScanMasterPromptBtn');
+  const webSourceList = document.getElementById('webSourceList');
+
+  const asideWebBar = document.getElementById('asideWebBar');
+  const asideWebSummary = document.getElementById('asideWebSummary');
+  const jumpToWebHubBtn = document.getElementById('jumpToWebHubBtn');
+
+  const webOptimizeDialog = document.getElementById('webOptimizeDialog');
+  const webOptTitle = document.getElementById('webOptTitle');
+  const webOptSubtitle = document.getElementById('webOptSubtitle');
+  const optScoreDelta = document.getElementById('optScoreDelta');
+  const optPreviewStage = document.getElementById('optPreviewStage');
+  const optBeforePane = document.getElementById('optBeforePane');
+  const optAfterPane = document.getElementById('optAfterPane');
+  const optBeforeScoreLabel = document.getElementById('optBeforeScoreLabel');
+  const optAfterScoreLabel = document.getElementById('optAfterScoreLabel');
+  const optBeforeShell = document.getElementById('optBeforeShell');
+  const optAfterShell = document.getElementById('optAfterShell');
+  const optBeforeFrame = document.getElementById('optBeforeFrame');
+  const optAfterFrame = document.getElementById('optAfterFrame');
+  const optCodeSection = document.getElementById('optCodeSection');
+  const optChangesList = document.getElementById('optChangesList');
+  const optCodePreview = document.getElementById('optCodePreview');
+  const copyOptCodeBtn = document.getElementById('copyOptCodeBtn');
+  const downloadOptHtmlBtn = document.getElementById('downloadOptHtmlBtn');
+  const closeWebOptBtn = document.getElementById('closeWebOptBtn');
+  const srAnnouncer = document.getElementById('srAnnouncer');
+
   const ZONE_LIST = Object.values(ZONES).sort((a, b) => a.index - b.index);
   const ZONE_BY_AGENT = {};
   for (const z of ZONE_LIST) ZONE_BY_AGENT[z.agentId] = z;
@@ -2261,6 +3184,1238 @@ window.FarmWorld = (() => {
     },
   };
 
+  // =========================================================================
+  // DEEP WEB SCANNER & AUTO-OPTIMIZER ENGINE (8-ROOM AUDIT + HTML UPGRADE)
+  // =========================================================================
+  const PUBLIC_WEBS_KEY = 'web-studio-public-webs-v1';
+  const MAX_PERSIST_HTML_LEN = 120000;
+  let projectWebsMap = {};
+  const runtimeRawCodeMap = new Map();
+  let activeWebSourceId = null;
+  let currentOptResult = null;
+  let currentOptView = 'split';
+  let currentOptDevice = 'desktop';
+
+  const SAMPLE_DEMO_WEB_HTML = `<!DOCTYPE html>
+<html>
+<head>
+  <title>Quan Cafe May</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f3f0eb; color: #333; }
+    .top { width: 1120px; margin: 0 auto; padding: 18px; display: flex; justify-content: space-between; align-items: center; background: #ffffff; }
+    .hero { width: 1120px; margin: 20px auto; padding: 36px; background: linear-gradient(135deg, #6d28d9, #4f46e5); color: #fff; border-radius: 10px; }
+    .btn { display: inline-block; padding: 12px 20px; background: #f59e0b; color: #111; border: 0; border-radius: 6px; font-weight: bold; cursor: pointer; transition: all 0.4s; }
+    .btn:hover { background: #d97706; }
+    .grid { width: 1120px; margin: 20px auto; display: flex; gap: 16px; }
+    .card { flex: 1; background: #fff; padding: 18px; border-radius: 8px; transition: all 0.35s; }
+    .card:hover { transform: translateY(-4px); }
+    .foot { text-align: center; padding: 24px; color: #777; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <b>Tiệm Cà Phê Mây Đà Lạt</b>
+    <div>
+      <a href="#menu">Thực đơn</a> ·
+      <a href="https://maps.google.com" target="_blank">Bản đồ</a>
+    </div>
+  </div>
+  <div class="hero">
+    <h1>Không chỉ là cà phê mà còn là trải nghiệm nâng tầm cảm xúc mỗi sáng tại Đà Lạt</h1>
+    <p>Giải pháp toàn diện cho những ai yêu thích hương vị rang xay thủ công giữa sương sớm.</p>
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='260'%3E%3Crect width='640' height='260' rx='12' fill='%232e1065'/%3E%3Ccircle cx='520' cy='90' r='55' fill='%23f59e0b' opacity='0.85'/%3E%3Ctext x='36' y='138' fill='%23ffffff' font-size='26' font-family='sans-serif' font-weight='bold'%3ECafe May Da Lat — Cold Brew &amp; Arabica%3C/text%3E%3C/svg%3E" loading="lazy">
+    <div style="margin-top:14px;">
+      <div class="btn" onclick="alert('Đặt bàn thành công!')">Xem thêm</div>
+      <button class="btn">Tìm hiểu thêm</button>
+    </div>
+  </div>
+  <div class="grid" id="menu">
+    <div class="card">
+      <h1>Arabica Cầu Đất</h1>
+      <p>Rang mộc mỗi tuần, hương hoa quả chua thanh, hậu ngọt kéo dài.</p>
+    </div>
+    <div class="card">
+      <h1>Cold Brew Cam Sả</h1>
+      <p>Ủ lạnh 18 tiếng mát dịu, đánh thức tỉnh táo cho ngày làm việc.</p>
+    </div>
+    <div class="card">
+      <h1>Bánh Sừng Bò Bơ Pháp</h1>
+      <p>Nướng mới mỗi sáng 6h30, vỏ giòn rụm thơm ngậy.</p>
+    </div>
+  </div>
+  <div class="foot">
+    <input type="text" placeholder="Nhập email nhận ưu đãi">
+    <button>Gửi</button>
+    <p>© 2027 Tiệm Cà Phê Mây</p>
+  </div>
+</body>
+</html>`;
+
+  function getSelectedWebRole() {
+    const checked = document.querySelector('input[name="webRole"]:checked');
+    return checked && checked.value === 'reference' ? 'reference' : 'own';
+  }
+
+  function getProjectWebs(projectSlug = worldState.project) {
+    if (!projectWebsMap[projectSlug] || !Array.isArray(projectWebsMap[projectSlug])) {
+      projectWebsMap[projectSlug] = [];
+    }
+    return projectWebsMap[projectSlug];
+  }
+
+  function getActiveWebItem() {
+    const list = getProjectWebs(worldState.project);
+    if (!list.length) return null;
+    const found = list.find((item) => item.id === activeWebSourceId);
+    if (found) return found;
+    activeWebSourceId = list[0].id;
+    return list[0];
+  }
+
+  function getRawCodeForItem(item) {
+    if (!item) return '';
+    return runtimeRawCodeMap.get(item.id) || item.rawCode || '';
+  }
+
+  function savePublicWebs() {
+    try {
+      const serializable = {};
+      for (const [slug, list] of Object.entries(projectWebsMap)) {
+        if (!Array.isArray(list)) continue;
+        serializable[slug] = list.slice(0, 12).map((item) => ({
+          id: item.id,
+          role: item.role,
+          inputKind: item.inputKind,
+          name: item.name,
+          url: item.url || '',
+          note: item.note || '',
+          fileExt: item.fileExt || 'html',
+          sizeBytes: Number(item.sizeBytes || 0),
+          hasCode: Boolean(item.hasCode),
+          rawCode: item.rawCode && item.rawCode.length <= MAX_PERSIST_HTML_LEN ? item.rawCode : '',
+          scan: item.scan || null,
+          addedAt: item.addedAt || '',
+        }));
+      }
+      localStorage.setItem(PUBLIC_WEBS_KEY, JSON.stringify(serializable));
+    } catch {}
+  }
+
+  function loadPublicWebs() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PUBLIC_WEBS_KEY) || 'null');
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+        projectWebsMap = raw;
+      }
+    } catch {
+      projectWebsMap = {};
+    }
+  }
+
+  function formatBytes(bytes) {
+    const n = Number(bytes || 0);
+    if (!n) return '';
+    if (n < 1024) return `${n} B`;
+    if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+    return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function extractColorsFromText(text) {
+    const found = new Set();
+    const hexMatches = String(text || '').match(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g) || [];
+    for (const h of hexMatches) {
+      const norm = h.length === 4
+        ? `#${h[1]}${h[1]}${h[2]}${h[2]}${h[3]}${h[3]}`.toUpperCase()
+        : h.toUpperCase();
+      found.add(norm);
+      if (found.size >= 8) break;
+    }
+    return Array.from(found);
+  }
+
+  function extractFontsFromText(text) {
+    const fonts = new Set();
+    const ffRegex = /font-family\s*:\s*([^;}{]+)/gi;
+    let m;
+    while ((m = ffRegex.exec(String(text || ''))) !== null) {
+      const primary = m[1].split(',')[0].replace(/['"]/g, '').trim();
+      if (primary && primary.length <= 40 && !/^(inherit|initial|unset|var\()/i.test(primary)) {
+        fonts.add(primary);
+      }
+    }
+    const gfRegex = /fonts\.googleapis\.com\/css2?\?[^"']*family=([^&"']+)/gi;
+    while ((m = gfRegex.exec(String(text || ''))) !== null) {
+      const name = decodeURIComponent(m[1]).split(':')[0].replace(/\+/g, ' ').trim();
+      if (name) fonts.add(name);
+    }
+    return Array.from(fonts).slice(0, 5);
+  }
+
+  function scanWebHtml(rawCode, meta = {}) {
+    const code = String(rawCode || '');
+    const ext = (meta.fileExt || 'html').toLowerCase();
+    const isCodeAsset = ['css', 'js', 'jsx', 'tsx', 'json', 'svg'].includes(ext) && !/<html|<body|<head|<div|<section/i.test(code);
+    const sizeBytes = meta.sizeBytes || new Blob([code]).size;
+    const findings = [];
+    const addFinding = (severity, roomCode, agentId, message) => {
+      findings.push({ severity, roomCode, agentId, message });
+    };
+
+    if (isCodeAsset) {
+      const colors = extractColorsFromText(code);
+      const fonts = extractFontsFromText(code);
+      const hasVars = /--[a-z0-9-]+\s*:/i.test(code);
+      const hasMedia = /@media\s*\(/i.test(code);
+      const hasReducedMotion = /prefers-reduced-motion/i.test(code);
+      const hasFocusVisible = /:focus-visible/i.test(code);
+      const hasTransitionAll = /transition\s*:\s*all\b/i.test(code);
+      const hasDangerJs = /\b(eval\s*\(|document\.write\s*\()/i.test(code);
+      let sDesign = 70, sMotion = 75, sA11y = 75;
+      if (hasVars) { sDesign += 15; addFinding('good', 'Phòng 4', 'web-design-system-architect', 'Đã sử dụng CSS Custom Properties (--tokens).'); }
+      else { sDesign -= 15; addFinding('warn', 'Phòng 4', 'web-design-system-architect', 'Chưa dùng biến CSS tokens (--bg, --primary…) để chuẩn hóa hệ thống giao diện.'); }
+      if (hasMedia) { sDesign += 10; addFinding('good', 'Phòng 5', 'web-frontend-builder', 'Có media queries hỗ trợ responsive.'); }
+      else if (ext === 'css') { sDesign -= 15; addFinding('warn', 'Phòng 5', 'web-frontend-builder', 'File CSS chưa có @media responsive cho mobile 375px / tablet 768px.'); }
+      if (hasFocusVisible) { sA11y += 15; addFinding('good', 'Phòng 8', 'web-qa-polish-critic', 'Có định nghĩa :focus-visible hỗ trợ bàn phím.'); }
+      else if (ext === 'css') { sA11y -= 15; addFinding('warn', 'Phòng 8', 'web-qa-polish-critic', 'Thiếu :focus-visible để người dùng bàn phím thấy rõ nút đang chọn.'); }
+      if (hasTransitionAll) { sMotion -= 25; addFinding('warn', 'Phòng 6', 'web-motion-engineer', 'Phát hiện "transition: all" gây giật layout — nên chỉ animate transform & opacity.'); }
+      if (hasReducedMotion) { sMotion += 15; addFinding('good', 'Phòng 6', 'web-motion-engineer', 'Đã hỗ trợ @media (prefers-reduced-motion: reduce).'); }
+      else if (ext === 'css') { sMotion -= 15; addFinding('warn', 'Phòng 6', 'web-motion-engineer', 'Thiếu @media (prefers-reduced-motion: reduce) cho chuyển động an toàn.'); }
+      if (hasDangerJs) { sA11y -= 35; addFinding('critical', 'Phòng 8', 'web-qa-polish-critic', 'Phát hiện eval() hoặc document.write() tiềm ẩn rủi ro bảo mật XSS.'); }
+      const clamp = (v) => Math.max(20, Math.min(100, Math.round(v)));
+      const pillars = {
+        structure: 75,
+        design: clamp(sDesign),
+        seo: 70,
+        perf: 78,
+        motion: clamp(sMotion),
+        a11y: clamp(sA11y),
+      };
+      const score = Math.round(Object.values(pillars).reduce((a, b) => a + b, 0) / 6);
+      return {
+        mode: 'asset',
+        score,
+        targetScore: Math.min(98, Math.max(92, score + 18)),
+        title: meta.name || `Tệp .${ext}`,
+        h1Text: '',
+        description: '',
+        wordCount: code.split(/\s+/).filter(Boolean).length,
+        domNodes: 0,
+        imageCount: 0,
+        linkCount: 0,
+        scriptCount: ext === 'js' || ext === 'jsx' || ext === 'tsx' ? 1 : 0,
+        colors,
+        fonts,
+        sizeBytes,
+        pillars,
+        findings,
+        stats: { missingAlt: 0, blockingScripts: 0, h1Count: 0, inlineStyleCount: 0, hasViewport: true, hasCanvas: /canvas|THREE\./i.test(code) },
+      };
+    }
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(code, 'text/html');
+    const htmlElParsed = doc.documentElement;
+    const head = doc.head;
+    const body = doc.body;
+    const stylesText = Array.from(doc.querySelectorAll('style')).map((s) => s.textContent || '').join('\n');
+    const inlineStyles = Array.from(doc.querySelectorAll('[style]'));
+    const allCssText = `${stylesText}\n${inlineStyles.map((el) => el.getAttribute('style') || '').join('\n')}`;
+    const bodyText = (body ? body.textContent || '' : '').replace(/\s+/g, ' ').trim();
+    const wordCount = bodyText ? bodyText.split(/\s+/).length : 0;
+
+    const hasDoctype = /<!doctype\s+html/i.test(code);
+    const langAttr = (htmlElParsed && htmlElParsed.getAttribute('lang') || '').trim();
+    const viewportMeta = head ? head.querySelector('meta[name="viewport"]') : null;
+    const titleEl = head ? head.querySelector('title') : null;
+    const titleText = (titleEl ? titleEl.textContent : '').trim();
+    const descMeta = head ? head.querySelector('meta[name="description"]') : null;
+    const descText = (descMeta ? descMeta.getAttribute('content') : '').trim();
+    const ogTitle = head ? head.querySelector('meta[property="og:title"]') : null;
+    const ogDesc = head ? head.querySelector('meta[property="og:description"]') : null;
+    const jsonLd = doc.querySelector('script[type="application/ld+json"]');
+
+    const h1s = Array.from(doc.querySelectorAll('h1'));
+    const h1Text = h1s[0] ? h1s[0].textContent.replace(/\s+/g, ' ').trim() : '';
+    const hasHeader = Boolean(doc.querySelector('header'));
+    const hasMain = Boolean(doc.querySelector('main'));
+    const hasFooter = Boolean(doc.querySelector('footer'));
+    const divOnclicks = doc.querySelectorAll('div[onclick], span[onclick]');
+    const domNodes = doc.querySelectorAll('*').length;
+
+    const imgs = Array.from(doc.querySelectorAll('img'));
+    const missingAltImgs = imgs.filter((img) => !img.hasAttribute('alt') || img.getAttribute('alt').trim() === '');
+    const missingDimImgs = imgs.filter((img) => !img.getAttribute('width') && !img.getAttribute('height') && !/aspect-ratio/i.test(img.getAttribute('style') || ''));
+    const heroImg = imgs[0] || null;
+    const heroLazyBad = Boolean(heroImg && (heroImg.getAttribute('loading') || '').toLowerCase() === 'lazy');
+    const heroHighPriority = Boolean(heroImg && (heroImg.getAttribute('fetchpriority') || '').toLowerCase() === 'high');
+
+    const headBlockingScripts = head
+      ? Array.from(head.querySelectorAll('script[src]')).filter((s) => !s.hasAttribute('defer') && !s.hasAttribute('async') && s.getAttribute('type') !== 'module')
+      : [];
+    const allScripts = Array.from(doc.querySelectorAll('script'));
+    const inlineScriptText = allScripts.map((s) => s.textContent || '').join('\n');
+    const hasCanvas = Boolean(doc.querySelector('canvas')) || /THREE\.|webgl/i.test(inlineScriptText);
+
+    const links = Array.from(doc.querySelectorAll('a'));
+    const unsafeBlankLinks = links.filter((a) => (a.getAttribute('target') || '').toLowerCase() === '_blank' && !/noopener/i.test(a.getAttribute('rel') || ''));
+
+    const inputs = Array.from(doc.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"]), textarea, select'));
+    const unlabeledInputs = inputs.filter((inp) => {
+      if (inp.getAttribute('aria-label') || inp.getAttribute('aria-labelledby')) return false;
+      if (inp.closest('label')) return false;
+      const id = inp.getAttribute('id');
+      if (id && doc.querySelector(`label[for="${CSS.escape ? CSS.escape(id) : id}"]`)) return false;
+      return true;
+    });
+
+    const buttons = Array.from(doc.querySelectorAll('button'));
+    const buttonsNoType = buttons.filter((b) => !b.getAttribute('type'));
+    const ctaTexts = [...buttons, ...links].map((el) => (el.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const vagueCtas = ctaTexts.filter((t) => /^(xem thêm|tìm hiểu thêm|click here|learn more|submit|gửi)$/i.test(t));
+
+    const colors = extractColorsFromText(allCssText);
+    const fonts = extractFontsFromText(code);
+    const hasCssVars = /--[a-z0-9-]+\s*:/i.test(allCssText);
+    const hasMediaQuery = /@media\s*\(/i.test(allCssText);
+    const hasFixedWidePx = /width\s*:\s*(9\d{2}|1\d{3})px/i.test(allCssText);
+    const hasOverflowHiddenHack = /overflow-x\s*:\s*hidden/i.test(allCssText);
+    const hasFocusVisible = /:focus-visible/i.test(allCssText);
+    const hasReducedMotion = /prefers-reduced-motion/i.test(allCssText);
+    const hasTransitionAll = /transition\s*:\s*all\b/i.test(allCssText);
+    const hasPreconnectFonts = /rel=["']preconnect["'][^>]*fonts\.googleapis|fonts\.gstatic/i.test(code);
+    const hasAiCliche = /(không chỉ .* mà còn|nâng tầm trải nghiệm|giải pháp toàn diện|đẳng cấp vượt trội)/i.test(bodyText);
+    const hasUnsafeJs = /\b(eval\s*\(|document\.write\s*\()/i.test(inlineScriptText);
+
+    // 1. Structure & Semantics (Room 1 & 5)
+    let sStructure = 100;
+    if (!hasDoctype) { sStructure -= 12; addFinding('warn', 'Phòng 5', 'web-frontend-builder', 'Thiếu khai báo <!DOCTYPE html> ở đầu tài liệu.'); }
+    if (!langAttr) { sStructure -= 12; addFinding('warn', 'Phòng 5', 'web-frontend-builder', 'Thẻ <html> thiếu thuộc tính lang="vi" cho trình đọc màn hình & SEO.'); }
+    if (!viewportMeta) { sStructure -= 22; addFinding('critical', 'Phòng 5', 'web-frontend-builder', 'Thiếu <meta name="viewport"> — web sẽ bị thu nhỏ vỡ bố cục trên điện thoại!'); }
+    if (!hasMain) { sStructure -= 14; addFinding('warn', 'Phòng 1', 'web-creative-director', 'Thiếu thẻ ngữ nghĩa <main> (cùng <header>/<footer>) làm rõ cấu trúc dòng đọc.'); }
+    if (h1s.length === 0) { sStructure -= 18; addFinding('critical', 'Phòng 1', 'web-creative-director', 'Trang chưa có thẻ <h1> làm tiêu đề chính.'); }
+    else if (h1s.length > 1) { sStructure -= 16; addFinding('warn', 'Phòng 1', 'web-creative-director', `Phát hiện ${h1s.length} thẻ <h1> — mỗi trang chỉ nên có đúng 1 <h1> duy nhất, còn lại dùng <h2>/<h3>.`); }
+    if (divOnclicks.length > 0) { sStructure -= 18; addFinding('critical', 'Phòng 5', 'web-frontend-builder', `Có ${divOnclicks.length} thẻ <div>/<span> gắn onclick giả nút bấm — cần đổi sang <button type="button"> chuẩn.`); }
+    if (hasDoctype && viewportMeta && hasMain && h1s.length === 1) {
+      addFinding('good', 'Phòng 5', 'web-frontend-builder', 'Cấu trúc HTML5 ngữ nghĩa cơ bản đạt chuẩn (DOCTYPE, viewport, <main>, 1 <h1>).');
+    }
+
+    // 2. Design System & Responsive CSS (Room 2 & 4)
+    let sDesign = 100;
+    if (!hasCssVars) { sDesign -= 18; addFinding('warn', 'Phòng 4', 'web-design-system-architect', 'Chưa tổ chức CSS Tokens (:root --primary, --bg, --ink…) nên khó đồng bộ giao diện & Dark Mode.'); }
+    if (hasFixedWidePx) { sDesign -= 24; addFinding('critical', 'Phòng 4', 'web-design-system-architect', 'Phát hiện chiều rộng cố định lớn (width: 900px–1999px) gây tràn ngang trên mobile 375px!'); }
+    if (!hasMediaQuery) { sDesign -= 18; addFinding('warn', 'Phòng 4', 'web-design-system-architect', 'Chưa có @media query responsive cho Tablet (768px) và Mobile (375px).'); }
+    if (hasOverflowHiddenHack) { sDesign -= 10; addFinding('warn', 'Phòng 4', 'web-design-system-architect', 'Dùng overflow-x: hidden có thể che giấu lỗi tràn layout thay vì dùng minmax(0, 1fr).'); }
+    if (fonts.length === 0 || (fonts.length === 1 && /^(arial|times|helvetica|sans-serif)$/i.test(fonts[0]))) {
+      sDesign -= 14;
+      addFinding('warn', 'Phòng 2', 'web-style-curator', 'Đang dùng font hệ thống mặc định (Arial/sans-serif) — nên nâng cấp cặp font hỗ trợ dấu tiếng Việt đẹp như Be Vietnam Pro + Plus Jakarta Sans.');
+    } else {
+      addFinding('good', 'Phòng 2', 'web-style-curator', `Đã nhận diện font chữ: ${fonts.join(', ')}.`);
+    }
+    if (inlineStyles.length >= 6) { sDesign -= 10; addFinding('warn', 'Phòng 4', 'web-design-system-architect', `Có ${inlineStyles.length} thẻ dùng inline style="" — nên gom về class CSS sạch.`); }
+    if (hasCssVars && hasMediaQuery && !hasFixedWidePx) {
+      addFinding('good', 'Phòng 4', 'web-design-system-architect', 'Hệ thống CSS đã có tokens và responsive breakpoints.');
+    }
+
+    // 3. Copy, CRO & SEO (Room 3)
+    let sSeo = 100;
+    if (!titleText) { sSeo -= 22; addFinding('critical', 'Phòng 3', 'web-copy-cro-strategist', 'Thiếu thẻ <title> — Google và tab trình duyệt không hiển thị tên trang.'); }
+    else if (titleText.length < 18 || titleText.length > 70) { sSeo -= 10; addFinding('warn', 'Phòng 3', 'web-copy-cro-strategist', `<title> hiện dài ${titleText.length} ký tự ("${titleText.slice(0, 45)}") — chuẩn SEO đẹp nhất là 35–60 ký tự.`); }
+    if (!descText) { sSeo -= 22; addFinding('critical', 'Phòng 3', 'web-copy-cro-strategist', 'Thiếu <meta name="description"> mô tả trang cho kết quả tìm kiếm Google.'); }
+    else if (descText.length < 60 || descText.length > 165) { sSeo -= 8; addFinding('warn', 'Phòng 3', 'web-copy-cro-strategist', `Meta description dài ${descText.length} ký tự — nên tinh gọn trong 120–155 ký tự.`); }
+    if (!ogTitle || !ogDesc) { sSeo -= 14; addFinding('warn', 'Phòng 3', 'web-copy-cro-strategist', 'Thiếu thẻ Open Graph (og:title, og:description) nên khi share link lên Facebook/Zalo sẽ thiếu ảnh & mô tả đẹp.'); }
+    if (hasAiCliche) { sSeo -= 14; addFinding('warn', 'Phòng 3', 'web-copy-cro-strategist', 'Phát hiện câu văn mẫu sáo rỗng ("Không chỉ… mà còn…", "nâng tầm trải nghiệm", "giải pháp toàn diện") — cần viết lại tự nhiên, sắc gọn hơn.'); }
+    if (vagueCtas.length > 0) { sSeo -= 12; addFinding('warn', 'Phòng 3', 'web-copy-cro-strategist', `Nút CTA còn chung chung (${vagueCtas.slice(0, 3).join(', ')}) — nên đổi sang động từ nêu rõ lợi ích như "Đặt bàn ngay", "Xem thực đơn".`); }
+    if (titleText && descText && ogTitle && !hasAiCliche) {
+      addFinding('good', 'Phòng 3', 'web-copy-cro-strategist', 'Bộ thẻ SEO cơ bản (Title, Meta Description, Open Graph) đầy đủ.');
+    }
+
+    // 4. Performance & Core Web Vitals (Room 5 & 7)
+    let sPerf = 100;
+    if (heroLazyBad) { sPerf -= 22; addFinding('critical', 'Phòng 5', 'web-frontend-builder', 'Ảnh đầu tiên (Hero LCP) đang gắn loading="lazy" làm chậm tốc độ hiển thị — cần đổi sang fetchpriority="high" và bỏ lazy!'); }
+    else if (heroImg && !heroHighPriority) { sPerf -= 10; addFinding('warn', 'Phòng 5', 'web-frontend-builder', 'Ảnh Hero đầu tiên chưa có fetchpriority="high" để ưu tiên tải LCP.'); }
+    if (missingDimImgs.length > 0) { sPerf -= 16; addFinding('warn', 'Phòng 5', 'web-frontend-builder', `${missingDimImgs.length}/${imgs.length} ảnh thiếu thuộc tính width/height dễ gây nhảy bố cục (CLS > 0).`); }
+    if (headBlockingScripts.length > 0) { sPerf -= 20; addFinding('critical', 'Phòng 5', 'web-frontend-builder', `Có ${headBlockingScripts.length} thẻ <script src> chặn render trong <head> — cần thêm defer hoặc async.`); }
+    if (/fonts\.googleapis\.com/i.test(code) && !hasPreconnectFonts) { sPerf -= 8; addFinding('warn', 'Phòng 5', 'web-frontend-builder', 'Dùng Google Fonts nhưng thiếu <link rel="preconnect"> giúp tải font nhanh hơn.'); }
+    if (domNodes > 1500) { sPerf -= 14; addFinding('warn', 'Phòng 5', 'web-frontend-builder', `Số lượng thẻ DOM khá lớn (${domNodes} phần tử) — nên tối giản cấu trúc để giữ INP mượt.`); }
+    if (hasCanvas && !/visibilitychange|document\.hidden/i.test(inlineScriptText)) {
+      sPerf -= 12;
+      addFinding('warn', 'Phòng 7', 'web-webgl-3d-artist', 'Phát hiện <canvas>/3D nhưng chưa tạm dừng animation khi chuyển tab (document.hidden).');
+    }
+    if (!heroLazyBad && headBlockingScripts.length === 0 && missingDimImgs.length === 0) {
+      addFinding('good', 'Phòng 5', 'web-frontend-builder', 'Không phát hiện lỗi chặn render LCP hoặc nhảy bố cục CLS nghiêm trọng.');
+    }
+
+    // 5. Motion & Micro-interactions (Room 6)
+    let sMotion = 100;
+    if (hasTransitionAll) { sMotion -= 28; addFinding('warn', 'Phòng 6', 'web-motion-engineer', 'CSS đang dùng "transition: all" — nên giới hạn chỉ animate transform & opacity để đạt 60fps mượt.'); }
+    if (!hasReducedMotion) { sMotion -= 24; addFinding('warn', 'Phòng 6', 'web-motion-engineer', 'Thiếu @media (prefers-reduced-motion: reduce) bảo vệ người nhạy cảm với chuyển động.'); }
+    if (!hasTransitionAll && hasReducedMotion) {
+      addFinding('good', 'Phòng 6', 'web-motion-engineer', 'Chuyển động tuân thủ GPU-only và hỗ trợ prefers-reduced-motion.');
+    }
+
+    // 6. Accessibility & Security (Room 8)
+    let sA11y = 100;
+    if (missingAltImgs.length > 0) { sA11y -= 20; addFinding('critical', 'Phòng 8', 'web-qa-polish-critic', `${missingAltImgs.length} hình ảnh thiếu thuộc tính alt mô tả (lỗi WCAG AA).`); }
+    if (unlabeledInputs.length > 0) { sA11y -= 20; addFinding('critical', 'Phòng 8', 'web-qa-polish-critic', `${unlabeledInputs.length} ô nhập liệu thiếu <label for> hoặc aria-label.`); }
+    if (!hasFocusVisible) { sA11y -= 16; addFinding('warn', 'Phòng 8', 'web-qa-polish-critic', 'Chưa thiết lập :focus-visible rõ ràng khi điều hướng bằng phím Tab.'); }
+    if (unsafeBlankLinks.length > 0) { sA11y -= 12; addFinding('warn', 'Phòng 8', 'web-qa-polish-critic', `${unsafeBlankLinks.length} liên kết target="_blank" thiếu rel="noopener noreferrer".`); }
+    if (buttonsNoType.length > 0) { sA11y -= 8; addFinding('warn', 'Phòng 8', 'web-qa-polish-critic', `${buttonsNoType.length} thẻ <button> chưa khai báo type="button" hoặc type="submit".`); }
+    if (hasUnsafeJs) { sA11y -= 25; addFinding('critical', 'Phòng 8', 'web-qa-polish-critic', 'Phát hiện eval() hoặc document.write() gây nguy cơ XSS.'); }
+    if (missingAltImgs.length === 0 && unlabeledInputs.length === 0 && hasFocusVisible && unsafeBlankLinks.length === 0 && !hasUnsafeJs) {
+      addFinding('good', 'Phòng 8', 'web-qa-polish-critic', 'Kiểm tra A11y (alt, label, focus-visible) và bảo mật link đạt chuẩn tốt.');
+    }
+
+    const clamp = (v) => Math.max(15, Math.min(100, Math.round(v)));
+    const pillars = {
+      structure: clamp(sStructure),
+      design: clamp(sDesign),
+      seo: clamp(sSeo),
+      perf: clamp(sPerf),
+      motion: clamp(sMotion),
+      a11y: clamp(sA11y),
+    };
+    const score = Math.round(
+      pillars.structure * 0.18 +
+      pillars.design * 0.18 +
+      pillars.seo * 0.18 +
+      pillars.perf * 0.18 +
+      pillars.motion * 0.10 +
+      pillars.a11y * 0.18
+    );
+
+    // Sort findings: critical first, then warn, then good
+    const sevRank = { critical: 0, warn: 1, good: 2 };
+    findings.sort((a, b) => sevRank[a.severity] - sevRank[b.severity]);
+
+    return {
+      mode: 'html',
+      score,
+      targetScore: Math.min(99, Math.max(92, score + 22)),
+      title: titleText || h1Text || meta.name || 'Trang web chưa đặt tên',
+      h1Text,
+      description: descText,
+      wordCount,
+      domNodes,
+      imageCount: imgs.length,
+      linkCount: links.length,
+      scriptCount: allScripts.length,
+      colors,
+      fonts,
+      sizeBytes,
+      pillars,
+      findings,
+      stats: {
+        hasDoctype,
+        langAttr,
+        hasViewport: Boolean(viewportMeta),
+        hasHeader,
+        hasMain,
+        hasFooter,
+        h1Count: h1s.length,
+        missingAlt: missingAltImgs.length,
+        missingDim: missingDimImgs.length,
+        heroLazyBad,
+        blockingScripts: headBlockingScripts.length,
+        unlabeledInputs: unlabeledInputs.length,
+        unsafeBlankLinks: unsafeBlankLinks.length,
+        divOnclicks: divOnclicks.length,
+        inlineStyleCount: inlineStyles.length,
+        hasFixedWidePx,
+        hasCssVars,
+        hasMediaQuery,
+        hasFocusVisible,
+        hasReducedMotion,
+        hasTransitionAll,
+        hasAiCliche,
+        vagueCtas: vagueCtas.slice(0, 4),
+        hasCanvas,
+        hasJsonLd: Boolean(jsonLd),
+      },
+    };
+  }
+
+  function buildUrlOnlyScan(urlInfo, note) {
+    const isHttps = urlInfo.url.startsWith('https://');
+    const findings = [
+      {
+        severity: isHttps ? 'good' : 'critical',
+        roomCode: 'Phòng 8',
+        agentId: 'web-qa-polish-critic',
+        message: isHttps
+          ? `Link đang dùng giao thức bảo mật HTTPS (${urlInfo.host}).`
+          : `Link chưa dùng HTTPS — cần chuyển sang HTTPS để bảo mật & chuẩn SEO Google.`,
+      },
+      {
+        severity: 'warn',
+        roomCode: 'Phòng 5',
+        agentId: 'web-frontend-builder',
+        message: 'Trình duyệt chặn đọc trực tiếp HTML từ domain ngoài do chính sách CORS. Mẹo: mở trang web → bấm Ctrl+U → Copy mã HTML dán vào tab "</> Dán Mã HTML" (hoặc tải file .html lên) để quét sâu DOM & tự động sinh bản tối ưu!',
+      },
+      {
+        severity: 'warn',
+        roomCode: 'Phòng 1',
+        agentId: 'web-creative-director',
+        message: `Cả 8 phòng đã nạp đầy đủ hồ sơ URL (${urlInfo.host}) để lên phương án tối ưu bố cục, màu sắc, SEO, tốc độ LCP & A11y.`,
+      },
+    ];
+    return {
+      mode: 'url',
+      score: isHttps ? 70 : 52,
+      targetScore: 95,
+      title: urlInfo.displayName,
+      h1Text: '',
+      description: note || '',
+      wordCount: 0,
+      domNodes: 0,
+      imageCount: 0,
+      linkCount: 0,
+      scriptCount: 0,
+      colors: [],
+      fonts: [],
+      sizeBytes: 0,
+      pillars: { structure: 70, design: 70, seo: 68, perf: 70, motion: 70, a11y: isHttps ? 74 : 50 },
+      findings,
+      stats: { isHttps, corsBlocked: true },
+    };
+  }
+
+  function optimizeWebHtml(rawHtml, beforeScan, meta = {}) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(String(rawHtml || ''), 'text/html');
+    const changes = [];
+    const htmlNode = doc.documentElement;
+    const head = doc.head || doc.createElement('head');
+    const body = doc.body || doc.createElement('body');
+    if (!doc.head) htmlNode.insertBefore(head, body);
+
+    // 1. Language & charset & viewport
+    if (!htmlNode.getAttribute('lang')) {
+      htmlNode.setAttribute('lang', 'vi');
+      changes.push('Phòng 5: Bổ sung thuộc tính lang="vi" cho thẻ <html>');
+    }
+    if (!head.querySelector('meta[charset]')) {
+      const mc = doc.createElement('meta');
+      mc.setAttribute('charset', 'UTF-8');
+      head.prepend(mc);
+      changes.push('Phòng 5: Thêm <meta charset="UTF-8"> chuẩn hiển thị dấu tiếng Việt');
+    }
+    if (!head.querySelector('meta[name="viewport"]')) {
+      const mv = doc.createElement('meta');
+      mv.setAttribute('name', 'viewport');
+      mv.setAttribute('content', 'width=device-width, initial-scale=1.0');
+      head.appendChild(mv);
+      changes.push('Phòng 5: Thêm <meta name="viewport"> khắc phục vỡ bố cục trên điện thoại');
+    }
+
+    // 2. SEO Title, Description & Open Graph
+    const h1El = doc.querySelector('h1');
+    const firstP = doc.querySelector('p');
+    const cleanBrand = (beforeScan?.title || meta.name || humanizeSlug(worldState.project)).replace(/\.html?$/i, '').trim();
+    let titleEl = head.querySelector('title');
+    if (!titleEl) {
+      titleEl = doc.createElement('title');
+      titleEl.textContent = `${cleanBrand} — Chuyên nghiệp, Tối ưu trải nghiệm`;
+      head.appendChild(titleEl);
+      changes.push('Phòng 3: Tạo thẻ <title> chuẩn SEO (40–60 ký tự)');
+    } else if (titleEl.textContent.trim().length < 22) {
+      titleEl.textContent = `${titleEl.textContent.trim()} — Trải nghiệm tinh gọn & chuyên nghiệp`;
+      changes.push('Phòng 3: Mở rộng <title> đạt độ dài tối ưu cho Google');
+    }
+
+    let descMeta = head.querySelector('meta[name="description"]');
+    const derivedDesc = (
+      (firstP ? firstP.textContent.replace(/\s+/g, ' ').trim() : '') ||
+      `Khám phá ${cleanBrand} với giao diện sáng rõ, tốc độ tải nhanh và trải nghiệm mượt mà trên cả máy tính lẫn điện thoại.`
+    ).slice(0, 155);
+    if (!descMeta) {
+      descMeta = doc.createElement('meta');
+      descMeta.setAttribute('name', 'description');
+      descMeta.setAttribute('content', derivedDesc.length < 70 ? `${derivedDesc} Trải nghiệm chuẩn mực, dễ thao tác trên mọi thiết bị.` : derivedDesc);
+      head.appendChild(descMeta);
+      changes.push('Phòng 3: Bổ sung <meta name="description"> chuẩn 120–155 ký tự');
+    }
+    if (!head.querySelector('meta[property="og:title"]')) {
+      const ogT = doc.createElement('meta');
+      ogT.setAttribute('property', 'og:title');
+      ogT.setAttribute('content', titleEl.textContent.trim());
+      head.appendChild(ogT);
+      const ogD = doc.createElement('meta');
+      ogD.setAttribute('property', 'og:description');
+      ogD.setAttribute('content', descMeta.getAttribute('content') || derivedDesc);
+      head.appendChild(ogD);
+      const ogType = doc.createElement('meta');
+      ogType.setAttribute('property', 'og:type');
+      ogType.setAttribute('content', 'website');
+      head.appendChild(ogType);
+      changes.push('Phòng 3: Thêm bộ thẻ Open Graph (og:title, og:description, og:type) để chia sẻ link đẹp mắt');
+    }
+
+    // 3. Vietnamese-friendly Google Fonts + preconnect
+    const hasGoogleFonts = Boolean(head.querySelector('link[href*="fonts.googleapis.com"]'));
+    if (!head.querySelector('link[rel="preconnect"][href*="fonts.googleapis.com"]')) {
+      const p1 = doc.createElement('link');
+      p1.rel = 'preconnect'; p1.href = 'https://fonts.googleapis.com';
+      const p2 = doc.createElement('link');
+      p2.rel = 'preconnect'; p2.href = 'https://fonts.gstatic.com'; p2.crossOrigin = 'anonymous';
+      head.append(p1, p2);
+    }
+    if (!hasGoogleFonts) {
+      const fontLink = doc.createElement('link');
+      fontLink.rel = 'stylesheet';
+      fontLink.href = 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap';
+      head.appendChild(fontLink);
+      changes.push('Phòng 2: Nâng cấp cặp font tiếng Việt (Be Vietnam Pro + Plus Jakarta Sans) kèm preconnect + display=swap');
+    }
+
+    // 4. Normalize multiple H1 tags -> single H1
+    const allH1s = Array.from(doc.querySelectorAll('h1'));
+    if (allH1s.length > 1) {
+      for (let i = 1; i < allH1s.length; i++) {
+        const oldH1 = allH1s[i];
+        const h2 = doc.createElement('h2');
+        for (const attr of Array.from(oldH1.attributes)) h2.setAttribute(attr.name, attr.value);
+        h2.innerHTML = oldH1.innerHTML;
+        oldH1.replaceWith(h2);
+      }
+      changes.push(`Phòng 1: Chuẩn hóa ${allH1s.length} thẻ <h1> về đúng 1 <h1> duy nhất (đổi ${allH1s.length - 1} thẻ phụ sang <h2>)`);
+    }
+
+    // 5. Semantic <main> landmark + Skip link
+    if (!doc.querySelector('main')) {
+      const mainEl = doc.createElement('main');
+      mainEl.id = 'main-content';
+      const children = Array.from(body.childNodes);
+      for (const node of children) {
+        if (node.nodeType === 1 && (node.tagName === 'HEADER' || node.tagName === 'FOOTER' || node.tagName === 'SCRIPT')) continue;
+        mainEl.appendChild(node);
+      }
+      const footerEl = body.querySelector(':scope > footer');
+      if (footerEl) body.insertBefore(mainEl, footerEl);
+      else body.appendChild(mainEl);
+      changes.push('Phòng 1 & 5: Bọc nội dung chính vào thẻ ngữ nghĩa <main id="main-content">');
+    } else if (!doc.querySelector('main').id) {
+      doc.querySelector('main').id = 'main-content';
+    }
+    if (!doc.querySelector('.xuong-skip-link')) {
+      const skip = doc.createElement('a');
+      skip.className = 'xuong-skip-link';
+      skip.href = '#main-content';
+      skip.textContent = 'Bỏ qua tới nội dung chính';
+      body.prepend(skip);
+      changes.push('Phòng 8: Thêm liên kết "Bỏ qua tới nội dung chính" cho điều hướng bàn phím');
+    }
+
+    // 6. Optimize images (Hero LCP + CLS dimensions + alt)
+    const imgs = Array.from(doc.querySelectorAll('img'));
+    let imgFixes = 0;
+    imgs.forEach((img, idx) => {
+      if (idx === 0) {
+        if ((img.getAttribute('loading') || '').toLowerCase() === 'lazy') {
+          img.removeAttribute('loading');
+          imgFixes++;
+        }
+        if (!img.getAttribute('fetchpriority')) {
+          img.setAttribute('fetchpriority', 'high');
+          imgFixes++;
+        }
+      } else if (!img.getAttribute('loading')) {
+        img.setAttribute('loading', 'lazy');
+      }
+      if (!img.getAttribute('decoding')) img.setAttribute('decoding', 'async');
+      if (!img.getAttribute('alt') || !img.getAttribute('alt').trim()) {
+        img.setAttribute('alt', idx === 0 ? `Hình ảnh nổi bật của ${cleanBrand}` : `Hình minh họa ${idx + 1} — ${cleanBrand}`);
+        imgFixes++;
+      }
+      if (!img.getAttribute('width') && !img.getAttribute('height')) {
+        img.setAttribute('width', '800');
+        img.setAttribute('height', '450');
+      }
+    });
+    if (imgFixes > 0) {
+      changes.push(`Phòng 5 & 8: Tối ưu ${imgs.length} ảnh (Hero fetchpriority="high", bỏ lazy sai chỗ, bổ sung alt & kích thước chống CLS)`);
+    }
+
+    // 7. Upgrade clickable div/span[onclick], buttons, unlabeled inputs, and _blank links
+    const fakeBtns = Array.from(doc.querySelectorAll('div[onclick], span[onclick]'));
+    if (fakeBtns.length > 0) {
+      fakeBtns.forEach((el) => {
+        const btn = doc.createElement('button');
+        btn.type = 'button';
+        for (const attr of Array.from(el.attributes)) btn.setAttribute(attr.name, attr.value);
+        btn.innerHTML = el.innerHTML;
+        el.replaceWith(btn);
+      });
+      changes.push(`Phòng 5: Chuyển ${fakeBtns.length} thẻ <div>/<span> gắn onclick sang thẻ <button type="button"> chuẩn`);
+    }
+
+    let btnTypeCount = 0;
+    doc.querySelectorAll('button:not([type])').forEach((b) => {
+      b.setAttribute('type', b.closest('form') ? 'submit' : 'button');
+      btnTypeCount++;
+    });
+    if (btnTypeCount > 0) changes.push(`Phòng 8: Bổ sung type rõ ràng cho ${btnTypeCount} nút <button>`);
+
+    let relFixCount = 0;
+    doc.querySelectorAll('a[target="_blank"]').forEach((a) => {
+      const rel = a.getAttribute('rel') || '';
+      if (!/noopener/i.test(rel)) {
+        a.setAttribute('rel', `${rel} noopener noreferrer`.trim());
+        relFixCount++;
+      }
+    });
+    if (relFixCount > 0) changes.push(`Phòng 8: Bảo mật ${relFixCount} link mở tab mới bằng rel="noopener noreferrer"`);
+
+    let labelFixCount = 0;
+    doc.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"]), textarea, select').forEach((inp, idx) => {
+      const hasLabel = Boolean(inp.getAttribute('aria-label') || inp.getAttribute('aria-labelledby') || inp.closest('label') || (inp.id && doc.querySelector(`label[for="${inp.id}"]`)));
+      if (!hasLabel) {
+        const hint = inp.getAttribute('placeholder') || inp.getAttribute('name') || `Trường nhập ${idx + 1}`;
+        inp.setAttribute('aria-label', hint);
+        labelFixCount++;
+      }
+    });
+    if (labelFixCount > 0) changes.push(`Phòng 8: Gắn nhãn truy cập aria-label cho ${labelFixCount} ô nhập liệu`);
+
+    // 8. Defer blocking head scripts
+    const blockingHeadScripts = Array.from(head.querySelectorAll('script[src]')).filter((s) => !s.hasAttribute('defer') && !s.hasAttribute('async') && s.getAttribute('type') !== 'module');
+    if (blockingHeadScripts.length > 0) {
+      blockingHeadScripts.forEach((s) => s.setAttribute('defer', ''));
+      changes.push(`Phòng 5: Thêm defer cho ${blockingHeadScripts.length} script ngoài trong <head> để không chặn LCP`);
+    }
+
+    // 9. Clean transition: all & fixed-width px overflow inside existing <style> tags
+    let cssCleanCount = 0;
+    doc.querySelectorAll('style').forEach((st) => {
+      let css = st.textContent || '';
+      const beforeCss = css;
+      css = css.replace(/transition\s*:\s*all\s+([^;}{]+)/gi, 'transition: transform $1, opacity $1, background-color $1, border-color $1');
+      css = css.replace(/(\bwidth\s*:\s*)(9\d{2}|1\d{3})px/gi, 'max-width: $2px; width: 100%');
+      if (css !== beforeCss) {
+        st.textContent = css;
+        cssCleanCount++;
+      }
+    });
+    if (cssCleanCount > 0) {
+      changes.push('Phòng 4 & 6: Thay "transition: all" sang GPU-only & đổi fixed width (900px+) sang max-width + width: 100% chống tràn mobile');
+    }
+
+    // 10. Polish vague CTAs if detected on own demo/landing
+    let ctaPolished = 0;
+    const primaryCtaReplacement = inferWebContext(worldState.project, cleanBrand).primaryCta;
+    doc.querySelectorAll('button, a.btn, .btn').forEach((el) => {
+      const txt = (el.textContent || '').trim();
+      if (/^(xem thêm|click here|learn more)$/i.test(txt)) {
+        el.textContent = primaryCtaReplacement;
+        ctaPolished++;
+      } else if (/^tìm hiểu thêm$/i.test(txt)) {
+        el.textContent = 'Xem chi tiết & bảng giá';
+        ctaPolished++;
+      }
+    });
+    if (ctaPolished > 0) {
+      changes.push(`Phòng 3: Nâng cấp ${ctaPolished} nút CTA chung chung sang lời kêu gọi hành động rõ ràng hơn`);
+    }
+
+    // 11. Inject clean, non-destructive Pro Design System, A11y, Motion & Mobile Polish stylesheet
+    const detectedAccent = (beforeScan?.colors || []).find((c) => !/^#(FFF|FFFFFF|000|000000|F[0-9A-F]{5}|E[0-9A-F]{5}|333333|777777|111111)$/i.test(c)) || '#2563EB';
+    const existingUpgrade = doc.getElementById('xuong-agent-pro-upgrade');
+    if (existingUpgrade) existingUpgrade.remove();
+    const upgradeStyle = doc.createElement('style');
+    upgradeStyle.id = 'xuong-agent-pro-upgrade';
+    upgradeStyle.textContent = `
+/* === XƯỞNG TẠO WEB 8 PHÒNG — PRO OPTIMIZATION LAYER === */
+:root {
+  --xuong-primary: ${detectedAccent};
+  --xuong-surface: #FFFFFF;
+  --xuong-ink: #0F172A;
+  --xuong-ink-soft: #475569;
+  --xuong-radius: 14px;
+  --xuong-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --xuong-target: 40px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  line-height: 1.62;
+  color: var(--xuong-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+p, li { text-wrap: pretty; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+a, button { touch-action: manipulation; }
+button, .btn, input[type="submit"] {
+  min-height: var(--xuong-target);
+  transition: transform 160ms var(--xuong-ease), opacity 160ms var(--xuong-ease), box-shadow 200ms var(--xuong-ease);
+}
+button:hover, .btn:hover { transform: translateY(-1px); }
+button:active, .btn:active { transform: scale(0.98); }
+:focus-visible {
+  outline: 2.5px solid var(--xuong-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.xuong-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 10px;
+  z-index: 9999;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+}
+.xuong-skip-link:focus { left: 12px; }
+@media (pointer: coarse) { :root { --xuong-target: 44px; } }
+@media (max-width: 768px) {
+  .grid, .row, .columns, .cards { flex-direction: column !important; grid-template-columns: minmax(0, 1fr) !important; }
+  .top, header, nav { flex-wrap: wrap; gap: 10px; }
+  .hero, section, main > div { max-width: 100% !important; padding-left: 16px !important; padding-right: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+`;
+    head.appendChild(upgradeStyle);
+    changes.push('Phòng 4, 6 & 8: Bổ sung lớp CSS Pro (Tokens, Typography tiếng Việt, :focus-visible, Mobile 375px safe layout, GPU micro-motion & prefers-reduced-motion)');
+
+    const commentBanner = `<!--\n  TỐI ƯU TỰ ĐỘNG BỞI XƯỞNG TẠO WEB 8 PHÒNG (${new Date().toLocaleString('vi-VN')})\n  Dự án: ${worldState.project}\n  Các hạng mục đã nâng cấp:\n${changes.map((c) => `  - ${c}`).join('\n')}\n-->\n`;
+    const optimizedHtml = `<!DOCTYPE html>\n${commentBanner}${htmlNode.outerHTML}`;
+    const afterScan = scanWebHtml(optimizedHtml, { name: `${cleanBrand} (Đã tối ưu)`, fileExt: 'html' });
+    return {
+      optimizedHtml,
+      beforeScan: beforeScan || scanWebHtml(rawHtml, meta),
+      afterScan,
+      changes,
+      filename: `${sanitizeProjectSlug(cleanBrand) || 'web'}-optimized.html`,
+    };
+  }
+
+  function parseWebUrl(raw) {
+    const trimmed = String(raw || '').trim();
+    if (!trimmed) return { ok: false, error: 'Hãy dán đường dẫn website của bạn hoặc web mẫu (ví dụ: https://example.com).' };
+    const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    let u;
+    try {
+      u = new URL(candidate);
+    } catch {
+      return { ok: false, error: 'Đường dẫn chưa hợp lệ. Hãy kiểm tra lại định dạng https://tenweb.com.' };
+    }
+    if (!['http:', 'https:'].includes(u.protocol) || !u.hostname.includes('.')) {
+      return { ok: false, error: 'Vui lòng nhập đầy đủ tên miền website hợp lệ (ví dụ: https://tenmien.com).' };
+    }
+    const pathTail = u.pathname && u.pathname !== '/' ? u.pathname.replace(/\/+$/, '').slice(0, 32) : '';
+    return {
+      ok: true,
+      url: u.href,
+      host: u.hostname,
+      displayName: `${u.hostname}${pathTail}`,
+    };
+  }
+
+  async function tryFetchWebHtml(url) {
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+    try {
+      const res = await fetch(url, { mode: 'cors', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined });
+      if (timer) clearTimeout(timer);
+      if (!res.ok) return null;
+      const ctype = (res.headers.get('content-type') || '').toLowerCase();
+      if (ctype && !ctype.includes('text/html') && !ctype.includes('text/plain') && !ctype.includes('application/xhtml')) return null;
+      const text = await res.text();
+      if (text && text.length > 40 && /<[a-z][\s\S]*>/i.test(text)) return text;
+      return null;
+    } catch {
+      if (timer) clearTimeout(timer);
+      return null;
+    }
+  }
+
+  function announceSr(text) {
+    if (!srAnnouncer) return;
+    srAnnouncer.textContent = '';
+    setTimeout(() => { srAnnouncer.textContent = text; }, 80);
+  }
+
+  function setFieldError(inputEl, errorEl, msg) {
+    if (!inputEl || !errorEl) return;
+    const errId = errorEl.id;
+    const ids = (inputEl.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errId);
+    if (msg) {
+      errorEl.textContent = msg;
+      errorEl.hidden = false;
+      inputEl.setAttribute('aria-invalid', 'true');
+      ids.push(errId);
+      inputEl.setAttribute('aria-describedby', ids.join(' '));
+      announceSr(msg);
+    } else {
+      errorEl.textContent = '';
+      errorEl.hidden = true;
+      inputEl.setAttribute('aria-invalid', 'false');
+      if (ids.length) inputEl.setAttribute('aria-describedby', ids.join(' '));
+      else inputEl.removeAttribute('aria-describedby');
+    }
+  }
+
+  function getScoreClass(score) {
+    if (score >= 85) return 'is-high';
+    if (score >= 65) return 'is-mid';
+    return 'is-low';
+  }
+
+  function getScoreTagClass(score) {
+    if (score >= 85) return 'is-score-high';
+    if (score >= 65) return 'is-score-mid';
+    return 'is-score-low';
+  }
+
+  function getPillarColor(val) {
+    if (val >= 85) return '#16A34A';
+    if (val >= 65) return '#D97706';
+    return '#DC2626';
+  }
+
+  function addWebItem(item, rawCode = '') {
+    const list = getProjectWebs(worldState.project);
+    if (rawCode) runtimeRawCodeMap.set(item.id, rawCode);
+    list.unshift(item);
+    activeWebSourceId = item.id;
+    savePublicWebs();
+    renderWebHub();
+  }
+
+  function removeWebItem(itemId) {
+    const list = getProjectWebs(worldState.project);
+    const idx = list.findIndex((x) => x.id === itemId);
+    if (idx < 0) return;
+    const removed = list.splice(idx, 1)[0];
+    runtimeRawCodeMap.delete(itemId);
+    if (activeWebSourceId === itemId) activeWebSourceId = list[0]?.id || null;
+    savePublicWebs();
+    renderWebHub();
+    addLog('studio', `Đã gỡ "${removed.name}" khỏi danh sách quét.`);
+    showToast(`Đã gỡ "${removed.name}"`, 'info');
+  }
+
+  function clearProjectWebs() {
+    const list = getProjectWebs(worldState.project);
+    list.forEach((item) => runtimeRawCodeMap.delete(item.id));
+    projectWebsMap[worldState.project] = [];
+    activeWebSourceId = null;
+    savePublicWebs();
+    renderWebHub();
+    addLog('studio', `Đã xoá toàn bộ web đã nạp của dự án "${worldState.project}".`);
+    showToast('Đã xoá danh sách web đã nạp.', 'info');
+  }
+
+  async function addLocalWebFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    const role = getSelectedWebRole();
+    let added = 0;
+    for (const file of files) {
+      const ext = (file.name.split('.').pop() || 'html').toLowerCase();
+      if (!['html', 'htm', 'css', 'js', 'jsx', 'tsx', 'vue', 'svg', 'json', 'txt'].includes(ext)) continue;
+      let text = '';
+      try { text = await file.text(); } catch { continue; }
+      const scan = scanWebHtml(text, { name: file.name, fileExt: ext, sizeBytes: file.size });
+      const item = {
+        id: `web-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        role,
+        inputKind: 'file',
+        name: file.name,
+        url: '',
+        note: '',
+        fileExt: ext,
+        sizeBytes: file.size,
+        hasCode: true,
+        rawCode: text.length <= MAX_PERSIST_HTML_LEN ? text : '',
+        scan,
+        addedAt: new Date().toISOString(),
+      };
+      addWebItem(item, text);
+      added++;
+    }
+    if (added > 0) {
+      const active = getActiveWebItem();
+      const roleVi = role === 'own' ? 'Web tôi tạo' : 'Web mẫu';
+      addLog('studio', `Đã nạp & quét ${added} file (${roleVi}) — Điểm hiện tại: ${active?.scan?.score ?? '--'}/100.`);
+      showToast(`Đã quét xong ${added} file! Điểm hiện tại: ${active?.scan?.score ?? '--'}/100`, 'success');
+    } else {
+      showToast('Hãy chọn file .html, .css, .js, .jsx, .tsx hoặc .svg.', 'warn');
+    }
+  }
+
+  function renderWebHub() {
+    const list = getProjectWebs(worldState.project);
+    const active = getActiveWebItem();
+
+    if (webCountBadge) {
+      webCountBadge.textContent = list.length ? `${list.length} web đã nạp` : 'Chưa nạp web';
+    }
+    if (clearWebSourcesBtn) {
+      clearWebSourcesBtn.hidden = list.length === 0;
+    }
+
+    // Update right-hand aside summary bar
+    if (asideWebBar && asideWebSummary && jumpToWebHubBtn) {
+      if (active) {
+        asideWebBar.classList.add('has-web');
+        const critCount = (active.scan?.findings || []).filter((f) => f.severity !== 'good').length;
+        const roleShort = active.role === 'own' ? 'Tối ưu web' : 'Học web mẫu';
+        asideWebSummary.textContent = `🔍 ${roleShort}: ${active.name} (${active.scan?.score ?? '--'}/100 · ${critCount} điểm cần nâng cấp)`;
+        jumpToWebHubBtn.textContent = 'Xem báo cáo ↓';
+      } else {
+        asideWebBar.classList.remove('has-web');
+        asideWebSummary.textContent = '🔍 Chưa nạp web cần scan / tối ưu';
+        jumpToWebHubBtn.textContent = 'Đưa web vào ↓';
+      }
+    }
+
+    // Render live Scan Report for active item
+    if (webScanReport) {
+      if (!active || !active.scan) {
+        webScanReport.hidden = true;
+      } else {
+        webScanReport.hidden = false;
+        const sc = active.scan;
+        const rawCode = getRawCodeForItem(active);
+        const canAutoOptimize = Boolean(rawCode && sc.mode === 'html');
+
+        scanScoreValue.textContent = String(sc.score);
+        scanScoreRing.className = `scan-score-ring ${getScoreClass(sc.score)}`;
+        const roleLabel = active.role === 'own' ? 'Web của bạn' : 'Web mẫu tham khảo';
+        scanActiveTitle.textContent = `${sc.title || active.name}`;
+        scanTargetBadge.textContent = active.role === 'own'
+          ? `Mục tiêu sau tối ưu: ${sc.targetScore}/100`
+          : `Học gu & nâng cấp lên ${sc.targetScore}/100`;
+
+        const issueCount = (sc.findings || []).filter((f) => f.severity === 'critical').length;
+        const warnCount = (sc.findings || []).filter((f) => f.severity === 'warn').length;
+        scanMetaLine.textContent = `${roleLabel} · ${issueCount} lỗi nghiêm trọng · ${warnCount} gợi ý tối ưu${active.note ? ` · Ghi chú: "${active.note}"` : ''}`;
+
+        const chips = [];
+        if (sc.domNodes) chips.push(`<span class="scan-metric-chip">Thẻ DOM: <strong>${sc.domNodes}</strong></span>`);
+        if (sc.imageCount) chips.push(`<span class="scan-metric-chip">Ảnh: <strong>${sc.imageCount}</strong></span>`);
+        if (sc.sizeBytes) chips.push(`<span class="scan-metric-chip">Dung lượng: <strong>${formatBytes(sc.sizeBytes)}</strong></span>`);
+        if (sc.fonts && sc.fonts.length) chips.push(`<span class="scan-metric-chip">Font: <strong>${escapeHtml(sc.fonts.slice(0, 2).join(', '))}</strong></span>`);
+        if (sc.colors && sc.colors.length) {
+          const swatches = sc.colors.slice(0, 6).map((c) => `<span class="scan-swatch" style="background:${escapeHtml(c)}" title="${escapeHtml(c)}"></span>`).join('');
+          chips.push(`<span class="scan-metric-chip">Màu quét được: <span class="scan-swatch-list">${swatches}</span></span>`);
+        }
+        if (active.url) chips.push(`<span class="scan-metric-chip">URL: <strong>${escapeHtml(active.url.replace(/^https?:\/\//, '').slice(0, 38))}</strong></span>`);
+        scanMetricsRow.innerHTML = chips.join('');
+
+        const pillarMeta = [
+          ['structure', 'P1&5 · Cấu trúc'],
+          ['design', 'P2&4 · Thẩm mỹ'],
+          ['seo', 'P3 · Nội dung SEO'],
+          ['perf', 'P5&7 · Tốc độ LCP'],
+          ['motion', 'P6 · Chuyển động'],
+          ['a11y', 'P8 · A11y & Bảo mật'],
+        ];
+        scanPillarsGrid.innerHTML = pillarMeta.map(([key, label]) => {
+          const val = sc.pillars?.[key] ?? 70;
+          return `
+            <div class="scan-pillar">
+              <div class="scan-pillar-head"><span>${label}</span><span>${val}%</span></div>
+              <div class="scan-pillar-bar"><div class="scan-pillar-fill" style="width:${val}%;background:${getPillarColor(val)}"></div></div>
+            </div>`;
+        }).join('');
+
+        scanFindingsList.innerHTML = (sc.findings || []).map((f) => {
+          const icon = f.severity === 'critical' ? '🔴' : f.severity === 'warn' ? '🟡' : '🟢';
+          const cls = f.severity === 'critical' ? 'is-critical' : f.severity === 'warn' ? 'is-warn' : 'is-good';
+          return `<li class="scan-finding ${cls}"><span aria-hidden="true">${icon}</span><span class="scan-room-tag">${escapeHtml(f.roomCode)}</span><span class="scan-finding-text">${escapeHtml(f.message)}</span></li>`;
+        }).join('');
+
+        if (openOptimizePreviewBtn) {
+          openOptimizePreviewBtn.hidden = !canAutoOptimize;
+        }
+      }
+    }
+
+    // Render list of attached webs
+    if (webSourceList) {
+      if (!list.length) {
+        webSourceList.innerHTML = '<li class="web-empty">Chưa có web nào được nạp cho dự án này. Bạn có thể kéo thả file <strong>.html</strong>, dán link web, dán mã HTML hoặc bấm nút <strong>✨ Thử web mẫu có lỗi</strong> ở góc trên để xem 8 phòng scan &amp; tối ưu ngay!</li>';
+      } else {
+        webSourceList.innerHTML = list.map((item) => {
+          const isAct = active && item.id === active.id;
+          const sc = item.scan || { score: 70, findings: [] };
+          const roleBadge = item.role === 'own'
+            ? '<span class="web-tag is-own">🛠 Web tôi tạo</span>'
+            : '<span class="web-tag is-ref">✨ Web mẫu</span>';
+          const scoreBadge = `<span class="web-tag ${getScoreTagClass(sc.score)}">${sc.score}/100</span>`;
+          const thumbText = item.inputKind === 'url' ? 'URL' : (item.fileExt || 'HTML').toUpperCase().slice(0, 4);
+          const rawCode = getRawCodeForItem(item);
+          const canOpt = Boolean(rawCode && sc.mode === 'html');
+          const subParts = [];
+          if (item.url) subParts.push(item.url);
+          if (item.sizeBytes) subParts.push(formatBytes(item.sizeBytes));
+          const issues = (sc.findings || []).filter((f) => f.severity !== 'good').length;
+          subParts.push(`${issues} hạng mục cần tối ưu`);
+          if (item.note) subParts.push(`Ghi chú: ${item.note}`);
+          return `
+            <li class="web-item ${isAct ? 'is-active' : ''}" data-web-id="${escapeHtml(item.id)}">
+              <div class="web-item-main" data-web-select="${escapeHtml(item.id)}" role="button" tabindex="0" aria-label="Chọn xem báo cáo quét của ${escapeHtml(item.name)}">
+                <div class="web-thumb ${item.role === 'own' ? 'is-own' : 'is-ref'}" aria-hidden="true">${escapeHtml(thumbText)}</div>
+                <div class="web-meta-col">
+                  <div class="web-title-row">
+                    <span class="web-name">${escapeHtml(item.name)}</span>
+                    ${roleBadge}
+                    ${scoreBadge}
+                  </div>
+                  <span class="web-sub">${escapeHtml(subParts.join(' · '))}</span>
+                </div>
+              </div>
+              <div class="web-item-actions">
+                ${canOpt ? `<button type="button" class="web-act-btn is-primary" data-web-opt="${escapeHtml(item.id)}">✨ Tối ưu &amp; Xem</button>` : ''}
+                ${item.url ? `<a class="web-act-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Mở link ↗</a>` : ''}
+                <button type="button" class="web-act-btn is-danger" data-web-del="${escapeHtml(item.id)}" aria-label="Xoá ${escapeHtml(item.name)}">Xoá</button>
+              </div>
+            </li>`;
+        }).join('');
+
+        webSourceList.querySelectorAll('[data-web-select]').forEach((el) => {
+          const selectFn = () => {
+            activeWebSourceId = el.dataset.webSelect;
+            renderWebHub();
+          };
+          el.addEventListener('click', selectFn);
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectFn(); }
+          });
+        });
+        webSourceList.querySelectorAll('[data-web-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeWebSourceId = btn.dataset.webOpt;
+            renderWebHub();
+            openOptimizeDialogForActive();
+          });
+        });
+        webSourceList.querySelectorAll('[data-web-del]').forEach((btn) => {
+          btn.addEventListener('click', () => removeWebItem(btn.dataset.webDel));
+        });
+      }
+    }
+  }
+
+  function applyOptViewUI() {
+    document.querySelectorAll('[data-opt-view]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.optView === currentOptView));
+    });
+    document.querySelectorAll('[data-opt-device]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.optDevice === currentOptDevice));
+    });
+    if (!optPreviewStage || !optBeforePane || !optAfterPane || !optCodeSection) return;
+    const isCode = currentOptView === 'code';
+    optPreviewStage.hidden = isCode;
+    optCodeSection.hidden = !isCode;
+    if (!isCode) {
+      optPreviewStage.classList.toggle('is-single', currentOptView !== 'split');
+      optBeforePane.hidden = currentOptView === 'after';
+      optAfterPane.hidden = currentOptView === 'before';
+    }
+    const isMobile = currentOptDevice === 'mobile';
+    optBeforeShell.classList.toggle('is-mobile', isMobile);
+    optAfterShell.classList.toggle('is-mobile', isMobile);
+  }
+
+  function openOptimizeDialogForActive() {
+    const active = getActiveWebItem();
+    if (!active) return showToast('Hãy nạp 1 trang web trước khi tối ưu.', 'warn');
+    const rawCode = getRawCodeForItem(active);
+    if (!rawCode || active.scan?.mode !== 'html') {
+      return showToast('Chức năng xem & tải bản tối ưu tự động cần mã HTML. Hãy dán mã HTML hoặc tải file .html lên nhé!', 'warn');
+    }
+    hideToast();
+    currentOptResult = optimizeWebHtml(rawCode, active.scan, { name: active.name, fileExt: active.fileExt });
+    const beforeScore = currentOptResult.beforeScan.score;
+    const afterScore = currentOptResult.afterScan.score;
+    const delta = afterScore - beforeScore;
+
+    webOptTitle.textContent = `Tối ưu web: ${active.name}`;
+    webOptSubtitle.textContent = active.role === 'own'
+      ? 'Bản nâng cấp tự động giữ nguyên nội dung của bạn và vá các lỗi SEO, Responsive Mobile, LCP, A11y & Typography.'
+      : 'Bản nâng cấp dựa trên cấu trúc web mẫu để bạn xem trực tiếp tiêu chuẩn sau khi tối ưu bởi 8 phòng.';
+    optScoreDelta.textContent = `Điểm gốc ${beforeScore}/100 → Sau tối ưu ${afterScore}/100 (${delta >= 0 ? `+${delta}` : delta} điểm)`;
+    optBeforeScoreLabel.textContent = `${beforeScore}/100`;
+    optAfterScoreLabel.textContent = `${afterScore}/100`;
+
+    optBeforeFrame.srcdoc = rawCode;
+    optAfterFrame.srcdoc = currentOptResult.optimizedHtml;
+    optChangesList.innerHTML = currentOptResult.changes.map((c) => `<li>✓ ${escapeHtml(c)}</li>`).join('');
+    optCodePreview.textContent = currentOptResult.optimizedHtml;
+
+    currentOptView = 'split';
+    applyOptViewUI();
+    webOptimizeDialog.showModal();
+    addLog('studio', `Đã tạo bản tối ưu cho "${active.name}" (${beforeScore}/100 → ${afterScore}/100).`);
+  }
+
+  function getRoomScanFindings(agentId, activeItem = getActiveWebItem()) {
+    if (!activeItem || !activeItem.scan) return [];
+    const all = activeItem.scan.findings || [];
+    const direct = all.filter((f) => f.agentId === agentId);
+    return direct.length ? direct : all.filter((f) => f.severity !== 'good').slice(0, 3);
+  }
+
+  function buildFullOptimizationPrompt(activeItem = getActiveWebItem()) {
+    if (!activeItem || !activeItem.scan) return buildRealAiPrompt(worldState.selectedAgentId);
+    const sc = activeItem.scan;
+    const roleDesc = activeItem.role === 'own'
+      ? 'WEBSITE DO NGƯỜI DÙNG TẠO — Cần kiểm tra, sửa triệt để lỗi và nâng cấp lên mức chuyên nghiệp, thẩm mỹ, tốc độ cao.'
+      : 'WEBSITE MẪU THAM KHẢO — Cần phân tích điểm hay, loại bỏ điểm yếu và thiết kế phiên bản mới chuyên nghiệp, khác biệt, hay hơn bản mẫu.';
+    const critLines = sc.findings.filter((f) => f.severity === 'critical').map((f) => `- [LỖI NẶNG · ${f.roomCode}] ${f.message}`);
+    const warnLines = sc.findings.filter((f) => f.severity === 'warn').map((f) => `- [CẦN NÂNG CẤP · ${f.roomCode}] ${f.message}`);
+    const goodLines = sc.findings.filter((f) => f.severity === 'good').map((f) => `- [ĐIỂM TỐT · ${f.roomCode}] ${f.message}`);
+    const allRules = CHAIN_ORDER.flatMap((id) => (memory.agents[id]?.rules || []).map((r) => `- (${ZONE_BY_AGENT[id].short}) ${r}`));
+    const rawCode = getRawCodeForItem(activeItem);
+    const snippet = rawCode ? rawCode.slice(0, 2600) : '';
+
+    return [
+      `# MASTER PROMPT TỐI ƯU WEBSITE TOÀN DIỆN — XƯỞNG TẠO WEB 8 PHÒNG`,
+      `- **Dự án:** \`${worldState.project}\``,
+      `- **Đối tượng nạp vào:** ${activeItem.name}${activeItem.url ? ` (${activeItem.url})` : ''}`,
+      `- **Mục tiêu:** ${roleDesc}`,
+      activeItem.note ? `- **Yêu cầu riêng của chủ web:** ${activeItem.note}` : '',
+      `- **Điểm quét hiện tại:** ${sc.score}/100 → **Mục tiêu sau tối ưu:** >= ${sc.targetScore}/100`,
+      `- **Thông số quét được:** Title="${sc.title}" | DOM=${sc.domNodes} | Ảnh=${sc.imageCount} | Màu=${sc.colors.join(', ') || 'Chưa rõ'} | Font=${sc.fonts.join(', ') || 'Mặc định'}`,
+      '',
+      `## 1. Các vấn đề thực tế đã phát hiện cần xử lý ngay`,
+      ...(critLines.length ? critLines : ['- Không có lỗi nghiêm trọng chặn hiển thị.']),
+      ...(warnLines.length ? warnLines : []),
+      goodLines.length ? `\n## 2. Điểm tốt cần giữ lại\n${goodLines.join('\n')}` : '',
+      `\n## 3. Kế hoạch tối ưu phối hợp 8 Phòng`,
+      `- **Phòng 1 (Điều Hành):** Chốt 1 Primary CTA rõ ràng, cấu trúc 5–6 khối mạch lạc, 1 Signature Moment khác biệt.`,
+      `- **Phòng 2 (Phong Cách):** Phối màu 60-30-10 chuẩn WCAG AA (>= 4.5:1), cặp font tiếng Việt sắc nét (Be Vietnam Pro + Plus Jakarta Sans).`,
+      `- **Phòng 3 (Nội Dung & SEO):** Viết lại H1 <= 10 chữ tự nhiên không văn mẫu AI, CTA nêu rõ kết quả, đủ Title/Meta Description/Open Graph/JSON-LD.`,
+      `- **Phòng 4 (Giao Diện):** Chuẩn hóa CSS Tokens 3 tầng, grid minmax(0,1fr) chống tràn ngang 375px, vùng chạm >= 44px trên mobile.`,
+      `- **Phòng 5 (Lắp Ráp Web):** HTML5 ngữ nghĩa (<header>/<main>/<footer>, 1 <h1>), ảnh Hero fetchpriority="high" (không lazy), width/height chống CLS, defer script.`,
+      `- **Phòng 6 (Chuyển Động):** Chỉ animate transform/opacity 60fps, bỏ transition: all, hỗ trợ prefers-reduced-motion.`,
+      `- **Phòng 7 (3D & Media):** Nén ảnh WebP/AVIF, poster fallback bảo vệ LCP, dừng animation khi ẩn tab.`,
+      `- **Phòng 8 (QA Kiểm Duyệt):** Kiểm đủ 1440/768/375px, Tab/Esc/focus-visible, alt ảnh, label form, rel="noopener noreferrer", chống XSS.`,
+      allRules.length ? `\n## 4. Quy tắc riêng của xưởng (ƯU TIÊN CAO NHẤT)\n${allRules.slice(0, 12).join('\n')}` : '',
+      snippet ? `\n## 5. Trích đoạn mã nguồn hiện tại để bạn nâng cấp trực tiếp\n\`\`\`html\n${snippet}${rawCode.length > 2600 ? '\n<!-- ... (đã rút gọn) -->' : ''}\n\`\`\`` : '',
+      `\n## Yêu cầu đầu ra`,
+      `- Trả về mã nguồn hoàn chỉnh, sạch, đẹp, chuyên nghiệp, chạy mượt trên Desktop & Mobile 375px và giải thích ngắn các cải tiến chính.`,
+    ].filter(Boolean).join('\n');
+  }
+
   function humanizeSlug(slug) {
     return String(slug || 'du-an-web')
       .replace(/[-_]+/g, ' ')
@@ -2268,8 +4423,14 @@ window.FarmWorld = (() => {
   }
 
   function inferWebContext(projectSlug, taskText) {
-    const raw = `${projectSlug} ${taskText}`.toLowerCase();
-    const displayName = humanizeSlug(projectSlug);
+    const activeWeb = getActiveWebItem();
+    const scanText = activeWeb && activeWeb.scan
+      ? `${activeWeb.name} ${activeWeb.scan.title || ''} ${activeWeb.scan.h1Text || ''} ${activeWeb.note || ''}`
+      : '';
+    const raw = `${projectSlug} ${taskText} ${scanText}`.toLowerCase();
+    const displayName = (activeWeb?.scan?.title && activeWeb.scan.title.length <= 42)
+      ? activeWeb.scan.title
+      : humanizeSlug(projectSlug);
     if (/(cafe|ca phe|cà phê|coffee|tra|trà|quan|quán|nha hang|nhà hàng|food|banh|bánh)/.test(raw)) {
       return {
         displayName,
@@ -2358,8 +4519,8 @@ window.FarmWorld = (() => {
     try { localStorage.setItem(PUBLIC_PROJ_KEY, JSON.stringify(worldState.projects)); } catch {}
   }
 
-  function triggerMarkdownDownload(filename, content) {
-    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+  function triggerFileDownload(filename, content, mimeType = 'text/markdown;charset=utf-8') {
+    const blob = new Blob([content], { type: mimeType });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -2370,7 +4531,12 @@ window.FarmWorld = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
+  function triggerMarkdownDownload(filename, content) {
+    triggerFileDownload(filename, content, 'text/markdown;charset=utf-8');
+  }
+
   async function loadInitialData() {
+    loadPublicWebs();
     let loaded = null;
     try { loaded = JSON.parse(localStorage.getItem(PUBLIC_MEM_KEY) || 'null'); } catch {}
     const srcAgents = (loaded && loaded.agents) ? loaded.agents : PUBLIC_SEED_AGENTS;
@@ -2400,6 +4566,7 @@ window.FarmWorld = (() => {
     worldState.projects = list;
     recalculateOverallProgress();
     renderProjectSelect();
+    renderWebHub();
     updateHud();
     renderRoomPills();
     renderInspector();
@@ -2455,10 +4622,21 @@ window.FarmWorld = (() => {
     const task = (overrideTask || customDirectiveInput.value || z.quickTasks[0]).trim();
     const rules = memory.agents[agentId]?.rules || [];
     const upstream = getUpstreamDigest(agentId);
+    const activeWeb = getActiveWebItem();
+    const webFindings = getRoomScanFindings(agentId, activeWeb);
     const activeSquad = (worldState.rooms[agentId]?.workers || [])
       .slice(0, worldState.workersPerRoom)
       .map((w) => `${w.name} (${w.specialty})`)
       .join(' + ');
+
+    const webBlock = activeWeb && activeWeb.scan
+      ? [
+          `- **Web đã nạp (${activeWeb.role === 'own' ? 'Web tôi tạo cần tối ưu' : 'Web mẫu tham khảo'}):** ${activeWeb.name}${activeWeb.url ? ` (${activeWeb.url})` : ''}`,
+          `- **Điểm quét hiện tại:** ${activeWeb.scan.score}/100 (Mục tiêu >= ${activeWeb.scan.targetScore}/100) · Màu: ${activeWeb.scan.colors.join(', ') || 'Chưa rõ'} · Font: ${activeWeb.scan.fonts.join(', ') || 'Mặc định'}`,
+          activeWeb.note ? `- **Ghi chú chủ web:** ${activeWeb.note}` : '',
+          ...webFindings.map((f) => `- [${f.severity === 'critical' ? 'LỖI NẶNG' : f.severity === 'warn' ? 'CẦN TỐI ƯU' : 'ĐẠT'}] ${f.message}`),
+        ].filter(Boolean).join('\n')
+      : '';
 
     return [
       `# CHỈ ĐẠO CHUYÊN GIA: @${agentId} (${z.code} — ${z.label})`,
@@ -2468,12 +4646,13 @@ window.FarmWorld = (() => {
       '',
       `## 1. Nhiệm vụ cụ thể`,
       task,
-      upstream ? `\n## 2. Dữ liệu bàn giao kế thừa từ phòng trước\n${upstream}` : '',
-      `\n## ${upstream ? '3' : '2'}. Tiêu chuẩn kỹ thuật bắt buộc`,
+      webBlock ? `\n## Dữ liệu quét thực tế từ Web đã nạp\n${webBlock}` : '',
+      upstream ? `\n## Dữ liệu bàn giao kế thừa từ phòng trước\n${upstream}` : '',
+      `\n## Tiêu chuẩn kỹ thuật bắt buộc`,
       ...pb.standards.map((s) => `- ${s}`),
-      `\n## ${upstream ? '4' : '3'}. Những điều tuyệt đối cấm (Anti-Patterns)`,
+      `\n## Những điều tuyệt đối cấm (Anti-Patterns)`,
       ...pb.forbidden.map((f) => `- ${f}`),
-      rules.length ? `\n## ${upstream ? '5' : '4'}. Quy tắc riêng do chủ dự án dạy (ƯU TIÊN CAO NHẤT)\n${rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : '',
+      rules.length ? `\n## Quy tắc riêng do chủ dự án dạy (ƯU TIÊN CAO NHẤT)\n${rules.map((r, i) => `${i + 1}. ${r}`).join('\n')}` : '',
       `\n## Tiêu chí nghiệm thu (Definition of Done)`,
       `- ${pb.dod}`,
       '- Trả kết quả có cấu trúc rõ ràng, sẵn sàng dùng ngay vào mã nguồn thực tế, không viết chung chung.',
@@ -2482,6 +4661,10 @@ window.FarmWorld = (() => {
 
   async function exportAllToDisk() {
     const completed = ZONE_LIST.filter((z) => Boolean(memory.agents[z.agentId]?.lastOutput)).length;
+    const activeWeb = getActiveWebItem();
+    const webAuditSection = activeWeb && activeWeb.scan
+      ? `## BÁO CÁO QUÉT WEB ĐẦU VÀO (${activeWeb.role === 'own' ? 'Web tôi tạo' : 'Web mẫu'})\n\n- **Nguồn:** ${activeWeb.name}${activeWeb.url ? ` (${activeWeb.url})` : ''}\n- **Điểm hiện tại:** ${activeWeb.scan.score}/100 → **Mục tiêu:** ${activeWeb.scan.targetScore}/100\n- **Màu quét được:** ${activeWeb.scan.colors.join(', ') || 'Chưa rõ'} | **Font:** ${activeWeb.scan.fonts.join(', ') || 'Mặc định'}\n${activeWeb.scan.findings.map((f) => `- **[${f.roomCode}]** ${f.message}`).join('\n')}\n\n---\n\n`
+      : '';
     const sections = ZONE_LIST.map((z) => {
       const mem = memory.agents[z.agentId];
       const out = mem.lastOutput || '_Chưa chạy phòng này._';
@@ -2489,7 +4672,7 @@ window.FarmWorld = (() => {
       return `## ${z.code}: ${z.label}\n\n\`\`\`text\n${out}\n\`\`\`\n\n<details>\n<summary>Lệnh giao AI thật cho ${z.code}</summary>\n\n\`\`\`markdown\n${promptBlock}\n\`\`\`\n</details>\n`;
     }).join('\n---\n\n');
     const exportedAt = new Date().toLocaleString('vi-VN');
-    const md = `# HỒ SƠ THIẾT KẾ & KỸ THUẬT WEB — ${worldState.project}\n\n- **Tiến độ:** ${completed}/${ZONE_LIST.length} phòng đã hoàn thành (${Math.round(worldState.overallProgress)}%)\n- **Nhân sự mỗi phòng:** ${worldState.workersPerRoom} người song song\n- **Xuất lúc:** ${exportedAt}\n\n---\n\n${sections}`;
+    const md = `# HỒ SƠ THIẾT KẾ & TỐI ƯU WEB — ${worldState.project}\n\n- **Tiến độ:** ${completed}/${ZONE_LIST.length} phòng đã hoàn thành (${Math.round(worldState.overallProgress)}%)\n- **Nhân sự mỗi phòng:** ${worldState.workersPerRoom} người song song\n- **Xuất lúc:** ${exportedAt}\n\n---\n\n${webAuditSection}${sections}`;
     const fname = `STUDIO-HANDOFF-${worldState.project}.md`;
     triggerMarkdownDownload(fname, md);
     addLog('studio', `Đã tải xuống file ${fname}`);
@@ -2501,6 +4684,10 @@ window.FarmWorld = (() => {
     const zone = ZONE_BY_AGENT[agentId];
     const pb = AGENT_PLAYBOOKS[agentId];
     const ctxInfo = inferWebContext(worldState.project, taskText);
+    const activeWeb = getActiveWebItem();
+    const sc = activeWeb?.scan || null;
+    const isOwn = activeWeb?.role === 'own';
+    const roomFindings = getRoomScanFindings(agentId, activeWeb);
     const count = worldState.workersPerRoom;
     const squadLine = (worldState.rooms[agentId]?.workers || [])
       .slice(0, count)
@@ -2511,41 +4698,62 @@ window.FarmWorld = (() => {
       ? rules.map((r, i) => `  ${i + 1}. [✓] ${r}`).join('\n')
       : '  1. [✓] Áp dụng bộ quy chuẩn kỹ thuật mặc định của xưởng';
 
+    const scanAuditHeader = sc
+      ? `[0] KẾT QUẢ SCAN WEB ĐẦU VÀO (${isOwn ? 'TỐI ƯU WEB CỦA BẠN' : 'HỌC GU & NÂNG CẤP TỪ WEB MẪU'})\n` +
+        `  • Nguồn: ${activeWeb.name}${activeWeb.url ? ` (${activeWeb.url})` : ''} | Điểm gốc: ${sc.score}/100 → Mục tiêu: ${sc.targetScore}/100\n` +
+        (roomFindings.length
+          ? roomFindings.map((f) => `  • [${f.severity === 'critical' ? 'SỬA NGAY' : f.severity === 'warn' ? 'TỐI ƯU' : 'GIỮ TỐT'}] ${f.message}`).join('\n')
+          : '  • Đã đồng bộ thông số cấu trúc & nội dung của web đầu vào.') +
+        `\n\n`
+      : '';
+
     const doneRooms = ZONE_LIST.filter((z) => z.agentId !== agentId && Boolean(memory.agents[z.agentId]?.lastOutput)).length;
+    const detectedColorsLine = sc && sc.colors.length
+      ? `  • Màu quét từ web nạp vào: ${sc.colors.slice(0, 6).join(', ')} → Chuẩn hóa lại theo tỷ lệ 60-30-10.`
+      : '';
+    const detectedFontsLine = sc && sc.fonts.length
+      ? `  • Font hiện tại phát hiện: ${sc.fonts.join(', ')} → Nâng cấp cặp ${ctxInfo.fontDisplay} + Be Vietnam Pro.`
+      : '';
+
     const specByAgent = {
       'web-creative-director': [
         `[1] ĐỊNH HƯỚNG SẢN PHẨM (${ctxInfo.domain})`,
         `  • Thương hiệu: ${ctxInfo.displayName} | Mood 3 từ: ${ctxInfo.mood}`,
+        sc ? `  • Chiến lược xử lý: ${isOwn ? `Giữ lõi nội dung thật của "${activeWeb.name}", tái cấu trúc dòng đọc để tăng chuyển đổi và bỏ bố cục rập khuôn.` : `Học nhịp bố cục tinh gọn của web mẫu "${activeWeb.name}", tạo bản sắc riêng không sao chép.`}` : '',
         `  • Hành động mục tiêu (1 Primary CTA): "${ctxInfo.primaryCta}"`,
         `  • Điểm nhấn sáng tạo (Signature): ${ctxInfo.signature}`,
         `[2] CẤU TRÚC 6 KHỐI THEO DÒNG ĐỌC`,
         ...ctxInfo.sections.map((s, i) => `  ${i + 1}. ${s}`),
         `[3] DANH SÁCH CẤM (ANTI-SLOP)`,
         ...pb.forbidden.map((f) => `  ✕ ${f}`),
-      ].join('\n'),
+      ].filter(Boolean).join('\n'),
 
       'web-style-curator': [
         `[1] HƯỚNG THẨM MỸ & PHỐI MÀU (60-30-10 · WCAG AA)`,
         `  • Mood 3 từ: ${ctxInfo.mood}`,
+        detectedColorsLine,
         `  • Nền chính (60%): ${ctxInfo.surfaceHex} | Bề mặt thẻ: #FFFFFF | Nền tối: #0F131A`,
         `  • Chữ chính (30%): #0F172A (tương phản > 14:1) | Chữ phụ: #475569 (>= 5.7:1)`,
         `  • Màu nhấn (10%): ${ctxInfo.accentHex} (${ctxInfo.accentOklch})`,
         `[2] TYPOGRAPHY HỖ TRỢ DẤU TIẾNG VIỆT`,
+        detectedFontsLine,
         `  • Tiêu đề: ${ctxInfo.fontDisplay} (H1 clamp(2rem, 4vw, 3.25rem), tracking -0.02em, text-wrap: balance)`,
         `  • Nội dung: Be Vietnam Pro (15–16px, line-height 1.6, text-wrap: pretty)`,
-      ].join('\n'),
+      ].filter(Boolean).join('\n'),
 
       'web-copy-cro-strategist': [
         `[1] BỘ NỘI DUNG HERO & CHUYỂN ĐỔI (TIẾNG VIỆT TỰ NHIÊN)`,
-        `  • H1 (<= 10 chữ): "${ctxInfo.displayName} — Rõ ràng, chuẩn gu, dễ chọn ngay"`,
+        sc && sc.h1Text ? `  • H1 gốc quét được: "${sc.h1Text.slice(0, 90)}" → Tinh gọn thành câu sắc bén <= 10 chữ.` : '',
+        `  • H1 đề xuất: "${ctxInfo.displayName} — Rõ ràng, chuẩn gu, dễ chọn ngay"`,
         `  • Subheadline: Trải nghiệm sản phẩm/dịch vụ đúng nhu cầu thật, minh bạch thông tin và thao tác gọn trong 1 chạm trên điện thoại.`,
         `  • Primary CTA: "${ctxInfo.primaryCta}" | Secondary CTA: "${ctxInfo.secondaryCta}"`,
+        sc?.stats?.vagueCtas?.length ? `  • Thay thế CTA mờ nhạt đã quét thấy (${sc.stats.vagueCtas.join(', ')}) bằng động từ nêu rõ kết quả.` : '',
         `  • Trust Microcopy: Phản hồi nhanh · Không phí ẩn · Tối ưu sẵn cho di động`,
         `[2] BỘ THẺ SEO CHUẨN GOOGLE`,
         `  • <title>: ${ctxInfo.displayName} | ${ctxInfo.domain}</title>`,
         `  • <meta name="description">: Khám phá ${ctxInfo.displayName} — ${ctxInfo.primaryCta} nhanh chóng, giao diện sáng rõ, tải mượt trên mọi thiết bị.`,
         `  • Open Graph + JSON-LD: Organization / LocalBusiness + BreadcrumbList`,
-      ].join('\n'),
+      ].filter(Boolean).join('\n'),
 
       'web-design-system-architect': [
         `[1] BỘ CSS TOKENS 3 TẦNG (COPY DÙNG NGAY)`,
@@ -2555,47 +4763,54 @@ window.FarmWorld = (() => {
         `    --radius-md: 12px; --radius-lg: 16px; --target-size: 28px;`,
         `  }`,
         `  @media (pointer: coarse) { :root { --target-size: 44px; } }`,
-        `[2] QUY CHUẨN BỐ CỤC & TRẠNG THÁI`,
+        `[2] QUY CHUẨN BỐ CỤC & TỐI ƯU TỪ BẢN SCAN`,
+        sc?.stats?.hasFixedWidePx ? `  • [ĐÃ VÁ] Chuyển toàn bộ chiều rộng cố định 900px+ sang max-width + width: 100% để hết tràn ngang 375px.` : '',
         `  • Mọi cột grid dùng minmax(0, 1fr) + min-width: 0 (cấm tràn ngang 320–375px).`,
         `  • Focus chuẩn: :focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; }`,
-      ].join('\n'),
+      ].filter(Boolean).join('\n'),
 
       'web-frontend-builder': [
         `[1] KIẾN TRÚC HTML5 NGỮ NGHĨA`,
+        sc ? `  • Đã kiểm tra ${sc.domNodes} thẻ DOM, ${sc.imageCount} ảnh, ${sc.scriptCount} script từ "${activeWeb.name}".` : '',
         `  • Landmark đầy đủ: <header> + <nav> + <main> (1 <h1> duy nhất) + <section> + <footer>.`,
-        `  • Overlay hiện đại: native <dialog>.showModal() cho modal, popover="manual" cho toast.`,
+        sc?.stats?.divOnclicks ? `  • [ĐÃ VÁ] Đổi ${sc.stats.divOnclicks} thẻ <div>/<span> gắn onclick sang <button type="button"> chuẩn ngữ nghĩa.` : '',
+        `  • Overlay hiện đại: native <dialog closedby="any">.showModal() cho modal, popover="manual" cho toast.`,
         `[2] TỐI ƯU CORE WEB VITALS (LCP <= 2.5s · CLS = 0 · INP <= 200ms)`,
         `  • Hero Media: <img src="..." width height fetchpriority="high" decoding="async"> (tuyệt đối KHÔNG loading="lazy").`,
         `  • Fonts: preconnect fonts.googleapis.com + display=swap; script đặt cuối body hoặc defer.`,
         `  • Responsive chuẩn 3 mốc: Desktop 1440px | Tablet 768px | Mobile 375px (0px overflow).`,
-      ].join('\n'),
+      ].filter(Boolean).join('\n'),
 
       'web-motion-engineer': [
         `[1] KỊCH BẢN CHUYỂN ĐỘNG 60FPS (GPU-ONLY)`,
+        sc?.stats?.hasTransitionAll ? `  • [ĐÃ VÁ] Loại bỏ "transition: all" gây layout reflow, chuyển sang transform & opacity thuần GPU.` : '',
         `  • Thuộc tính cho phép: CHỈ transform và opacity (0 layout reflow).`,
         `  • Easing: cubic-bezier(0.16, 1, 0.3, 1) | Vào: 240ms | Thoát: 160ms (nhanh hơn 33%).`,
         `  • Hover: áp dụng child-surface lift nhẹ (-2px) tránh rung viền; nút nhấn scale(0.98).`,
         `[2] AN TOÀN CHUYỂN ĐỘNG`,
         `  • Bắt buộc @media (prefers-reduced-motion: reduce) đưa animation/transition về 0.01ms.`,
-      ].join('\n'),
+      ].filter(Boolean).join('\n'),
 
       'web-webgl-3d-artist': [
         `[1] CẤU HÌNH ĐỒ HOẠ 3D & HÌNH ẢNH NHẸ MƯỢT`,
+        sc?.stats?.hasCanvas ? `  • Phát hiện canvas/WebGL trong web nạp vào → khóa DPR <= 2 và dừng rAF khi document.hidden = true.` : `  • Tối ưu toàn bộ ${sc?.imageCount || 0} hình ảnh/media sang định dạng nhẹ WebP/AVIF + poster mượt.`,
         `  • Ngân sách GPU: DPR = Math.min(devicePixelRatio, 2), < 300 draw calls, ACESFilmicToneMapping.`,
         `  • Bảo vệ LCP: Hiển thị ảnh poster WebP/AVIF ngay tức thì, chỉ nạp scene 3D sau khi màn đầu ổn định.`,
         `[2] TỐI ƯU MOBILE & PIN`,
         `  • Tự tạm dừng requestAnimationFrame khi document.hidden = true.`,
-        `  • Khung dọc 390px: tăng FOV/khoảng cách camera để chủ thể 3D nằm trọn 100% khung hình; fallback ảnh tĩnh khi bật giảm chuyển động.`,
+        `  • Khung dọc 390px: tăng FOV/khoảng cách camera để chủ thể nằm trọn 100% khung hình; fallback ảnh tĩnh khi bật giảm chuyển động.`,
       ].join('\n'),
 
       'web-qa-polish-critic': [
         `[1] BẢNG KIỂM DUYỆT TRƯỚC KHI XUẤT XƯỞNG (${doneRooms}/7 phòng trước đã có bàn giao)`,
+        sc ? `  • [AUDIT] Điểm web đầu vào: ${sc.score}/100 → Sau gói tối ưu 8 phòng đạt mục tiêu ${sc.targetScore}/100 ✓` : '',
         `  • [PASS] Hiệu năng: LCP <= 2.5s, CLS = 0, không script chặn render, ảnh Hero có fetchpriority="high".`,
         `  • [PASS] Responsive: 0px tràn ngang tại 1440px, 768px, 375px; không cắt nút hay đè chữ.`,
         `  • [PASS] A11y (WCAG AA): 1 <h1>, label gắn for/id, Tab/Esc/Mũi tên mượt, tương phản >= 4.5:1, tap target >= 44px.`,
-        `  • [PASS] Bảo mật & Trình duyệt: Escape dữ liệu người dùng chống XSS, kiểm chứng Safari WebKit & Dark Mode.`,
+        `  • [PASS] Bảo mật & Trình duyệt: Escape dữ liệu người dùng chống XSS, rel="noopener noreferrer", kiểm chứng Safari WebKit & Dark Mode.`,
+        sc && sc.mode === 'html' ? `  • [XUẤT FILE] Bạn có thể bấm nút "✨ Xem & Tải Bản Web Đã Tối Ưu" ngay ở ô Quét Web để tải file .html nâng cấp!` : '',
         `[2] KẾT LUẬN: Đủ điều kiện đóng gói bàn giao cho dự án "${worldState.project}" ✓`,
-      ].join('\n'),
+      ].filter(Boolean).join('\n'),
     };
 
     const upstreamNote = prevHandoff
@@ -2607,6 +4822,7 @@ window.FarmWorld = (() => {
       `Dự án: ${worldState.project} · Tổ ${count} người (${squadLine})\n` +
       `Skill áp dụng: ${pb.skills.join(' · ')}\n` +
       `Nhiệm vụ: ${taskText}\n\n` +
+      scanAuditHeader +
       `${specByAgent[agentId] || '• Hoàn tất công việc theo tiêu chuẩn xưởng.'}\n\n` +
       `[QUY TẮC BẠN ĐÃ DẠY — ĐÃ KIỂM CHỨNG]\n${rulesText}` +
       upstreamNote +
@@ -2763,11 +4979,13 @@ window.FarmWorld = (() => {
       runToggleBtn.textContent = '⏹ Dừng lại';
       runToggleBtn.classList.add('is-stop');
       dispatchFarmBtn.disabled = true;
+      if (scanRunAllBtn) scanRunAllBtn.disabled = true;
     } else {
       runToggleBtn.textContent = '▶ Chạy cả 8 phòng';
       runToggleBtn.classList.remove('is-stop');
       dispatchFarmBtn.disabled = false;
       dispatchFarmBtn.textContent = `▶ Cho phòng này làm ngay (${worldState.workersPerRoom} người song song)`;
+      if (scanRunAllBtn) scanRunAllBtn.disabled = false;
     }
   }
 
@@ -3012,13 +5230,20 @@ window.FarmWorld = (() => {
 
   function buildRoomParallelTask(agentId, projectBrief) {
     const z = ZONE_BY_AGENT[agentId];
+    const activeWeb = getActiveWebItem();
     const base = z ? z.quickTasks[0] : `Hoàn thiện dự án ${worldState.project}`;
+    if (activeWeb && activeWeb.scan) {
+      const verb = activeWeb.role === 'own' ? 'Scan & tối ưu' : 'Scan học gu & nâng cấp từ web mẫu';
+      const tail = projectBrief ? ` · ${projectBrief}` : '';
+      return `${verb} "${activeWeb.name}" (${activeWeb.scan.score}/100) — ${base}${tail}`;
+    }
     return projectBrief ? `${base} — ${projectBrief}` : `${base} (dự án ${worldState.project})`;
   }
 
   async function runParallelAllRooms() {
     if (worldState.busy) return;
     const projectBrief = resolveParallelProjectBrief();
+    const activeWeb = getActiveWebItem();
     const taskFor = (id) => buildRoomParallelTask(id, projectBrief);
     worldState.busy = true;
     const token = ++worldState.abortToken;
@@ -3034,10 +5259,17 @@ window.FarmWorld = (() => {
     renderRoomPills();
 
     const wpr = worldState.workersPerRoom;
-    addLog('studio', `Bắt đầu chạy song song cả 8 phòng (${wpr * 8} người cùng làm)!`);
+    addLog(
+      'studio',
+      activeWeb
+        ? `Bắt đầu 8 phòng (${wpr * 8} người) scan & tối ưu "${activeWeb.name}"!`
+        : `Bắt đầu chạy song song cả 8 phòng (${wpr * 8} người cùng làm)!`
+    );
 
     // Đợt 1: 3 phòng đầu
-    worldState.phase = `Đợt 1/4: Điều Hành + Phong Cách + Nội Dung đang làm song song (${wpr * 3} người)`;
+    worldState.phase = activeWeb
+      ? `Đợt 1/4: Đang scan bố cục, màu sắc & nội dung SEO của "${activeWeb.name}" (${wpr * 3} người)`
+      : `Đợt 1/4: Điều Hành + Phong Cách + Nội Dung đang làm song song (${wpr * 3} người)`;
     updateHud();
     const w1 = await Promise.all([
       executeRoomSquad('web-creative-director', taskFor('web-creative-director'), '', token, { baseMs: 2800, deliverToZone: 'style' }),
@@ -3051,7 +5283,7 @@ window.FarmWorld = (() => {
     updateHud();
 
     // Đợt 2: 3 phòng tiếp theo
-    worldState.phase = `Đợt 2/4: Giao Diện + Chuyển Động + Đồ Hoạ 3D đang làm song song (${wpr * 3} người)`;
+    worldState.phase = `Đợt 2/4: Giao Diện + Chuyển Động + Đồ Hoạ 3D đang tối ưu đồng bộ (${wpr * 3} người)`;
     updateHud();
     const w2 = await Promise.all([
       executeRoomSquad('web-design-system-architect', taskFor('web-design-system-architect'), w1[0] || '', token, { baseMs: 3000, deliverToZone: 'frontend' }),
@@ -3065,7 +5297,7 @@ window.FarmWorld = (() => {
     updateHud();
 
     // Đợt 3: Lắp Ráp Web Chính
-    worldState.phase = `Đợt 3/4: Xưởng Lắp Ráp Web đang ghép toàn bộ sản phẩm (${wpr} người)`;
+    worldState.phase = `Đợt 3/4: Xưởng Lắp Ráp Web đang ghép toàn bộ sản phẩm tối ưu (${wpr} người)`;
     updateHud();
     const feOut = await executeRoomSquad('web-frontend-builder', taskFor('web-frontend-builder'), w2[0] || '', token, { baseMs: 3000, deliverToZone: 'barn' });
     if (token !== worldState.abortToken) return;
@@ -3104,13 +5336,22 @@ window.FarmWorld = (() => {
     worldState.busy = false;
     worldState.overallProgress = 100;
     worldState.deliveredCrates = 6;
-    worldState.phase = `Hoàn thành 100%! Bấm "Lưu kết quả" để lưu trọn bộ dự án ${worldState.project}`;
+    const hasHtmlOpt = Boolean(activeWeb && activeWeb.scan?.mode === 'html' && getRawCodeForItem(activeWeb));
+    worldState.phase = hasHtmlOpt
+      ? `Hoàn thành 100%! Bấm "✨ Xem & Tải Bản Web Đã Tối Ưu" hoặc "Lưu kết quả"`
+      : `Hoàn thành 100%! Bấm "Lưu kết quả" để lưu trọn bộ dự án ${worldState.project}`;
     spawnBurst(BARN.dropSpot.x, BARN.dropSpot.y - 20, 'HOÀN THÀNH 100% ★', '#16A34A');
-    addLog('studio', `Cả 8 phòng đã hoàn thành xuất sắc dự án ${worldState.project}!`);
+    addLog('studio', activeWeb
+      ? `Cả 8 phòng đã scan & tối ưu xong "${activeWeb.name}"!`
+      : `Cả 8 phòng đã hoàn thành xuất sắc dự án ${worldState.project}!`);
     updateHud();
     renderRoomPills();
     renderInspector();
+    renderWebHub();
     requestRenderNow();
+    if (hasHtmlOpt) {
+      showToast(`Đã tối ưu xong "${activeWeb.name}"! Bấm "✨ Xem & Tải Bản Web Đã Tối Ưu" để so sánh Gốc vs Tối ưu.`, 'success');
+    }
   }
 
   function stopExecution() {
@@ -3159,7 +5400,7 @@ window.FarmWorld = (() => {
         w.status = 'idle'; w.bubble = ''; w.progress = 0; w.carrying = null;
       }
     }
-    addLog('studio', 'Đã làm mới toàn bộ 8 phòng (giữ nguyên các quy tắc đã dạy).');
+    addLog('studio', 'Đã làm mới toàn bộ 8 phòng (giữ nguyên các quy tắc đã dạy và web đã nạp).');
     updateHud();
     renderRoomPills();
     renderInspector();
@@ -3309,7 +5550,7 @@ window.FarmWorld = (() => {
     resetBtn.classList.remove('is-confirm');
     resetBtn.textContent = 'Làm mới';
     resetAll();
-    showToast('Đã làm mới toàn bộ 8 phòng (giữ nguyên quy tắc đã dạy).');
+    showToast('Đã làm mới toàn bộ 8 phòng (giữ nguyên quy tắc & web đã nạp).');
   });
 
   handoffTeaser.addEventListener('click', () => switchTab('handoff'));
@@ -3333,16 +5574,32 @@ window.FarmWorld = (() => {
   });
 
   modeToggleBtn.addEventListener('click', () => {
-    showToast('Bản web công khai tự động lưu dự án, cấp độ và quy tắc ngay trên trình duyệt của bạn.', 'success');
+    showToast('Bản web công khai tự động lưu dự án, web đã nạp và quy tắc ngay trên trình duyệt của bạn.', 'success');
   });
 
   projectSelect.addEventListener('change', () => {
     worldState.project = projectSelect.value;
+    activeWebSourceId = null;
     safeStorageSet(STORAGE_KEYS.project, worldState.project);
     syncUrlState();
+    renderWebHub();
     addLog('studio', `Đã chuyển sang dự án "${worldState.project}".`);
     showToast(`Đang làm việc trên dự án ${worldState.project}`);
   });
+
+  function wireDialogLightDismissFallback(dialogEl) {
+    if (!dialogEl || ('closedBy' in HTMLDialogElement.prototype)) return;
+    dialogEl.addEventListener('click', (e) => {
+      if (e.target !== dialogEl) return;
+      const rect = dialogEl.getBoundingClientRect();
+      const inside = rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+        rect.left <= e.clientX && e.clientX <= rect.left + rect.width;
+      if (!inside) dialogEl.close();
+    });
+  }
+  wireDialogLightDismissFallback(projectDialog);
+  wireDialogLightDismissFallback(webOptimizeDialog);
+
   newProjectBtn.addEventListener('click', () => {
     hideToast();
     newProjectNameInput.value = '';
@@ -3350,9 +5607,6 @@ window.FarmWorld = (() => {
     newProjectNameInput.focus();
   });
   cancelProjectBtn.addEventListener('click', () => projectDialog.close());
-  projectDialog.addEventListener('click', (e) => {
-    if (e.target === projectDialog) projectDialog.close();
-  });
   newProjectForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const slug = sanitizeProjectSlug(newProjectNameInput.value.trim());
@@ -3364,14 +5618,295 @@ window.FarmWorld = (() => {
     }
     if (!worldState.projects.includes(slug)) worldState.projects.push(slug);
     worldState.project = slug;
+    activeWebSourceId = null;
     savePublicProjects();
     safeStorageSet(STORAGE_KEYS.project, slug);
     syncUrlState();
     renderProjectSelect();
+    renderWebHub();
     projectDialog.close();
     addLog('studio', `Đã tạo dự án mới "${slug}".`);
     showToast(`Đã tạo dự án "${slug}" thành công!`, 'success');
   });
+
+  // --- WEB SCAN & OPTIMIZE HUB EVENTS ---
+  function switchWebInputTab(mode) {
+    const isCode = mode === 'code';
+    document.querySelectorAll('.hub-subtab').forEach((btn) => {
+      const sel = btn.dataset.webInput === mode;
+      btn.setAttribute('aria-selected', String(sel));
+      btn.tabIndex = sel ? 0 : -1;
+    });
+    if (formWebUrl) formWebUrl.hidden = isCode;
+    if (formWebCode) formWebCode.hidden = !isCode;
+  }
+  document.querySelectorAll('.hub-subtab').forEach((btn) => {
+    btn.tabIndex = btn.dataset.webInput === 'url' ? 0 : -1;
+    btn.addEventListener('click', () => switchWebInputTab(btn.dataset.webInput));
+  });
+  wireTablistKeyboard(webInputTabs, '.hub-subtab', (el) => switchWebInputTab(el.dataset.webInput));
+
+  if (webFileInput) {
+    webFileInput.addEventListener('change', () => {
+      if (webFileInput.files && webFileInput.files.length) {
+        addLocalWebFiles(webFileInput.files);
+        webFileInput.value = '';
+      }
+    });
+  }
+
+  if (webDropzone) {
+    let dragDepth = 0;
+    webDropzone.addEventListener('dragenter', (e) => {
+      e.preventDefault();
+      dragDepth++;
+      webDropzone.classList.add('is-dragover');
+    });
+    webDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+      webDropzone.classList.add('is-dragover');
+    });
+    webDropzone.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) webDropzone.classList.remove('is-dragover');
+    });
+    webDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      webDropzone.classList.remove('is-dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        addLocalWebFiles(e.dataTransfer.files);
+      }
+    });
+    webDropzone.addEventListener('click', (e) => {
+      if (e.target.closest('label, input, button, a')) return;
+      if (webFileInput) webFileInput.click();
+    });
+  }
+
+  if (webUrlInput) {
+    webUrlInput.addEventListener('input', () => setFieldError(webUrlInput, webUrlError, ''));
+  }
+  if (webCodeInput) {
+    webCodeInput.addEventListener('input', () => setFieldError(webCodeInput, webCodeError, ''));
+  }
+
+  if (formWebUrl) {
+    formWebUrl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const parsed = parseWebUrl(webUrlInput.value);
+      if (!parsed.ok) {
+        setFieldError(webUrlInput, webUrlError, parsed.error);
+        webUrlInput.focus();
+        return;
+      }
+      setFieldError(webUrlInput, webUrlError, '');
+      const role = getSelectedWebRole();
+      const note = (webUrlNoteInput ? webUrlNoteInput.value : '').trim();
+      if (addWebUrlBtn) {
+        addWebUrlBtn.disabled = true;
+        addWebUrlBtn.textContent = '⏳ Đang quét link web…';
+      }
+      const fetchedHtml = await tryFetchWebHtml(parsed.url);
+      if (addWebUrlBtn) {
+        addWebUrlBtn.disabled = false;
+        addWebUrlBtn.textContent = '🔍 Quét & Nạp Link Web';
+      }
+      const scan = fetchedHtml
+        ? scanWebHtml(fetchedHtml, { name: parsed.displayName, fileExt: 'html' })
+        : buildUrlOnlyScan(parsed, note);
+      const item = {
+        id: `url-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        role,
+        inputKind: 'url',
+        name: parsed.displayName,
+        url: parsed.url,
+        note,
+        fileExt: 'html',
+        sizeBytes: fetchedHtml ? new Blob([fetchedHtml]).size : 0,
+        hasCode: Boolean(fetchedHtml),
+        rawCode: fetchedHtml && fetchedHtml.length <= MAX_PERSIST_HTML_LEN ? fetchedHtml : '',
+        scan,
+        addedAt: new Date().toISOString(),
+      };
+      addWebItem(item, fetchedHtml || '');
+      webUrlInput.value = '';
+      if (webUrlNoteInput) webUrlNoteInput.value = '';
+      addLog('studio', fetchedHtml
+        ? `Đã tải & quét sâu HTML từ ${parsed.displayName} (${scan.score}/100)!`
+        : `Đã nạp hồ sơ URL ${parsed.displayName} cho 8 phòng tối ưu.`);
+      showToast(
+        fetchedHtml
+          ? `Quét sâu thành công ${parsed.displayName} (${scan.score}/100)!`
+          : `Đã nạp link ${parsed.displayName}! Dán thêm HTML nếu muốn xem bản tối ưu trực tiếp.`,
+        'success'
+      );
+    });
+  }
+
+  if (formWebCode) {
+    formWebCode.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = (webCodeInput ? webCodeInput.value : '').trim();
+      if (raw.length < 12) {
+        setFieldError(webCodeInput, webCodeError, 'Hãy dán mã HTML hoặc CSS của trang web (tối thiểu 12 ký tự).');
+        webCodeInput.focus();
+        return;
+      }
+      setFieldError(webCodeInput, webCodeError, '');
+      const role = getSelectedWebRole();
+      const customName = (webCodeNameInput ? webCodeNameInput.value : '').trim();
+      const isCssOnly = !/<[a-z][\s\S]*>/i.test(raw) && /[{}:;]/.test(raw);
+      const ext = isCssOnly ? 'css' : 'html';
+      const defaultName = customName || (role === 'own' ? `web-cua-toi.${ext}` : `web-mau.${ext}`);
+      const scan = scanWebHtml(raw, { name: defaultName, fileExt: ext });
+      const item = {
+        id: `code-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        role,
+        inputKind: 'code',
+        name: defaultName,
+        url: '',
+        note: '',
+        fileExt: ext,
+        sizeBytes: new Blob([raw]).size,
+        hasCode: true,
+        rawCode: raw.length <= MAX_PERSIST_HTML_LEN ? raw : '',
+        scan,
+        addedAt: new Date().toISOString(),
+      };
+      addWebItem(item, raw);
+      webCodeInput.value = '';
+      if (webCodeNameInput) webCodeNameInput.value = '';
+      addLog('studio', `Đã quét mã "${defaultName}" — Điểm hiện tại: ${scan.score}/100.`);
+      showToast(`Đã quét xong "${defaultName}" (${scan.score}/100)! Bấm chạy 8 phòng hoặc xem bản tối ưu ngay.`, 'success');
+    });
+  }
+
+  if (loadDemoWebBtn) {
+    loadDemoWebBtn.addEventListener('click', () => {
+      const role = getSelectedWebRole();
+      const name = 'cafe-may-dalat-demo.html';
+      const scan = scanWebHtml(SAMPLE_DEMO_WEB_HTML, { name, fileExt: 'html' });
+      const item = {
+        id: `demo-${Date.now()}`,
+        role,
+        inputKind: 'code',
+        name,
+        url: '',
+        note: 'Nâng cấp giao diện sang sạch, sửa lỗi mobile 375px, SEO và tốc độ LCP',
+        fileExt: 'html',
+        sizeBytes: new Blob([SAMPLE_DEMO_WEB_HTML]).size,
+        hasCode: true,
+        rawCode: SAMPLE_DEMO_WEB_HTML,
+        scan,
+        addedAt: new Date().toISOString(),
+      };
+      addWebItem(item, SAMPLE_DEMO_WEB_HTML);
+      addLog('studio', `Đã nạp web thử mẫu "${name}" (${scan.score}/100) với nhiều lỗi thực tế để 8 phòng scan & tối ưu.`);
+      showToast(`Đã nạp web thử (${scan.score}/100)! Bấm "🚀 Cho cả 8 phòng Scan & Tối ưu ngay" hoặc "✨ Xem & Tải Bản Web Đã Tối Ưu".`, 'success');
+    });
+  }
+
+  let clearWebConfirmTimer = null;
+  if (clearWebSourcesBtn) {
+    clearWebSourcesBtn.addEventListener('click', () => {
+      if (!clearWebSourcesBtn.classList.contains('is-confirm')) {
+        clearWebSourcesBtn.classList.add('is-confirm');
+        clearWebSourcesBtn.textContent = 'Bấm lại để xoá';
+        clearTimeout(clearWebConfirmTimer);
+        clearWebConfirmTimer = setTimeout(() => {
+          clearWebSourcesBtn.classList.remove('is-confirm');
+          clearWebSourcesBtn.textContent = 'Xoá tất cả';
+        }, 4500);
+        return;
+      }
+      clearTimeout(clearWebConfirmTimer);
+      clearWebSourcesBtn.classList.remove('is-confirm');
+      clearWebSourcesBtn.textContent = 'Xoá tất cả';
+      clearProjectWebs();
+    });
+  }
+
+  if (scanRunAllBtn) {
+    scanRunAllBtn.addEventListener('click', () => {
+      if (worldState.busy) return;
+      const mapCard = document.querySelector('.map-card');
+      if (mapCard) mapCard.scrollIntoView({ behavior: worldState.reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      runParallelAllRooms();
+    });
+  }
+
+  if (openOptimizePreviewBtn) {
+    openOptimizePreviewBtn.addEventListener('click', openOptimizeDialogForActive);
+  }
+
+  if (copyScanMasterPromptBtn) {
+    copyScanMasterPromptBtn.addEventListener('click', async () => {
+      const prompt = buildFullOptimizationPrompt();
+      try {
+        await navigator.clipboard.writeText(prompt);
+        showToast('Đã copy Master Prompt Tối Ưu Toàn Diện 8 Phòng! Dán thẳng vào AI để nâng cấp code.', 'success');
+      } catch {
+        showToast('Trình duyệt chặn clipboard — hãy dùng nút "Lưu kết quả" để tải toàn bộ hồ sơ.', 'warn');
+      }
+    });
+  }
+
+  if (jumpToWebHubBtn && webHubCard) {
+    jumpToWebHubBtn.addEventListener('click', () => {
+      webHubCard.scrollIntoView({ behavior: worldState.reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      if (webUrlInput && !formWebUrl.hidden) {
+        setTimeout(() => webUrlInput.focus({ preventScroll: true }), 260);
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-opt-view]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentOptView = btn.dataset.optView;
+      applyOptViewUI();
+    });
+  });
+  document.querySelectorAll('[data-opt-device]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentOptDevice = btn.dataset.optDevice;
+      applyOptViewUI();
+    });
+  });
+
+  if (copyOptCodeBtn) {
+    copyOptCodeBtn.addEventListener('click', async () => {
+      if (!currentOptResult?.optimizedHtml) return;
+      try {
+        await navigator.clipboard.writeText(currentOptResult.optimizedHtml);
+        addLog('studio', 'Đã sao chép mã HTML tối ưu vào clipboard.');
+        copyOptCodeBtn.textContent = '✓ Đã sao chép HTML!';
+        setTimeout(() => { copyOptCodeBtn.textContent = '📋 Sao chép mã HTML tối ưu'; }, 2200);
+      } catch {
+        copyOptCodeBtn.textContent = 'Hãy bấm nút Tải file HTML';
+      }
+    });
+  }
+  if (downloadOptHtmlBtn) {
+    downloadOptHtmlBtn.addEventListener('click', () => {
+      if (!currentOptResult?.optimizedHtml) return;
+      triggerFileDownload(currentOptResult.filename, currentOptResult.optimizedHtml, 'text/html;charset=utf-8');
+      addLog('studio', `Đã tải xuống bản web đã tối ưu: ${currentOptResult.filename}`);
+      downloadOptHtmlBtn.textContent = `✓ Đã tải ${currentOptResult.filename}`;
+      setTimeout(() => { downloadOptHtmlBtn.textContent = '⬇ Tải file HTML đã tối ưu'; }, 2400);
+    });
+  }
+  if (closeWebOptBtn) {
+    closeWebOptBtn.addEventListener('click', () => webOptimizeDialog.close());
+  }
+  if (webOptimizeDialog) {
+    webOptimizeDialog.addEventListener('close', () => {
+      if (optBeforeFrame) optBeforeFrame.srcdoc = '';
+      if (optAfterFrame) optAfterFrame.srcdoc = '';
+    });
+  }
 
   customDirectiveInput.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !worldState.busy) {
@@ -3381,7 +5916,7 @@ window.FarmWorld = (() => {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (projectDialog.open) return;
+    if (projectDialog.open || (webOptimizeDialog && webOptimizeDialog.open)) return;
     const tag = (e.target && e.target.tagName) || '';
     const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     if (e.key === 'Escape' && worldState.busy) {
@@ -3403,7 +5938,11 @@ window.FarmWorld = (() => {
     teachRuleDirect(worldState.selectedAgentId, v);
   });
   newRuleInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); teachRuleBtn.click(); }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (e.isComposing || e.keyCode === 229) return;
+      teachRuleBtn.click();
+    }
   });
 
   document.querySelectorAll('[data-log-filter]').forEach((b) => {
@@ -3443,7 +5982,7 @@ window.FarmWorld = (() => {
   }
 
   function showToast(msg, tone = 'info') {
-    if (!studioToast || projectDialog.open) return;
+    if (!studioToast || projectDialog.open || (webOptimizeDialog && webOptimizeDialog.open)) return;
     lastTriggerBeforeToast = document.activeElement;
     if (studioToastText) studioToastText.textContent = msg;
     else studioToast.textContent = msg;
